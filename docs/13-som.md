@@ -166,6 +166,8 @@ O cartão final é parte do anúncio. Em A bancada, um acorde entra logo depois 
 
 Os arquivos separados (`vo.wav`, `music.wav`, `sfx.wav`) são o que torna essas medidas possíveis. Guarde-os.
 
+Duas ferramentas ajudam aqui. `scripts/inicios.py <pasta-do-filme>` mede o início audível de cada palavra do `vo.json` (grava `assets/onsets.json`), que é onde o impacto deve cair. `scripts/deesser.py <pasta-do-filme>` baixa os /s/ que chegam ao nível das vogais, sem mexer no tempo da voz. Cada uma traz o modo de uso no topo do arquivo.
+
 ## 13.8 Para ir além
 
 - **Estéreo.** A mixagem sai, na prática, em mono, que é o que a maioria dos celulares reproduz. Para fone de ouvido, abrir os efeitos no panorama dá mais espaço.
