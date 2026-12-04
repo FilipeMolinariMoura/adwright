@@ -1,0 +1,298 @@
+{
+  "_aviso": "Skills de terceiros: este repositório NÃO redistribui o conteúdo delas. Cada uma pertence ao seu autor e segue a licença dele. O comando `node fabrica.mjs skills` baixa direto da fonte.",
+  "versao": 1,
+  "skills": [
+    {
+      "nome": "animation-vocabulary",
+      "faz": "Glossário que transforma a descrição vaga de um efeito de movimento no termo exato.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/emilkowalski/skills.git",
+        "caminho": "skills/animation-vocabulary"
+      },
+      "licenca": "MIT",
+      "tamanho": "16 KB"
+    },
+    {
+      "nome": "canvas-design",
+      "faz": "Cria arte e pôsteres estáticos em PNG e PDF a partir de uma filosofia de design.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/anthropics/skills.git",
+        "caminho": "skills/canvas-design"
+      },
+      "licenca": "Apache-2.0",
+      "tamanho": "5,5 MB",
+      "nota": "Licença declarada na própria pasta da skill (LICENSE.txt); o repositório não declara licença na raiz."
+    },
+    {
+      "nome": "choreograph",
+      "faz": "Coordena vários elementos que animam juntos: ordem, sobreposição e o que fica parado.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/emilkowalski/skills.git",
+        "caminho": "skills/choreograph"
+      },
+      "licenca": "MIT",
+      "tamanho": "28 KB"
+    },
+    {
+      "nome": "emil-design-eng",
+      "faz": "Filosofia de design-engineering de Emil Kowalski para acabamento de interface e animação.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/emilkowalski/skills.git",
+        "caminho": "skills/emil-design-eng"
+      },
+      "licenca": "MIT",
+      "tamanho": "28 KB"
+    },
+    {
+      "nome": "gsap-core",
+      "faz": "API básica do GSAP: to, from, fromTo, easing, stagger e matchMedia.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/greensock/gsap-skills.git",
+        "caminho": "skills/gsap-core"
+      },
+      "licenca": "MIT",
+      "tamanho": "16 KB"
+    },
+    {
+      "nome": "gsap-performance",
+      "faz": "Desempenho de animação com GSAP: transforms, layout thrashing, will-change.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/greensock/gsap-skills.git",
+        "caminho": "skills/gsap-performance"
+      },
+      "licenca": "MIT",
+      "tamanho": "8 KB"
+    },
+    {
+      "nome": "gsap-plugins",
+      "faz": "Plugins do GSAP: ScrollTo, Flip, Draggable, SplitText, CustomEase e outros.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/greensock/gsap-skills.git",
+        "caminho": "skills/gsap-plugins"
+      },
+      "licenca": "MIT",
+      "tamanho": "24 KB"
+    },
+    {
+      "nome": "gsap-timeline",
+      "faz": "Timelines do GSAP: sequência, parâmetro de posição, aninhamento e reprodução.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/greensock/gsap-skills.git",
+        "caminho": "skills/gsap-timeline"
+      },
+      "licenca": "MIT",
+      "tamanho": "8 KB"
+    },
+    {
+      "nome": "gsap-utils",
+      "faz": "Utilitários do gsap.utils: clamp, mapRange, snap, wrap, random e outros.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/greensock/gsap-skills.git",
+        "caminho": "skills/gsap-utils"
+      },
+      "licenca": "MIT",
+      "tamanho": "12 KB"
+    },
+    {
+      "nome": "hallmark",
+      "faz": "Design de sites e páginas novas com cara de projeto desenhado, não gerado.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/Nutlope/hallmark.git",
+        "caminho": "skills/hallmark"
+      },
+      "licenca": "MIT",
+      "tamanho": "7 MB",
+      "nota": "Pesada: tem scripts e referências. A instalação baixa só a pasta da skill."
+    },
+    {
+      "nome": "hyperframes",
+      "faz": "Faz, edita e renderiza vídeo a partir de HTML (HyperFrames), com o contrato de render e o ciclo de trabalho.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/heygen-com/hyperframes.git",
+        "caminho": "skills/hyperframes"
+      },
+      "licenca": "Apache-2.0",
+      "tamanho": "1,4 MB",
+      "nota": "O repositório é grande; a instalação baixa só a pasta da skill. Usa o CLI npm hyperframes."
+    },
+    {
+      "nome": "hyperframes-cli",
+      "faz": "CLI do HyperFrames: criar projeto, checar quadros, editar a linha do tempo, pré-visualizar e renderizar.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/heygen-com/hyperframes.git",
+        "caminho": "skills/hyperframes-cli"
+      },
+      "licenca": "Apache-2.0",
+      "tamanho": "160 KB",
+      "nota": "Depende da skill hyperframes (instale as duas)."
+    },
+    {
+      "nome": "reanimate",
+      "faz": "Clona seção, widget ou animação de um site ou vídeo, quadro a quadro, e verifica contra a referência.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/NiazMorshed2007/reanimate.git",
+        "caminho": "skills/reanimate"
+      },
+      "licenca": "MIT",
+      "tamanho": "64 MB",
+      "nota": "A mais pesada do pacote (a pasta traz binários e exemplos). A instalação baixa só a pasta da skill."
+    },
+    {
+      "nome": "threejs-animation",
+      "faz": "Animação em three.js: keyframes, esqueleto, morph targets e mistura de clipes.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/CloudAI-X/threejs-skills.git",
+        "caminho": "skills/threejs-animation"
+      },
+      "licenca": "MIT",
+      "tamanho": "24 KB"
+    },
+    {
+      "nome": "threejs-asset-pipeline",
+      "faz": "Encolher glTF com gltf-transform: Draco, meshopt, KTX2 e validação.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/CloudAI-X/threejs-skills.git",
+        "caminho": "skills/threejs-asset-pipeline"
+      },
+      "licenca": "MIT",
+      "tamanho": "20 KB"
+    },
+    {
+      "nome": "threejs-fundamentals",
+      "faz": "Base do three.js: cena, câmera, renderer, loop, hierarquia e limpeza.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/CloudAI-X/threejs-skills.git",
+        "caminho": "skills/threejs-fundamentals"
+      },
+      "licenca": "MIT",
+      "tamanho": "24 KB"
+    },
+    {
+      "nome": "threejs-geometry",
+      "faz": "Geometrias do three.js: nativas, BufferGeometry e instâncias.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/CloudAI-X/threejs-skills.git",
+        "caminho": "skills/threejs-geometry"
+      },
+      "licenca": "MIT",
+      "tamanho": "28 KB"
+    },
+    {
+      "nome": "threejs-lighting",
+      "faz": "Luzes e sombras no three.js.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/CloudAI-X/threejs-skills.git",
+        "caminho": "skills/threejs-lighting"
+      },
+      "licenca": "MIT",
+      "tamanho": "24 KB"
+    },
+    {
+      "nome": "threejs-loaders",
+      "faz": "Carregadores do three.js: glTF, texturas, HDR e gerenciamento de carga.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/CloudAI-X/threejs-skills.git",
+        "caminho": "skills/threejs-loaders"
+      },
+      "licenca": "MIT",
+      "tamanho": "24 KB"
+    },
+    {
+      "nome": "threejs-materials",
+      "faz": "Materiais do three.js: PBR, físicos e personalizados.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/CloudAI-X/threejs-skills.git",
+        "caminho": "skills/threejs-materials"
+      },
+      "licenca": "MIT",
+      "tamanho": "28 KB"
+    },
+    {
+      "nome": "threejs-performance",
+      "faz": "Desempenho do three.js: draw calls, instâncias, LOD e memória.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/CloudAI-X/threejs-skills.git",
+        "caminho": "skills/threejs-performance"
+      },
+      "licenca": "MIT",
+      "tamanho": "28 KB"
+    },
+    {
+      "nome": "threejs-postprocessing",
+      "faz": "Pós-processamento no three.js: bloom, profundidade de campo, passes e efeitos.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/CloudAI-X/threejs-skills.git",
+        "caminho": "skills/threejs-postprocessing"
+      },
+      "licenca": "MIT",
+      "tamanho": "28 KB"
+    },
+    {
+      "nome": "threejs-shaders",
+      "faz": "Shaders no three.js: GLSL, ShaderMaterial e TSL.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/CloudAI-X/threejs-skills.git",
+        "caminho": "skills/threejs-shaders"
+      },
+      "licenca": "MIT",
+      "tamanho": "28 KB"
+    },
+    {
+      "nome": "threejs-textures",
+      "faz": "Texturas do three.js: mapas, filtros, ambiente e compressão.",
+      "fonte": {
+        "tipo": "git",
+        "repo": "https://github.com/CloudAI-X/threejs-skills.git",
+        "caminho": "skills/threejs-textures"
+      },
+      "licenca": "MIT",
+      "tamanho": "24 KB"
+    }
+  ],
+  "plugins": [
+    {
+      "nome": "remotion",
+      "tipo": "plugin",
+      "faz": "Skills do Remotion: vídeo programático com React (boas práticas, legendas, áudio, 3D, render).",
+      "fonte": {
+        "tipo": "plugin",
+        "repo": "https://github.com/remotion-dev/claude-code-plugin"
+      },
+      "instalar": "/plugin  (abra o gerenciador de plugins do Claude Code e procure por Remotion)",
+      "licenca": null,
+      "nota": "Fonte confirmada no diretório de plugins do Claude Code. Licença do repositório não declarada; confira antes de redistribuir."
+    },
+    {
+      "nome": "video-editor",
+      "tipo": "plugin",
+      "faz": "Edição de vídeo dentro do Claude Code.",
+      "fonte": null,
+      "instalar": null,
+      "licenca": null,
+      "nota": "Fonte não encontrada nos arquivos de plugin desta máquina; fica sem fonte até alguém indicar o repositório."
+    }
+  ]
+}
