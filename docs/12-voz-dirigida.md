@@ -142,6 +142,8 @@ As vírgulas de respiro e as exclamações fazem o trabalho. O registro completo
 
 **Dois textos, sempre.** O roteiro aprovado fica limpo. O texto dirigido é outro campo (`falas_dirigidas` no roteiro). O filtro e o `vo_montar.py` conferem contra o texto limpo.
 
+**Siglas no fim da frase.** O `eleven_v3` tende a engolir a última letra de uma sigla no fim da fala. Termine a geração com uma palavra a mais e corte no silêncio antes dela, ou escreva a sigla como se fala.
+
 **Dose certa.** Uma marcação por ideia. Com uma marcação por frase, a leitura fica teatral e instável.
 
 ## 12.4 `language_code`: a melodia do português
