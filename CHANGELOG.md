@@ -4,6 +4,37 @@ Todas as mudanças relevantes deste projeto ficam registradas aqui.
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e o projeto adota o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## [3.0.0] — 2026-12-04
+
+### Adicionado
+
+- **Engenharia reversa de anúncios** (capítulo 15, `scripts/engenharia_reversa.py`): desmonta o vídeo de referência em números (cortes, ritmo, folha de quadros) para virar molde, cenas e um clone fiel na estrutura, com texto próprio.
+- **Conferência de cópia** (`scripts/conferir_copia.py`): acusa trechos de roteiro iguais ao da referência, antes de gerar a voz.
+- **Entonação medida** (capítulo 17): régua de ritmo, pitch, finais e pausas (`voz_regua.py`), nota de 0 a 100 por tomada (`voz_nota.py`), conferência acústica de pronúncia (`voz_pronuncia.py`), texto dirigido automático (`voz_dirigir.py`) e lote com escolha da melhor tomada (`voz_lote.py`); `voz_avaliar.py` e `voz_dirigida.py` passam a usar a régua.
+- **Stack ampliada** (capítulo 16): ferramentas e skills novas por etapa e a escolha do motor principal.
+- **Pacote de skills**: a pasta `skills/` traz a skill `fabrica` e `skills/terceiros.json`, com a fonte, a licença e o tamanho das skills de terceiros (GSAP, three.js, HyperFrames, Hallmark, Reanimate e outras). O novo `node fabrica.mjs skills` (`--listar`, `--so`, `--forcar`) liga a fabrica ao Claude Code e baixa as demais direto da fonte, sem redistribuí-las.
+- **`scripts/inicios.py`**: início audível de cada palavra, onde o impacto deve cair.
+- **`scripts/deesser.py`**: de-esser de fase zero para os /s da voz.
+
+### Corrigido
+
+- **Mixagem**: os valores do capítulo 13 (música e sidechain) passam a valer também nos filmes 2D; antes só o 3D os recebia e a cama do 2D ficava cerca de 30 LU abaixo da voz.
+- **Limitador**: `vo_montar.py` ganha um limitador em −1 dBFS, que segura os estouros de plosiva que a compressão levava a 0 dBFS.
+- `.gitignore` passa a incluir `criativos/`, para o trabalho de cliente nunca entrar num clone.
+
+## [2.2.0] — 2026-11-26
+
+### Adicionado
+
+- Narração no tempo (capítulo 1): a imagem não muda no meio da frase, e os tempos saem das palavras medidas no `vo.wav` final.
+- Crítica (capítulos 1 e 8): julgar no movimento, com folha a 4 quadros por segundo e render rápido em movimento, além da folha de contato; achados "filme que só funciona parado" e "começo arrastado".
+- Render e entrega (capítulos 1 e 8): mandar a prévia antes do final, um render pesado por vez, conferir a data do arquivo de saída, e a especificação de filme para apresentação (16:9, cópia para celular, PDF e PPTX com o vídeo embutido, PDF montado das imagens dos slides).
+- Técnicas de motion (capítulo 6): abertura de marca montada no tempo da música e saída por mergulho de claro para claro.
+- 3D (capítulo 11): logo a partir do SVG da marca, furos pela regra par-ou-ímpar, coordenadas absolutas e limpeza do contorno antes do chanfro.
+- Voz (capítulos 8 e 12): o `eleven_v3` engole a última letra de uma sigla no fim da frase, e como contornar.
+- Solução de problemas (capítulo 8): tabela de After Effects por script (3D Clássico com desfoque de movimento, `setParentWithJump`, diálogos, tempo limite do `osascript`, PNG em 8 bits) e a armadilha do zsh com opções do `ffmpeg` numa variável.
+- Guia em PDF atualizado com as mesmas lições.
+
 ## [2.1.1] — 2026-11-17
 
 ### Adicionado

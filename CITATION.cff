@@ -15,8 +15,8 @@ authors:
   - family-names: Molinari
     given-names: Filipe
 type: software
-version: 2.1.1
-date-released: 2026-11-16
+version: 3.0.0
+date-released: 2026-12-04
 license: MIT
 repository-code: "https://github.com/FilipeMolinariMoura/fabrica-de-criativos"
 url: "https://github.com/FilipeMolinariMoura/fabrica-de-criativos"
