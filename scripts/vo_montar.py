@@ -72,10 +72,11 @@ def main():
     aud = os.path.join(filme, "audio")
     os.makedirs(aud, exist_ok=True)
     tmp = os.path.join(aud, "vo_tratada.wav")
-    # tratamento de voz: corta grave, tira lama, presença, ar, compressão suave e o leve aceleramento
+    # tratamento de voz: corta grave, tira lama, presença, ar, compressão suave, limitador em −1 dBFS (e atempo, que fica em 1.0)
     chain = ("highpass=f=80,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=0.9:g=3,"
              "equalizer=f=9500:t=q:w=0.7:g=1.5,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=3,"
-             f"atempo={tempo}")
+             f"atempo={tempo},alimiter=limit=0.891:attack=2:release=50:level=disabled")
+    # o limitador (−1 dBFS) segura os estouros de plosiva que a compressão com ganho levava a 0 dBFS
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tomada, "-af", chain, "-ar", str(SR), "-ac", "1", tmp], check=True)
     ws = whisper(tmp, aud, modelo)
     y, _ = sf.read(tmp)
