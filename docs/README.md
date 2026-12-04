@@ -2,7 +2,7 @@
 
 **100% gratuito e de código aberto, do roteiro ao MP4.**
 
-Este é o manual completo do método, versão 2.0: 15 capítulos numerados, um relatório técnico e a bibliografia. Cada capítulo responde a uma pergunta e termina apontando o próximo. Tudo o que ele ensina roda no seu computador, no Windows, no macOS ou no Linux, sem assinatura e sem marca d'água.
+Este é o manual completo do método, versão 3.0: 18 capítulos numerados (0 a 17), um relatório técnico e a bibliografia. Cada capítulo responde a uma pergunta e termina apontando o próximo. Tudo o que ele ensina roda no seu computador, no Windows, no macOS ou no Linux, sem assinatura e sem marca d'água.
 
 | Etapa | Ferramenta gratuita | Custo |
 |---|---|---|
@@ -76,8 +76,13 @@ Tempo: duas horas de leitura e um render.
 | 12 | [Voz dirigida](12-voz-dirigida.md) | Como chegar a uma narração aprovada de ouvido? |
 | 13 | [Som](13-som.md) | Como fazer trilha, efeitos e mixagem que se ouvem? |
 | 14 | [Making-of: A bancada](14-estudo-de-caso-a-bancada.md) | Como foi feito o anúncio do próprio projeto? |
+| 15 | [Engenharia reversa de anúncios](15-engenharia-reversa.md) | Como transformar o melhor anúncio do nicho em molde, cenas e clone fiel? |
+| 16 | [Stack ampliada](16-stack-ampliada.md) | Que ferramentas e skills novas entram em cada etapa, e qual motor fica como principal? |
+| 17 | [Entonação](17-entonacao.md) | Como medir e acertar a melodia da voz sintética? |
 | — | [Relatório técnico](relatorio-tecnico.md) | A versão em formato de artigo |
 | — | [Referências](referencias.md) | Bibliografia em ABNT |
+
+O pacote de skills que acompanha o manual está em [`skills/`](../skills/) e se instala com `node fabrica.mjs skills`.
 
 O guia em PDF ([`dist/Fabrica-de-Criativos.pdf`](../dist/Fabrica-de-Criativos.pdf)) é a versão diagramada e resumida deste manual.
 

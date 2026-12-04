@@ -62,6 +62,8 @@ Quem rola o feed tem pouca atenção sobrando (Sweller, 1988). Cada quadro deve 
 | **Fundo com campos de luz** (`bgCampos`) | Manchas de luz lentas no lugar de degradê liso | O mesmo degradê do começo ao fim |
 | **Desfoque de movimento** | Média de subquadros no render final a 60 fps | Desfoque aplicado como filtro estático |
 | **Grão** (`grain`) | Ruído com semente, aplicado depois do desfoque | `Math.random`, que faz cada render sair diferente |
+| **Abertura de marca montada no tempo** | O logo chega desmontado: cada peça do vetor voa de profundidades diferentes e pousa numa batida da música, de trás para a frente, com um leve sobressalto ao assentar. A última peça cai no tempo forte, e uma varredura de luz passa logo depois. Todas terminam no mesmo plano, de frente, e o logo assentado é idêntico ao arquivo da marca | Logo girando no vazio; peças que terminam fora de registro |
+| **Saída por mergulho** | A câmera mergulha numa área do quadro com a mesma luminosidade do plano seguinte (claro para claro, escuro para escuro), acelerando no fim, em espaço logarítmico. O corte fica invisível | Cortar de um plano escuro para um claro: o olho pisca |
 | **Cartão final** (`endCard`, `logoSeq`) | Marca animada, CTA em pílula, ícone do canal e a frase falada na tela | CTA só na fala |
 
 ## 6.4 O contrato do render

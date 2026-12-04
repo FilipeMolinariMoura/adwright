@@ -63,6 +63,17 @@ A ficha em branco para preencher a cada rodada é [`templates/critica.md`](../te
 | Áudio | AAC, −14 LUFS integrados (tolerância de ±1), pico ≤ −1 dBTP |
 | Nome | `A01-NOME-CURTO.mp4`, com sufixo de variação (`-ESCURO`, `-IMPACTO`, `-VOZ2`) |
 
+**Filme para apresentação.** Quando o vídeo vai para um projetor ou uma reunião, e não para o feed, a entrega muda:
+
+| Item | Valor |
+|---|---|
+| Resolução | 1920×1080 (16:9), 60 fps |
+| Cópia para celular | 1280×720, para mandar no WhatsApp sem a compressão estragar |
+| Apresentação | PDF e PPTX com o vídeo embutido e uma capa do vídeo escolhida a dedo |
+| PDF | Montado a partir das imagens dos slides, não pelo "imprimir em PDF" do navegador |
+
+O "imprimir em PDF" do Chromium transforma sombras desfocadas em imagens com máscara, e o leitor de PDF do iPhone, do WhatsApp e do Pré-Visualização do macOS mostra cada uma como uma **caixa cinza**. Renderize cada slide em PNG e junte os PNG num PDF. Antes de enviar, abra o PDF no Pré-Visualização ou no celular.
+
 Confira com:
 
 ```bash
@@ -127,6 +138,8 @@ Na produção de A bancada, os dois críticos trabalharam sobre a prévia e devo
 | Legenda sobre o produto | Assunto 170 px mais baixo, topo do celular abaixo de y = 560 | Composição, tipografia |
 | Contraste de legenda insuficiente | Tinta trocada até ≥ 4,5:1 no pior 5% da caixa, medido com `--contrast` | Tipografia |
 | Plano sem movimento no meio do filme | Câmera com deriva lenta em todo plano | Ritmo e movimento |
+| Filme que só funciona parado | Folha a 4 fps e render rápido em movimento antes de aprovar; cada plano com uma ação, não só deriva | Ritmo e movimento |
+| Começo arrastado | Corte os segundos de "chegada" e comprima a montagem até a ação aparecer em 0,5 s | Gancho |
 | Música sumindo nos intervalos da fala | Sidechain mais suave: música cerca de 9 LU abaixo da voz nos vãos | Desenho de som |
 | Efeitos inaudíveis | Nenhum efeito mais de 15 dB abaixo da voz | Desenho de som |
 | Impacto adiantado em relação à palavra | Impacto no início audível da palavra, não no `t0` do Whisper | Ritmo, som |
@@ -146,6 +159,7 @@ Cada ajuste foi aplicado e conferido com a medição refeita. O modelo em branco
 | Duas vozes com volumes diferentes | Cada geração sai num nível | Iguale o loudness das duas antes de montar |
 | Erro de formato na ElevenLabs | 192 kbps não está no seu plano | Use `mp3_44100_128` |
 | A cota acabou | Limite mensal | Confira com `node scripts/eleven.mjs conta` antes do lote |
+| A última sílaba some quando a frase termina em sigla ("...da XPTO.") | O `eleven_v3` encerra a geração cedo demais depois de letras soletradas | Gere com uma palavra a mais no fim (" Obrigado.") e corte no silêncio antes dela |
 
 ### Sincronia
 
@@ -155,6 +169,7 @@ Cada ajuste foi aplicado e conferido com a medição refeita. O modelo em branco
 | O impacto chega antes da palavra | O `t0` do Whisper é adiantado (50 a 235 ms nas medições) | Use o início audível medido no áudio, ou `t0` + 0,10 s |
 | `vo.json: palavra "x" não encontrada` | O roteiro mudou e o filme ainda pede a palavra antiga | Atualize a palavra no filme |
 | O vídeo acaba antes do cartão final | Mixagem antiga, mais curta que o filme | Refaça a mixagem antes do render |
+| A legenda troca antes de a frase terminar | Plano preso ao início da próxima palavra sem olhar o fim da frase | Troque entre frases; meça no `vo.wav` final |
 
 ### Motor 2D
 
@@ -178,6 +193,7 @@ Cada ajuste foi aplicado e conferido com a medição refeita. O modelo em branco
 | Vidro atrás de vidro some | A transmissão do three.js só enxerga objetos opacos | Renderize o vidro em camadas, de trás para a frente |
 | Legenda ilegível sobre a tela | Sem contraste contra o que está atrás | Meça com `--contrast`; mude a tinta ou mova o assunto |
 | Render muito lento num plano | Vidro com transmissão custa várias passadas por amostra | Menos vidro no quadro, ou menos amostras naquele plano |
+| Render trava ou estoura o tempo limite | Vários renders 3D disputando a mesma placa | Um render pesado por vez; testes em paralelo com 16 amostras ou menos |
 | O tempo de render medido parece bom demais | A GPU ainda não terminou quando o cronômetro parou | Force a leitura de um pixel antes de medir |
 
 ### Instalação e ambiente
@@ -195,6 +211,7 @@ O primeiro passo é sempre o mesmo: rode `npm run verificar`. Ele confere cada f
 | Linux: o Chromium não abre | Faltam bibliotecas do sistema | Rode `npx playwright install --with-deps chromium` |
 | Erro de `espeak` na primeira narração do Kokoro | O pacote embutido não encontrou o espeak-ng | Instale o do sistema: macOS `brew install espeak-ng`; Ubuntu e Debian `sudo apt install espeak-ng`; Windows, o instalador `.msi` em <https://github.com/espeak-ng/espeak-ng/releases> |
 | A primeira narração demora muito | O uv está baixando o Python, o Kokoro e o PyTorch (cerca de 1 GB) e o modelo de voz (cerca de 330 MB) | Espere terminar uma vez. Das próximas, é rápido |
+| Um comando do `ffmpeg` "funciona", mas o arquivo não muda | No zsh (padrão do macOS), uma variável sem aspas não é dividida em palavras: `ffmpeg $FLAGS` passa todas as opções como um argumento só, o comando falha e o arquivo antigo fica | Escreva as opções direto no comando, ou use `${=FLAGS}` no zsh. Confira a data do arquivo depois |
 | `whisper` ou `mlx_whisper` não encontrado | O reconhecedor de fala não foi instalado | Mac Apple Silicon: `uv tool install mlx-whisper`. Windows, Linux e Mac Intel: `uv tool install openai-whisper`. Abra um terminal novo |
 
 ### Agente
@@ -205,6 +222,17 @@ O primeiro passo é sempre o mesmo: rode `npm run verificar`. Ele confere cada f
 | Claude Code ignora o Ollama | `ANTHROPIC_API_KEY` está definida | Deixe essa variável vazia (no PowerShell: `$env:ANTHROPIC_API_KEY=""`) |
 | As variáveis do Ollama "somem" | Elas valem só para o terminal em que foram definidas | Defina de novo ao abrir outro terminal |
 | "Permissão negada" no After Effects | O programa não deixa scripts gravarem arquivos | Ative a opção em *Script e expressões* e reabra |
+
+### After Effects por script
+
+| Sintoma | Causa | Solução |
+|---|---|---|
+| "O desfoque de movimento não é suportado pelo renderizador" | A composição está no renderizador 3D avançado novo (`"ADBE Calder"`) | Use `comp.renderer = "ADBE Advanced 3d"`, que é o **3D Clássico** apesar do nome, e tem desfoque de movimento |
+| A peça filha aparece girada ao ligar a um nulo que já está girado | `layer.parent = pai` compensa a pose atual do pai e grava o inverso na Orientação da filha | `layer.setParentWithJump(pai)` mantém os valores locais e a filha passa a seguir o pai |
+| O logo assentado não fica de frente | A câmera olha para o centro do quadro e o logo está acima dele | Pré-composição mais alta, com o logo no centro dela, e reposicione a pré-composição no quadro final |
+| O script para num diálogo "Salvar como" | O projeto novo nunca foi salvo | Salve o `.aep` por script no início (`app.project.save(File(...))`) e envolva o script em `app.beginSuppressDialogs()` |
+| O `osascript` desiste antes de o render acabar | Tempo limite padrão do AppleScript | `with timeout of 3600 seconds` em volta do `DoScriptFile` |
+| Sequência PNG em 16 bits, pesada | Modelo de saída padrão | Modelo de saída de PNG em 8 bits; `ae/logo3d/png16to8.py` converte o que já saiu |
 
 ---
 

@@ -10,7 +10,7 @@ Anúncios em vídeo vertical com **3D fotorrealista**, **voz por IA** e **cada c
 Roda no **Windows**, no **macOS** e no **Linux**, instalado com um comando.
 
 [![Custo R$ 0](https://img.shields.io/badge/custo-R%24%200-2EA44F.svg)](#-de-graça-de-ponta-a-ponta)
-[![Versão](https://img.shields.io/badge/vers%C3%A3o-2.1.1-FF6B4A.svg)](CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-3.0.0-FF6B4A.svg)](CHANGELOG.md)
 [![Windows · macOS · Linux](https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-suportado-0B1416.svg)](#-começar-em-10-minutos)
 [![Node.js 20+](https://img.shields.io/badge/Node.js-20%2B-5FA04E.svg?logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB.svg?logo=python&logoColor=white)](https://www.python.org)
@@ -427,6 +427,7 @@ Funcionam igual no Windows, no macOS e no Linux.
 | `npm run final -- <pasta>` | Versão final em 60 fps, com som |
 | `npm run audio -- <pasta>` | Refaz só a trilha, os efeitos e a mixagem |
 | `npm run checar -- <arquivo.mp4>` | Confere resolução, fps, formato e volume |
+| `npm run skills` | Instala o pacote de skills de criação no Claude Code (veja [Skills](#-skills)) |
 
 Na prévia e no final dá para renderizar só um trecho (`--de 10 --ate 15`), mudar a qualidade (`--spp 64`) ou reaproveitar o áudio já mixado sem refazê-lo (`--sem-audio`).
 
@@ -443,13 +444,14 @@ fabrica-de-criativos/
 ├─ lib/
 │  ├─ 3d/                motor 3D fotorrealista (three.js)
 │  └─ cena.js            primitivas do motor 2D
-├─ scripts/              voz, trilha, montagem da narração, variações, entrega
+├─ scripts/              voz e entonação, trilha, engenharia reversa, variações, entrega
+├─ skills/               a skill fabrica e a lista das skills de terceiros
 ├─ exemplos/
 │  ├─ bancada/           o anúncio 3D desta página
 │  ├─ divulgacao/        anúncio em motion 2D com glassmorphism
 │  └─ demo/              exemplo rápido de um aplicativo
 ├─ templates/            briefing, roteiro, crítica, referências, checklist
-├─ docs/                 o manual completo (15 capítulos)
+├─ docs/                 o manual completo (18 capítulos)
 ├─ dist/                 o guia em PDF
 └─ vendor/motion-reel/   motor 2D e de áudio (MIT)
 ```
@@ -461,7 +463,9 @@ fabrica-de-criativos/
 | **Quero só gerar vídeos** | [Começar em 10 minutos](#-começar-em-10-minutos) e [solução de problemas](docs/08-qualidade-e-solucao-de-problemas.md) |
 | **Quero aprender o método** | [O método em 10 etapas](docs/01-metodo.md) |
 | **Quero o 3D fotorrealista** | [3D fotorrealista](docs/11-3d-fotorrealista.md) e [o making-of de A bancada](docs/14-estudo-de-caso-a-bancada.md) |
-| **Quero a melhor voz** | [Voz dirigida](docs/12-voz-dirigida.md) |
+| **Quero a melhor voz** | [Voz dirigida](docs/12-voz-dirigida.md) e [Entonação](docs/17-entonacao.md) |
+| **Quero clonar a estrutura de um anúncio que funciona** | [Engenharia reversa](docs/15-engenharia-reversa.md) |
+| **Quero ver todas as ferramentas e skills** | [Stack ampliada](docs/16-stack-ampliada.md) |
 | **Quero estudar ou citar** | [Relatório técnico](docs/relatorio-tecnico.md) e [referências](docs/referencias.md) |
 
 O manual completo está em [`docs/`](docs/README.md), e a versão diagramada no [guia em PDF](dist/Fabrica-de-Criativos.pdf).
@@ -483,6 +487,22 @@ O manual completo está em [`docs/`](docs/README.md), e a versão diagramada no 
 | 10 | [Entrega](docs/08-qualidade-e-solucao-de-problemas.md) | MP4 em 60 fps e variações |
 
 </details>
+
+Os capítulos 15 a 17 ampliam o método: a [engenharia reversa de anúncios](docs/15-engenharia-reversa.md), a [stack ampliada](docs/16-stack-ampliada.md) e a [entonação medida](docs/17-entonacao.md).
+
+---
+
+## 🧩 Skills
+
+A pasta [`skills/`](skills/) traz o pacote de skills de criação para o Claude Code: a skill **fabrica** (o método completo, nossa) e a lista das skills de terceiros que o método usa (GSAP, three.js, HyperFrames, Hallmark, Reanimate e outras), em [`skills/terceiros.json`](skills/terceiros.json). O conteúdo das de terceiros não é copiado para cá: cada uma é baixada do repositório do autor, com a licença dele.
+
+```bash
+node fabrica.mjs skills            # liga a skill fabrica e instala as de terceiros em ~/.claude/skills
+node fabrica.mjs skills --listar   # mostra o pacote, a fonte e a licença de cada uma
+node fabrica.mjs skills --so gsap-core   # instala só uma
+```
+
+Nada que já esteja instalado é sobrescrito sem `--forcar`. Precisa de Node e git; funciona no Windows, no macOS e no Linux (no Windows a skill fabrica é copiada em vez de ligada). Os plugins Remotion e video-editor vêm pelo `/plugin` do Claude Code e aparecem na mesma lista.
 
 ---
 
@@ -567,7 +587,7 @@ Se o projeto te ajudou, deixe uma ⭐. Isso ajuda mais gente a encontrá-lo.
   author  = {Molinari, Filipe},
   title   = {Fábrica de Criativos: anúncios em vídeo a partir de código, com 3D fotorrealista e IA},
   year    = {2026},
-  version = {2.1.1},
+  version = {3.0.0},
   url     = {https://github.com/FilipeMolinariMoura/fabrica-de-criativos}
 }
 ```

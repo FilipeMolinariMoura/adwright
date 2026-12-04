@@ -627,6 +627,7 @@ const corte   = wt('ele') - 2 / 60;    <span class="c">// o corte vai dois quadr
 <div class="box dica"><b>Corte antes, golpe na hora</b><p>O olho precisa de um instante para ler a imagem nova: corte dois quadros antes. O impacto vai no início <i>audível</i> da palavra.</p></div>
 <div class="box atencao"><b>Use o início audível</b><p>O tempo de palavra do Whisper fica de 50 a 235 ms antes do som, com média perto de 140 ms (medido). Para o que precisa bater, use o início medido no áudio, ou <code>t0</code> + 0,10 s.</p></div>
 </div>
+<div class="box dica"><b>A imagem não muda no meio da frase</b><p>Legenda, plano e animação trocam entre frases, nunca antes de a frase falada terminar. E os tempos saem das palavras medidas no <code>vo.wav</code> final, já tratado, não do arquivo da geração.</p></div>
 
 <!-- 12 LOOK-DEV -->
 <section class="chap"><span class="mk">QQc12QQ</span>
@@ -824,6 +825,7 @@ node lib/3d/render.mjs --film exemplos/bancada --contrast   <span class="c"># co
   <li><b>Entregue material, e não conclusões</b>A prévia, as referências, o roteiro e a rubrica.</li>
   <li><b>Peça medição e ajuste em número</b>"A legenda encosta no celular" não basta. "Desça o assunto para o topo do celular ficar abaixo de y = 560" basta.</li>
   <li><b>Peça só o que melhorar</b>O crítico rende mais quando procura ajustes.</li>
+  <li><b>Julgue no movimento</b>Folha de contato com dois quadros por plano esconde um filme que é uma sequência de slides. Olhe também uma folha a 4 quadros por segundo e um render rápido em movimento (640 px, 10 fps).</li>
 </ol>
 <h3>O que a crítica independente encontra</h3>
 <table>
@@ -832,7 +834,8 @@ node lib/3d/render.mjs --film exemplos/bancada --contrast   <span class="c"># co
   <tr><td>Fundo claro sem temperatura</td><td>Fundo osso quente no lugar de cinza neutro; brancos perto de 225</td></tr>
   <tr><td>Legenda sobre o produto</td><td>Uma linha de base para as legendas; o assunto desce</td></tr>
   <tr><td>Contraste de legenda</td><td>≥ 4,5:1 no pior 5% da caixa, medido com <code>--contrast</code></td></tr>
-  <tr><td>Gancho sem ação imediata</td><td>Ação visível em até 0,5 s, ideia clara em 1,5 s</td></tr>
+  <tr><td>Gancho sem ação imediata</td><td>Ação visível em até 0,5 s, ideia clara em 1,5 s; corte os segundos de "chegada"</td></tr>
+  <tr><td>Filme que só funciona parado</td><td>Cada plano com uma ação, não só deriva de câmera</td></tr>
   <tr><td>Música sumindo nos intervalos</td><td>Música cerca de 9 LU abaixo da voz nos vãos</td></tr>
 </table>
 <p class="small">Régua: 8 = eu colocaria no ar; 10 = não distingo de um filme de produto de estúdio. Critério de saída: todos os critérios ≥ 8. A rubrica completa está em <code>docs/08-qualidade-e-solucao-de-problemas.md</code>, e a ficha em branco em <code>templates/critica.md</code>.</p>
@@ -855,7 +858,10 @@ node lib/3d/render.mjs --film exemplos/bancada --contrast   <span class="c"># co
   <tr><td>Resolução e quadros</td><td>1080×1920 (9:16), 60 fps no final e 30 fps na prévia</td></tr>
   <tr><td>Vídeo</td><td>H.264, yuv420p, CRF 16</td></tr>
   <tr><td>Áudio</td><td>AAC, −14 LUFS integrados (±1), pico de até −1 dBTP</td></tr>
+  <tr><td>Filme para apresentação</td><td>1920×1080 (16:9), 60 fps, mais uma cópia 1280×720 para o celular</td></tr>
+  <tr><td>Apresentação com o filme</td><td>PDF e PPTX com o vídeo embutido. O PDF sai das imagens dos slides: o "imprimir em PDF" do navegador vira caixas cinzas no iPhone e no WhatsApp</td></tr>
 </table>
+<div class="box dica"><b>Três hábitos que evitam retrabalho</b><p>Mande a prévia antes do final. Um render pesado por vez: dois renders 3D disputam a mesma placa e podem estourar o tempo limite. Confira a data do arquivo de saída: um comando que falha calado deixa o MP4 antigo no lugar.</p></div>
 <h3>Variações em um comando (motor 2D)</h3>
 <table>
   <tr><th>Eixo</th><th>Comando</th><th>O que muda</th></tr>
@@ -1000,6 +1006,10 @@ uv run scripts/voz_dirigida.py bloco c01 &lt;voice_id&gt; ana --tomadas 5 --rote
   <tr><td>O vídeo acaba antes do cartão final</td><td>Refaça a mixagem antes do render (<code>npm run audio</code>)</td></tr>
   <tr><td>Padrão de pontos no desfoque (3D)</td><td>192 amostras ou mais em movimento; 768 em quadro parado</td></tr>
   <tr><td>Quadros diferentes a cada render</td><td>Ruído com semente; tudo calculado a partir de <i>t</i></td></tr>
+  <tr><td>Última sílaba some quando a frase termina em sigla (ElevenLabs v3)</td><td>Gere com uma palavra a mais no fim e corte no silêncio antes dela</td></tr>
+  <tr><td>Logo 3D com letras moles ou furos preenchidos</td><td>Parta do SVG, nunca do PNG; converta para coordenadas absolutas e calcule os furos pela regra par-ou-ímpar</td></tr>
+  <tr><td><code>ffmpeg</code> "funciona", mas o arquivo não muda (zsh)</td><td>Opções direto no comando, ou <code>${=FLAGS}</code>; o zsh não divide variáveis sem aspas</td></tr>
+  <tr><td>After Effects: sem desfoque de movimento no 3D</td><td><code>comp.renderer = "ADBE Advanced 3d"</code> (o 3D Clássico); para ligar a um nulo girado, <code>setParentWithJump</code></td></tr>
   <tr><td>Modelo aberto se perde na tarefa</td><td>Contexto de 32 mil tokens ou mais; uma etapa por vez</td></tr>
   <tr><td>Claude Code ignora o Ollama</td><td>Deixe <code>ANTHROPIC_API_KEY</code> vazia; defina as variáveis de novo em cada terminal</td></tr>
 </table>
