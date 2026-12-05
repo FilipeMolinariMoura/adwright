@@ -2,64 +2,61 @@ name: ci
 
 on:
   push:
-    branches: [main]
   pull_request:
 
-# Só conferências rápidas: nada de npm install, Chromium, render ou chamada a API paga.
+# Só conferências rápidas: nada de Chromium, GPU, render nem chamada a API paga.
 jobs:
-  sintaxe:
+  conferir:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: lts/*
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
 
-      # Sintaxe (JS, Python, shell), JSON, imports contra o package.json, arquivos que os filmes de exemplo
-      # pedem (lib/3d, exemplos/bancada), peças da versão 2 e caminhos locais ou chaves esquecidos em texto.
-      - name: conferência do repositório (o mesmo que make sintaxe)
-        run: node scripts/checar_sintaxe.mjs
-
-      # As três etapas abaixo repetem a sintaxe incluindo a pasta vendor/, que o script acima pula.
-      - name: node --check em todo .js e .mjs
+      # PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: o teste não abre navegador.
+      - name: dependências (npm ci, ou npm install sem lockfile)
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
         run: |
-          find . -type f \( -name '*.js' -o -name '*.mjs' \) \
-            -not -path './node_modules/*' -not -path './out/*' -print0 \
-            | xargs -0 -n1 node --check
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
 
-      - name: python -m py_compile em todo .py
+      - name: node --check em fabrica.mjs e lib/
         run: |
-          find . -type f -name '*.py' -not -path './node_modules/*' -not -path './out/*' -print0 \
-            | xargs -0 python -m py_compile
+          node --check fabrica.mjs
+          find lib -type f \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -n1 node --check
 
-      - name: JSON válido
-        run: |
-          find . -type f -name '*.json' -not -path './node_modules/*' -not -path './out/*' -print0 \
-            | xargs -0 -n1 python -m json.tool > /dev/null
+      - name: python -m py_compile scripts/*.py
+        run: python -m py_compile scripts/*.py
 
-      # A voz dirigida monta as requisições a partir do modelo de roteiro e só imprime: não precisa de chave
-      # nem gasta crédito. Se o formato de templates/roteiro.json quebrar, esta etapa avisa.
-      - name: voz dirigida em --dry-run (não chama a API)
+      # Sintaxe do repositório, JSON, imports contra o package.json e caminhos locais esquecidos em texto.
+      - name: conferência do repositório (npm run check)
+        run: npm run check
+
+      # Frontmatter, links, caminhos CLAUDE_PLUGIN_ROOT, evals e versão do plugin.
+      - name: skills e plugin (npm run validar)
+        run: npm run validar
+
+      # Plataformas simuladas, argumentos, validador e instalador em pasta temporária.
+      - name: testes rápidos
+        run: node scripts/testar_fabrica.mjs
+
+      # A voz dirigida monta as requisições e só imprime: não precisa de chave nem gasta crédito.
+      - name: voz dirigida em --dry-run
         run: |
           python scripts/voz_dirigida.py --help > /dev/null
           python scripts/voz_dirigida.py amostras VOZ ci --id c02-voz-dirigida --roteiros templates/roteiro.json --dry-run
           python scripts/voz_dirigida.py bloco c02-voz-dirigida f1 ci --so-voz f1 --tomadas 2 --roteiros templates/roteiro.json --dry-run
           python scripts/voz_dirigida.py dialogo c02-voz-dirigida ci --tomadas 1 --roteiros templates/roteiro.json --dry-run
 
-      - name: ajuda dos atalhos (Makefile e scripts de finalização)
+      - name: ajuda dos atalhos
         run: |
           make ajuda
           bash scripts/finalizar.sh --help > /dev/null
           bash scripts/finalizar3d.sh --help > /dev/null
-
-      - name: shellcheck (informativo, não bloqueia)
-        continue-on-error: true
-        run: |
-          sudo apt-get install -y shellcheck >/dev/null 2>&1 || true
-          find . -type f -name '*.sh' -not -path './node_modules/*' -print0 | xargs -0 shellcheck -S warning

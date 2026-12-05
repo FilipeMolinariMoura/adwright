@@ -1,6 +1,6 @@
 {
   "name": "fabrica-de-criativos",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "Kit para produzir anúncios verticais (9:16) com IA e código: filmes 3D fotorrealistas em three.js ou motion 2D em canvas, renderizados quadro a quadro; narração grátis (Kokoro, Fish Audio) ou dirigida (ElevenLabs); trilha e efeitos sintetizados; mixagem em -14 LUFS.",
   "type": "module",
   "private": true,
@@ -17,7 +17,9 @@
     "contato": "node fabrica.mjs contato",
     "checar": "node fabrica.mjs checar",
     "skills": "node fabrica.mjs skills",
-    "check": "node scripts/checar_sintaxe.mjs"
+    "check": "node scripts/checar_sintaxe.mjs",
+    "validar": "node scripts/validar_skills.mjs",
+    "testar": "node scripts/testar_fabrica.mjs"
   },
   "dependencies": {
     "three": "^0.187.0"

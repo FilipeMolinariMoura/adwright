@@ -10,7 +10,7 @@
 //   node fabrica.mjs audio <pasta-do-filme>            só o áudio (trilha, efeitos, mixagem em -14 LUFS)
 //   node fabrica.mjs contato <pasta-do-filme>          folha de contato e folha de celular
 //   node fabrica.mjs checar <arquivo.mp4> [...]        confere resolução, fps, pixel, áudio, loudness e pico
-//   node fabrica.mjs skills [--listar] [--so <nome>] [--forcar]   instala o pacote de skills de criação no Claude Code
+//   node fabrica.mjs skills [--listar] [--so <nome>] [--forcar]   liga as 12 skills da Fábrica e instala as de terceiros no Claude Code
 //   node fabrica.mjs ajuda                             esta lista
 //
 // Os mesmos comandos pelo npm: npm run previa -- exemplos/bancada (o "--" separa o que é do npm).
@@ -645,26 +645,33 @@ async function cmdVerificar() {
 }
 
 // ------------------------------------------------------------------ skills
-// Liga a skill "fabrica" (deste repositório) e instala as de terceiros a partir da fonte de skills/terceiros.json.
+// Liga todas as skills de skills/ com SKILL.md (as da Fábrica; cópia no Windows) e instala as de terceiros a partir da fonte de skills/terceiros.json.
 // O conteúdo das skills de terceiros não é redistribuído aqui: cada uma é baixada do repositório do autor.
 function pastaDeSkills() {
   return process.env.SKILLS_DESTINO ? path.resolve(process.env.SKILLS_DESTINO) : path.join(os.homedir(), '.claude', 'skills');
 }
 const existeLink = (p) => { try { fs.lstatSync(p); return true; } catch { return false; } };
-function ligarFabrica(destino, forcar) {
-  const origem = path.join(RAIZ, 'skills', 'fabrica');
-  const alvo = path.join(destino, 'fabrica');
+function skillsDaFabrica() {
+  const base = path.join(RAIZ, 'skills');
+  return fs.readdirSync(base, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && fs.existsSync(path.join(base, e.name, 'SKILL.md')))
+    .map((e) => e.name).sort();
+}
+function ligarSkill(nome, destino, forcar) {
+  const origem = path.join(RAIZ, 'skills', nome);
+  const alvo = path.join(destino, nome);
   if (!fs.existsSync(path.join(origem, 'SKILL.md'))) falhar(`não achei ${origem}`);
   if (existeLink(alvo)) {
     let mesma = false;
     try { mesma = fs.realpathSync(alvo) === fs.realpathSync(origem); } catch { /* link quebrado */ }
-    if (mesma && !WIN) return console.log(`${SIMBOLO.pulado} fabrica: já ligada a esta pasta`);
-    if (!forcar) return console.log(`${SIMBOLO.pulado} fabrica: já existe em ${alvo} (use --forcar para trocar)`);
+    if (mesma && !WIN) { console.log(`${SIMBOLO.pulado} ${nome}: já ligada a esta pasta`); return 'ja'; }
+    if (!forcar) { console.log(`${SIMBOLO.pulado} ${nome}: já existe em ${alvo} (use --forcar para trocar)`); return 'ja'; }
     fs.rmSync(alvo, { recursive: true, force: true });
   }
   fs.mkdirSync(destino, { recursive: true });
-  if (WIN) { fs.cpSync(origem, alvo, { recursive: true }); console.log(`${verde(SIMBOLO.ok)} fabrica: copiada para ${alvo} (no Windows é cópia; rode de novo com --forcar depois de atualizar o repositório)`); }
-  else { fs.symlinkSync(origem, alvo, 'dir'); console.log(`${verde(SIMBOLO.ok)} fabrica: ligada a ${alvo}`); }
+  if (WIN) { fs.cpSync(origem, alvo, { recursive: true }); console.log(`${verde(SIMBOLO.ok)} ${nome}: copiada para ${alvo} (no Windows é cópia; rode de novo com --forcar depois de atualizar o repositório)`); }
+  else { fs.symlinkSync(origem, alvo, 'dir'); console.log(`${verde(SIMBOLO.ok)} ${nome}: ligada a ${alvo}`); }
+  return 'ok';
 }
 function baixarSkill(sk, destino, forcar) {
   const alvo = path.join(destino, sk.nome);
@@ -697,17 +704,20 @@ function cmdSkills(pos, o) {
   const lista = JSON.parse(fs.readFileSync(path.join(RAIZ, 'skills', 'terceiros.json'), 'utf8'));
   const destino = pastaDeSkills();
   const todas = lista.skills || [];
+  const nossas = skillsDaFabrica();
   if (o.listar) {
-    console.log(`${negrito('skills/fabrica')}  (nossa; ligada em ${path.join(destino, 'fabrica')})`);
+    console.log(`${negrito(`da Fábrica (${nossas.length})`)}  (neste repositório; ligadas em ${destino})`);
+    for (const n of nossas) console.log(`  ${n}`);
+    console.log(`\n${negrito(`terceiros (${todas.length})`)}  (baixados da fonte de cada autor)`);
     for (const s of todas) console.log(`  ${s.nome.padEnd(24)} ${(s.fonte ? s.fonte.repo.replace(/^https:\/\/github\.com\//, '').replace(/\.git$/, '') : 'SEM FONTE').padEnd(34)} ${(s.licenca || 'licença n/d').padEnd(11)} ${s.tamanho || ''}\n  ${fraco(s.faz)}`);
     console.log(`\n${negrito('Plugins do Claude Code')} (instalados pelo /plugin, não por este comando)`);
     for (const p of lista.plugins || []) console.log(`  ${p.nome.padEnd(24)} ${p.fonte ? p.fonte.repo : 'SEM FONTE'}\n  ${fraco(p.faz)}${p.instalar ? `\n  ${fraco('instalar: ' + p.instalar)}` : ''}`);
     return 0;
   }
-  if (o.so && o.so !== 'fabrica' && !todas.some((s) => s.nome === o.so)) falhar(`não conheço a skill "${o.so}". Veja: node fabrica.mjs skills --listar`);
+  if (o.so && !nossas.includes(o.so) && !todas.some((s) => s.nome === o.so)) falhar(`não conheço a skill "${o.so}". Veja: node fabrica.mjs skills --listar`);
   passo(`skills em ${destino}`);
   const cont = { ok: 0, ja: 0, 'sem-fonte': 0, erro: 0 };
-  if (!o.so || o.so === 'fabrica') ligarFabrica(destino, o.forcar);
+  for (const n of nossas.filter((x) => !o.so || o.so === x)) cont[ligarSkill(n, destino, o.forcar)]++;
   const alvos = o.so ? todas.filter((s) => s.nome === o.so) : todas;
   if (alvos.some((s) => s.fonte) && !resolverPrograma('git')) falhar(`as skills de terceiros precisam do git. Como instalar: ${WIN ? 'winget install -e --id Git.Git' : MAC ? 'xcode-select --install' : 'sudo apt install git'}`);
   for (const s of alvos) cont[baixarSkill(s, destino, o.forcar)]++;
@@ -737,8 +747,8 @@ function cmdAjuda() {
   ${negrito('node fabrica.mjs checar')} entrega/finais/bancada.mp4
       confere resolução, fps, pixel, áudio, loudness (-14 LUFS) e pico; PASSA ou FALHA
   ${negrito('node fabrica.mjs skills')} [--listar] [--so gsap-core] [--forcar]
-      liga a skill fabrica ao Claude Code e instala as skills de terceiros de skills/terceiros.json
-      (--listar mostra o pacote; --so instala uma; sem --forcar nada que já existe é sobrescrito)
+      liga todas as skills de skills/ (as 12 da Fábrica) ao Claude Code e instala as de terceiros de skills/terceiros.json
+      (--listar mostra da Fábrica e terceiros; --so instala uma; sem --forcar nada que já existe é sobrescrito)
 
 Opções de previa e final:
   --de S --ate S     renderiza só esse trecho, em segundos (teste rápido; o arquivo ganha _<de>-<ate>s no nome)

@@ -4,6 +4,21 @@ Todas as mudanças relevantes deste projeto ficam registradas aqui.
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e o projeto adota o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## [4.0.0] — 2026-12-05
+
+### Adicionado
+
+- **Biblioteca de 12 skills por frente** em `skills/`: fabrica (roteador), roteiro-e-copy, engenharia-reversa, voz-dirigida, edicao, motion-2d, 3d-fotorrealista, som, critica-e-qualidade, variacoes-em-lote, identidade-visual e entrega. Cada uma com `SKILL.md`, `references/` e `evals/evals.json`.
+- **Plugin e marketplace do Claude Code** em `.claude-plugin/` (`plugin.json` e `marketplace.json`).
+- **Validador** `scripts/validar_skills.mjs` (`npm run validar`): frontmatter, links, caminhos `${CLAUDE_PLUGIN_ROOT}`, evals e versão do plugin; PASSA ou FALHA por skill.
+- **CI** em `.github/workflows/ci.yml`: sintaxe, validador e testes rápidos, sem Chromium, GPU nem chave de API.
+
+### Alterado
+
+- `node fabrica.mjs skills` liga todas as skills da Fábrica (link simbólico; cópia no Windows), mantendo as de terceiros e as opções `--listar`, `--so` e `--forcar`.
+- O manual passa a ter só as regras globais; o detalhe de cada etapa mora na skill correspondente.
+- README em inglês e em português.
+
 ## [3.0.0] — 2026-12-04
 
 ### Adicionado
