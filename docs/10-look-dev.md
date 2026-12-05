@@ -63,7 +63,7 @@ Em ordem de peso no resultado.
 | # | O que | Por que pesa |
 |---|---|---|
 | 1 | **Profundidade de campo por acumulação, não por pós-processamento** | Lente fina de verdade: a borda do celular, vidro atrás de vidro e o reflexo no chão desfocam certo sem tratamento especial |
-| 2 | **Pretos de verdade** | O fundo escuro emite quase nada. Percentil 5 de luminância medido: 6/255 no quadro A e 4/255 no B, dentro da meta de ≤ 8/255 |
+| 2 | **Pretos de verdade** | O fundo escuro emite quase nada. Meta: percentil 5 de luminância ≤ 8/255 |
 | 3 | **Especular só do ambiente em tudo que é liso** | Uma luz que se move dentro da própria área imprime um pontinho por amostra num vidro. Vidro e polidos recebem das luzes só o difuso e a sombra |
 | 4 | **Um softbox por plano, posicionado por cálculo** | Em vez de girar o HDRI até dar sorte, calcula-se a direção que o vidro da tela espelha para a câmera daquele plano e põe-se um cartão de luz ali. É a faixa de luz no canto da tela |
 | 5 | **Digitais** | Um mapa de rugosidade (escaneamento real, CC0) sobre o vidro. Só aparece onde há reflexo. É o detalhe que mais "vira foto" |
@@ -91,7 +91,7 @@ O motor 3D do kit é rasterizado na GPU, o que o torna rápido o bastante para 6
 | **Digitais de uso** | Marcas de toque e arrasto em vez de palma inteira | Um mapa de toques e arrastos de polegar |
 | **Bokeh com caráter** | Disco que se deforma perto das bordas | O filme final já aplica o "olho de gato" nas bordas do quadro |
 
-O filme da bancada já incorpora três refinamentos no mundo claro: foco de luz no chão, fibra de papel e sombra de contato por objeto.
+Refinamentos úteis no mundo claro: foco de luz no chão, fibra de papel e sombra de contato por objeto.
 
 ## 10.6 Diagnóstico rápido: sintoma e ajuste
 

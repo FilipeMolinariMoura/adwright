@@ -3,8 +3,7 @@
 Uso:
   uv run --with numpy --with praat-parselmouth python scripts/voz_pronuncia.py <tomada.wav> <palavras.json> [--json saida.json]
 
-Hoje confere "IA" (dita "i-á", tônica no á): /i/ seguido de /a/ aberto com pelo menos 70 ms e tão forte quanto o /i/.
-Sem isso a voz disse "ii", "iê" ou "Ía".
+Confere "IA" (dita "i-á", tônica no á): /i/ seguido de /a/ aberto com pelo menos 70 ms e tão forte quanto o /i/.
 Sai com código 1 se alguma ocorrência falhar.
 """
 import json, sys
@@ -13,8 +12,7 @@ import numpy as np, parselmouth
 
 def checar_ia(snd, a, b):
     """"i-á" certo: /a/ aberto (F1 > 600 Hz, F2 < 1700 Hz) por pelo menos 70 ms e tão forte quanto o /i/ (até 1,5 dB
-    abaixo): a tônica é o á. Calibrado em 03/12: as tomadas reprovadas de ouvido ("ii", "Ía") tinham 5 a 15 ms de /a/
-    e 2,4 a 3,9 dB a menos que o /i/; as boas, 95 a 170 ms e diferença de -0,8 a +1,8 dB."""
+    abaixo): a tônica é o á."""
     fm = snd.to_formant_burg(max_number_of_formants=5, maximum_formant=5000)
     it = snd.to_intensity(minimum_pitch=100)
     tt = np.arange(max(0, a - 0.02), min(snd.xmax, b + 0.08), 0.005)

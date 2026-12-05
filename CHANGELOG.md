@@ -18,8 +18,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e
 
 ### Corrigido
 
-- **Mixagem**: os valores do capítulo 13 (música e sidechain) passam a valer também nos filmes 2D; antes só o 3D os recebia e a cama do 2D ficava cerca de 30 LU abaixo da voz.
-- **Limitador**: `vo_montar.py` ganha um limitador em −1 dBFS, que segura os estouros de plosiva que a compressão levava a 0 dBFS.
+- **Mixagem**: os valores do capítulo 13 (música e sidechain) valem também nos filmes 2D.
+- **Limitador**: `vo_montar.py` ganha um limitador em −1 dBFS, que segura os estouros de plosiva.
 - `.gitignore` passa a incluir `criativos/`, para o trabalho de cliente nunca entrar num clone.
 
 ## [2.2.0] — 2026-11-26
@@ -57,7 +57,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e
 
 ### Alterado
 
-- Documentação e guia em PDF reescritos em tom de manual: cada lição virou recomendação de boa prática, e o capítulo 14 virou o making-of de A bancada.
+- Documentação e guia em PDF reescritos em tom de manual; o capítulo 14 é o making-of de A bancada.
 - O capítulo 4 passa a apresentar os serviços pagos como opcionais, para ir além numa etapa específica.
 
 ## [2.0.1] — 2026-11-16
@@ -69,12 +69,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e
 
 ### Alterado
 
-- O vídeo de A bancada passa a usar a trilha gerada por IA (estilo trailer), escolhida de ouvido entre três opções. A imagem é a mesma: só o áudio foi refeito.
+- O exemplo A bancada usa trilha gerada por IA (estilo trailer).
 - Capítulo 13 da documentação: seção sobre a música produzida como opção paga.
 
 ## [2.0.0] — 2026-11-16
 
-A versão 2 leva o método do vídeo correto ao vídeo com cara de filme de produto: motor 3D fotorrealista, pesquisa de referências, look-dev, voz dirigida e crítica independente, todos com medição.
+Motor 3D fotorrealista, pesquisa de referências, look-dev, voz dirigida e crítica independente, todos com medição.
 
 ### Adicionado
 
@@ -85,7 +85,7 @@ A versão 2 leva o método do vídeo correto ao vídeo com cara de filme de prod
 - **`scripts/finalizar3d.sh`** e os atalhos `make contato3d`, `contraste3d`, `audio3d`, `previa3d`, `final3d`, `voz-amostras` e `voz-dirigida`.
 - **Duas etapas novas no método**: pesquisa de referências (etapa 2) e look-dev (etapa 6). O método passa de 8 para 10 etapas.
 - **Crítica independente**: dois críticos que não construíram o filme, um de imagem e um de montagem e som, com medições objetivas e correções numéricas. Rubrica ampliada.
-- **Documentação**: manual renumerado de 0 a 14, com capítulos novos sobre pesquisa de referências, look-dev, 3D fotorrealista, voz dirigida, som e o estudo de caso; índice com caminhos de leitura; relatório técnico na versão 2; bibliografia ampliada.
+- **Documentação**: manual renumerado de 0 a 14, com capítulos novos sobre pesquisa de referências, look-dev, 3D fotorrealista, voz dirigida, som e o estudo de caso; índice com caminhos de leitura; relatório técnico; bibliografia ampliada.
 - **Modelos novos** em `templates/`: quadro de referências e quadros de estilo.
 - **Padrão de repositório**: código de conduta, política de segurança, formulários de issue e modelo de pull request.
 
@@ -93,21 +93,18 @@ A versão 2 leva o método do vídeo correto ao vídeo com cara de filme de prod
 
 - **A crítica do construtor deixa de ser aprovação.** O critério de saída passa a ser "todos os critérios ≥ 8 pela crítica independente, ou exceção registrada por escrito".
 - **A etapa de voz muda de ordem**: o tom é aprovado em amostras curtas antes de gerar o roteiro inteiro. A conferência automática passa a ser descrita como filtro, e a aprovação é de ouvido.
-- **Roteiro do anúncio do projeto** reescrito no meio (de 84 para 78 palavras); o gancho ficou.
 - **Mixagem**: o sidechain da música passa a ser configurável (`--duck-threshold`, `--duck-ratio`, `--duck-attack`, `--duck-release`, `--music-db`), por uma alteração local de uma linha em `vendor/motion-reel` (documentada em `vendor/README.md`).
 - `scripts/voz_por_frase.py` aceita o motor ElevenLabs além da Fish Audio.
 - `scripts/voz_avaliar.py` termina lembrando que a aprovação final da voz é de ouvido.
-- README, guia em PDF e `CITATION.cff` reescritos para a versão 2.
+- README, guia em PDF e `CITATION.cff` atualizados.
 - O campo `falas_v3` do roteiro dá lugar a `falas_dirigidas` (o antigo continua aceito).
 
-### Destaques técnicos
+### Regras medidas
 
-- **Rubrica com medição.** Ocupação do quadro, preto profundo (percentil 5 ≤ 8/255) e cortes secos passam a ser medidos contra as referências.
-- **Crítica independente.** Dois críticos que não construíram o filme, um de imagem e um de montagem e som, devolvem ajustes em números.
-- **Voz aprovada em amostras de tom.** O filtro automático confere palavras e entonação; a emoção é aprovada de ouvido, antes de gerar o roteiro inteiro.
-- **Som medido além do loudness.** Música cerca de 9 LU abaixo da voz nos intervalos e nenhum efeito mais de 15 dB abaixo da voz.
-- **Impacto no início audível da palavra.** O `t0` do Whisper fica de 50 a 235 ms adiantado; impactos usam o início medido no áudio.
-- **Contraste de legenda medido** no quadro renderizado, com meta de 4,5:1.
+- Rubrica com medição: ocupação do quadro, preto profundo (percentil 5 ≤ 8/255) e cortes secos.
+- Som: música cerca de 9 LU abaixo da voz nos intervalos; nenhum efeito mais de 15 dB abaixo da voz.
+- Impacto no início audível da palavra (o `t0` do Whisper adianta de 50 a 235 ms).
+- Contraste de legenda medido no quadro renderizado, meta 4,5:1.
 
 ### Escopo
 

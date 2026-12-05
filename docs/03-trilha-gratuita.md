@@ -45,7 +45,7 @@ Os nomes e tamanhos dos modelos mudam rápido. Confira <https://ollama.com/libra
 
 **Você não precisa do agente para gerar vídeos.** Os comandos deste capítulo bastam para rodar os exemplos e fazer um anúncio novo. O agente ajuda a escrever o roteiro e a criar cenas novas.
 
-**Para o render 3D**, a placa integrada dá conta. Num notebook Apple M1 Pro com 16 GB e GPU integrada, os 35 segundos de A bancada a 60 fps saem em cerca de 40 minutos. Uma placa mais simples renderiza o mesmo filme em mais tempo, ou com menos amostras por quadro (`--spp`).
+**Para o render 3D**, a placa integrada dá conta. Num notebook com GPU integrada, 35 segundos a 60 fps saem em cerca de 40 minutos. Uma placa mais simples renderiza o mesmo filme em mais tempo, ou com menos amostras por quadro (`--spp`).
 
 ## 3.3 Passo 1: abra o terminal e baixe o projeto
 

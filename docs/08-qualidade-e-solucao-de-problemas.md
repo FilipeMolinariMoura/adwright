@@ -129,7 +129,7 @@ node lib/3d/render.mjs --film exemplos/bancada --contrast
 
 ## 8.6 O que a crítica independente encontra
 
-Na produção de A bancada, os dois críticos trabalharam sobre a prévia e devolveram listas de ajuste com números. Os tipos de achado se repetem em quase todo filme, e por isso valem como lista de conferência.
+Os dois críticos trabalham sobre a prévia e devolvem listas de ajuste com números. Os tipos de achado se repetem em quase todo filme, e por isso valem como lista de conferência.
 
 | Tipo de achado | Exemplo de ajuste em número | Critério que sobe |
 |---|---|---|
@@ -144,7 +144,7 @@ Na produção de A bancada, os dois críticos trabalharam sobre a prévia e devo
 | Efeitos inaudíveis | Nenhum efeito mais de 15 dB abaixo da voz | Desenho de som |
 | Impacto adiantado em relação à palavra | Impacto no início audível da palavra, não no `t0` do Whisper | Ritmo, som |
 
-Cada ajuste foi aplicado e conferido com a medição refeita. O modelo em branco para registrar as rodadas de revisão é [`templates/critica.md`](../templates/critica.md).
+O modelo em branco para registrar as rodadas de revisão é [`templates/critica.md`](../templates/critica.md).
 
 ## 8.7 Solução de problemas
 

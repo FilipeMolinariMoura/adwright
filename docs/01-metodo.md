@@ -100,7 +100,7 @@ Duas regras de precisão:
 - **O corte vai dois quadros antes da palavra.** O olho precisa de um instante para ler a imagem nova.
 - **A imagem não muda no meio da frase.** Legenda, plano e animação trocam entre frases, nunca antes de a frase falada terminar. Quem assiste lê e ouve ao mesmo tempo; a troca no meio da fala parte a ideia em duas.
 - **Meça os tempos no áudio final.** Corte e evento saem das palavras medidas no `vo.wav` já tratado e acelerado, não do arquivo da geração. Cada tratamento muda os tempos em alguns centésimos.
-- **O impacto vai no início audível da palavra.** O tempo que o Whisper grava (`t0`) fica adiantado em relação ao som: nas medições de A bancada, de 50 a 235 ms, com média perto de 140 ms. Tudo o que precisa "bater" numa palavra usa o início de energia medido no áudio, ou `t0` mais uns 0,10 s.
+- **O impacto vai no início audível da palavra.** O tempo que o Whisper grava (`t0`) fica adiantado em relação ao som: de 50 a 235 ms, com média perto de 140 ms. Tudo o que precisa "bater" numa palavra usa o início de energia medido no áudio, ou `t0` mais uns 0,10 s.
 
 ## 1.6 Look-dev
 

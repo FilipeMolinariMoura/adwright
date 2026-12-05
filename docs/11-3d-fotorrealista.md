@@ -208,7 +208,7 @@ window.seek = (t) => pipe.render(stage, t, { spp, fps, typeTex, frame });
 window.filmReady = true;
 ```
 
-O passo a passo usado em A bancada:
+Passo a passo:
 
 1. **Carregue o `vo.json` e monte os tempos.** Uma tabela `T` com o instante de cada palavra que importa, e uma tabela `CUT` com os cortes: o início da frase menos dois quadros.
 2. **Descreva cada plano como um objeto** com quatro partes: o mundo de luz, o que as telas mostram em *t*, a função `at(t)` que posiciona objetos e devolve a câmera, e a legenda.

@@ -6,7 +6,7 @@ O [capítulo 12](12-voz-dirigida.md) ensina a dirigir a voz. Este capítulo mede
 
 ## 17.1 A régua
 
-Meça a voz do anúncio de referência (capítulo 15) depois de separar a voz da trilha. Num locutor masculino brasileiro de anúncio de resposta direta, frases curtas em staccato, a régua medida foi:
+Meça a voz do anúncio de referência (capítulo 15) depois de separar a voz da trilha. Num locutor masculino brasileiro de anúncio de resposta direta, frases curtas em staccato, a régua é:
 
 | Medida | Faixa que passa |
 |---|---|
@@ -31,7 +31,7 @@ uv run scripts/voz_avaliar.py voz/<id>      # palavras certas e fim de frase
 
 ## 17.2 O que mais muda a entonação, em ordem
 
-1. **O modelo.** Num teste com o mesmo clone de voz e o mesmo texto, o ElevenLabs v3 saiu lento (3,7 sílabas por segundo), achatado (10 semitons) e com pausas de 0 a 1,5 s. O v4, com o texto dirigido, saiu dentro da régua em tudo (4,9 sílabas por segundo, 14 semitons, todas as afirmações descendo, pausas de 0,3 s). Antes de mexer em qualquer outra coisa, teste o modelo mais novo.
+1. **O modelo.** Use o ElevenLabs v4 com texto dirigido: o v3 tende a sair lento, achatado e com pausas irregulares. Antes de mexer em qualquer outra coisa, teste o modelo mais novo.
 2. **A performance de origem.** No clone instantâneo e na troca de voz (speech to speech), o modelo copia a leitura que recebe. Uma amostra de clone gravada calma e lenta gera anúncio calmo e lento. Grave 1 a 2 minutos **no estilo do anúncio**.
 3. **Quebra de frase.** Uma ideia por frase. Em lista, ponto e não vírgula: "Mistura. Assa. Embala." Cada item ganha a própria queda.
 4. **Pontuação no fim.** Ponto final em toda afirmação. Nada de "!" no staccato e nada de cauda do tipo "Tá?".
@@ -68,12 +68,12 @@ Custo de referência: cada variação de um roteiro de 20 s gasta cerca de 350 c
 
 O Whisper escreve a palavra certa mesmo quando a voz a pronuncia errado, então a fidelidade de texto não pega esse defeito. Duas camadas resolvem:
 
-1. **Grafia de pronúncia no texto dirigido.** `scripts/voz_dirigir.py` troca a palavra pela grafia que a voz lê certo (tabela `PRONUNCIA`). A tela do filme continua com a grafia normal. Medido: escrito "IA", o Eleven v4 às vezes diz "ii" ou "iê"; escrito "i-á", ele diz /i/ e depois /a/ aberto. "IA", "I.A." e "I A" geram o mesmo áudio, byte a byte.
+1. **Grafia de pronúncia no texto dirigido.** `scripts/voz_dirigir.py` troca a palavra pela grafia que a voz lê certo (tabela `PRONUNCIA`). A tela do filme continua com a grafia normal. Escrito "IA", a voz às vezes diz "ii" ou "iê"; escrito "i-á", diz /i/ e depois /a/ aberto. "IA", "I.A." e "I A" geram o mesmo áudio.
 2. **Checagem acústica de cada tomada.** `scripts/voz_pronuncia.py` mede os formantes da palavra: "i-á" tem de começar em /i/ (F1 < 380 Hz, F2 > 1800 Hz) e chegar a /a/ aberto (F1 ≥ 560 Hz, F2 ≤ 1650 Hz). O `voz_lote.py` descarta a tomada que falhar.
 
 Para uma palavra nova na tabela: gere a mesma frase com 4 a 6 grafias, mesma voz e mesma semente, meça e fique com a que passa em todas as ocorrências.
 
-**Armadilhas dos conferidores** (achadas no lote de 30, em 03/12):
+**Armadilhas dos conferidores** 
 - **Junção das palavras do Whisper.** Cada palavra já vem com o espaço do começo; uma palavra sem espaço é continuação da anterior ("e" + "-mail", "R$ 2" + ".000"). Junte sem acrescentar espaço.
 - **Números, moeda e coloquial.** O roteiro diz "onze", "dois mil reais", "tava"; o Whisper escreve "11", "R$ 2.000", "estava". O `voz_avaliar.py` compara tudo por extenso.
 - **Grafias que o Whisper parte.** "i-á" volta como "IA", como "i" + "á" ou, depois de "a", como "aí há". O `voz_pronuncia.py` reconhece as três formas. Uma checagem que não acha a palavra aprova sem medir, então confira o número de ocorrências.

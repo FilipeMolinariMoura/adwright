@@ -119,16 +119,7 @@ A lista completa está no capítulo 8.7. Estas custaram mais tempo:
 | `ffmpeg $FLAGS` não faz nada no zsh | Opções direto no comando, ou `${=FLAGS}` |
 | Renders 3D em paralelo estourando o tempo limite | Um por vez |
 
-## 7. Como o dono do repositório trabalha
-
-- Responde rápido e em português. Prefere ver o resultado a ler o relatório.
-- Aprova voz de ouvido: mande primeiro amostras curtas de tom (gancho e CTA) e só então o roteiro inteiro.
-- Quer a prévia antes do final e o vídeo enviado assim que existe.
-- Gosta de ver o After Effects trabalhando na janela aberta. Os scripts não podem abrir diálogos.
-- É econômico com tokens e com a máquina: execuções enxutas, uma coisa pesada por vez, e revisão do lote inteiro no fim.
-- Pede nível "estúdio" (filme de lançamento de SaaS, 3D fotorrealista). Visual "cru" ou de modelo pronto volta.
-
-## 8. Prompt para abrir uma sessão nova
+## 7. Prompt para abrir uma sessão nova
 
 ```text
 Leia ~/Projetos/FilipeMolinariMoura/fabrica-de-criativos/HANDOFF.md e siga o método da

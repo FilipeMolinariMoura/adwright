@@ -19,7 +19,7 @@ Os preços mudam. Confira nas páginas oficiais antes de orçar.
 
 ## 4.2 Quanto custa uma narração
 
-Os números abaixo são da narração de A bancada, o anúncio do próprio projeto, em novembro de 2026.
+Valores de referência para uma narração de anúncio de 35 s.
 
 | Item | Valor | Natureza do dado |
 |---|---|---|
@@ -55,7 +55,7 @@ O `.env` nunca vai para o repositório: o `.gitignore` já o exclui. Não cole a
 
 ## 4.4 Narração dirigida com a ElevenLabs
 
-Esta é a receita da narração de A bancada. O [capítulo 12](12-voz-dirigida.md) traz o processo inteiro.
+Receita de referência. O [capítulo 12](12-voz-dirigida.md) traz o processo inteiro.
 
 | Parâmetro | Voz 1 (roteiro) | Voz 2 (fecho) |
 |---|---|---|

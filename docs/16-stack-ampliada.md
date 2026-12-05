@@ -2,7 +2,7 @@
 
 [← 15. Engenharia reversa](15-engenharia-reversa.md) · [Índice](README.md) · Próximo: [17. Entonação →](17-entonacao.md)
 
-> Levantamento feito em 3 de dezembro de 2026, com instalação e teste num Mac Apple Silicon (M1 Pro, 16 GB, macOS sem Homebrew, Node 22.23, uv 0.13). Versões, licenças e preços mudam: confira de novo antes de publicar.
+> Versões, licenças e preços mudam: confira de novo antes de publicar.
 
 Este capítulo avalia quinze ferramentas e skills de agente candidatas a entrar no método. Para cada uma: o que é, a licença, em que etapa ela entra, como instalar, como usar e, tão importante quanto, quando **não** usar. No fim está a recomendação de arquitetura: qual motor de render fica como principal.
 
@@ -10,23 +10,23 @@ A regra que guiou a escolha é a mesma do resto do manual: nada entra no método
 
 ## 16.1 Mapa: o que entra em qual etapa
 
-| Ferramenta | Tipo | Licença | Etapa principal | Situação nesta máquina |
-|---|---|---|---|---|
-| reanimate | Skill de agente | MIT | 2. Referências e engenharia reversa; 9. Crítica | Skill instalada; scripts pedem Bun (não instalado) |
-| whisper.cpp | CLI em C/C++ | MIT | 5. Narração no tempo; 2. Referências | Compilado e testado |
-| Remotion | Biblioteca e CLI (React) | Própria: grátis até 3 pessoas | 7. Filme (motor alternativo) | Render de 2 s testado; skills só no nível de projeto |
-| MediaPipe | Biblioteca Python | Apache-2.0 | 2. Referências; 7. Filme | Testado num ambiente uv temporário |
-| rembg | CLI e biblioteca Python | MIT | 6. Look-dev; 7. Filme | Instalado e testado |
-| Demucs | CLI e biblioteca Python | MIT | 2. Referências; 8. Som | Instalado e testado |
-| auto-editor | CLI | Unlicense (domínio público) | 4. Voz (tomadas brutas); 2. Referências | Já instalado; testado |
-| OpenMontage | Sistema de agente completo | AGPL-3.0 | Referência de orquestração | Não instalado (licença e peso) |
-| HyperFrames | Biblioteca, CLI e skills | Apache-2.0 | 7. Filme (motor alternativo) | Render de 2 s testado (GSAP e three.js); skills instaladas |
-| ElevenLabs (skills) | Skills de agente | MIT | 4. Voz; 8. Som | Não instaladas (pedem login e chave) |
-| canvas-design | Skill de agente | Apache-2.0 | 6. Look-dev | Instalada |
-| threejs-skills | Coleção de skills | MIT | 7. Filme (3D) | Instaladas (11 de 13) |
-| emil-design-eng | Skill de agente | MIT | 6. Look-dev; 7. Filme; 9. Crítica | Instalada, com `choreograph` e `animation-vocabulary` |
-| gsap-skills | Coleção de skills | MIT | 7. Filme | Instaladas (5 de 8) |
-| Hallmark | Skill de agente | MIT | Páginas de apoio (aprovação, landing) | Instalada, sem o gancho de edição |
+| Ferramenta | Tipo | Licença | Etapa principal |
+|---|---|---|---|
+| reanimate | Skill de agente | MIT | 2. Referências e engenharia reversa; 9. Crítica |
+| whisper.cpp | CLI em C/C++ | MIT | 5. Narração no tempo; 2. Referências |
+| Remotion | Biblioteca e CLI (React) | Própria: grátis até 3 pessoas | 7. Filme (motor alternativo) |
+| MediaPipe | Biblioteca Python | Apache-2.0 | 2. Referências; 7. Filme |
+| rembg | CLI e biblioteca Python | MIT | 6. Look-dev; 7. Filme |
+| Demucs | CLI e biblioteca Python | MIT | 2. Referências; 8. Som |
+| auto-editor | CLI | Unlicense (domínio público) | 4. Voz (tomadas brutas); 2. Referências |
+| OpenMontage | Sistema de agente completo | AGPL-3.0 | Referência de orquestração |
+| HyperFrames | Biblioteca, CLI e skills | Apache-2.0 | 7. Filme (motor alternativo) |
+| ElevenLabs (skills) | Skills de agente | MIT | 4. Voz; 8. Som |
+| canvas-design | Skill de agente | Apache-2.0 | 6. Look-dev |
+| threejs-skills | Coleção de skills | MIT | 7. Filme (3D) |
+| emil-design-eng | Skill de agente | MIT | 6. Look-dev; 7. Filme; 9. Crítica |
+| gsap-skills | Coleção de skills | MIT | 7. Filme |
+| Hallmark | Skill de agente | MIT | Páginas de apoio (aprovação, landing) |
 
 As skills ficam em `~/.claude/skills` (nível de usuário), instaladas pelo instalador oficial `npx skills add`, que registra a origem para `npx skills update`. Os CLIs Python ficam em `~/.local/bin` pelo `uv tool install`.
 
@@ -157,7 +157,7 @@ O JSON completo (`-ojf`) traz `t_dtw` de cada token em centésimos de segundo.
 
 **Etapa.** 4. Voz, só para gravação **humana** bruta: tirar respiros longos e silêncios antes de montar. 2. Referências: encurtar uma gravação de tela de produto antes de capturar as telas.
 
-**Instalação.** Já está em `~/.local/bin` pela uv (versão 29.3.1). A mais nova no GitHub é a 31.11.0 (28/11/2026): `uv tool upgrade auto-editor` atualiza se o PyPI já tiver a versão; senão, use o binário da página de versões.
+**Instalação.** `uv tool install auto-editor`; para atualizar, `uv tool upgrade auto-editor` (ou use o binário da página de versões).
 
 **Uso típico.**
 
@@ -352,7 +352,7 @@ npx hyperframes init meu-filme --resolution portrait --skip-skills --non-interac
 
 Pede Node 22.19 ou mais novo. Sem `--skip-skills`, o `init` instala skills por conta própria.
 
-As skills: o caminho oficial é `npx skills add heygen-com/hyperframes`, mas o repositório é pesado e o clone estourou o tempo do instalador nesta conexão. O que funcionou foi um clone parcial só das duas pastas, instalado pelo mesmo instalador:
+As skills: o caminho oficial é `npx skills add heygen-com/hyperframes`, mas o repositório é pesado. Se o instalador estourar o tempo, faça um clone parcial só das duas pastas e instale pelo mesmo instalador:
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/heygen-com/hyperframes /tmp/hf-skills
@@ -370,9 +370,9 @@ npx hyperframes render -f 60 --crf 16 -o renders/filme.mp4
 npx hyperframes render --batch variacoes.json      # um vídeo por linha
 ```
 
-**Testes.** GSAP: 2 s, 1080×1920, 60 fps em 9,4 s com 2 processos. three.js (cena desenhada no evento `hf-seek`): 2 s a 60 fps em 8,0 s com 1 processo; dois renders seguidos deram quadros idênticos byte a byte (`framemd5`). O evento `hf-seek` aceita `e.detail.waitUntil(promessa)`, o que permite, em tese, ligar a nossa acumulação de amostras por quadro dentro dele (não testado).
+**Determinismo.** Dois renders seguidos dão quadros idênticos byte a byte (`framemd5`). O evento `hf-seek` aceita `e.detail.waitUntil(promessa)`, o que permite, em tese, ligar a nossa acumulação de amostras por quadro dentro dele (não testado).
 
-**Armadilhas vistas no teste.** Composição sem linha do tempo GSAP precisa de `data-no-timeline` na raiz, senão cada render espera 45 s à toa. O modelo do `init` carrega o GSAP de CDN: copie para `assets/`. As skills pedem para mandar um "aviso de uso" à HeyGen no início de cada sessão (pode recusar), e o lançador delas roda sempre a versão mais nova do npm.
+**Armadilhas.** Composição sem linha do tempo GSAP precisa de `data-no-timeline` na raiz, senão cada render espera 45 s à toa. O modelo do `init` carrega o GSAP de CDN: copie para `assets/`. As skills pedem para mandar um "aviso de uso" à HeyGen no início de cada sessão (pode recusar), e o lançador delas roda sempre a versão mais nova do npm.
 
 **Quando não usar.** Para o 3D da casa enquanto a acumulação não estiver portada e medida. Para recursos Pro sem decisão de custo. Quando um filme depende de `vo.json` e `wt()`: dá para ler o `vo.json` na composição, mas isso precisa ser escrito (não existe pronto).
 
@@ -426,18 +426,6 @@ Os critérios, um a um:
 2. Uma prova de conceito da acumulação do `lib/3d` dentro de `hf-seek` com `waitUntil`, medindo tempo por quadro e igualdade byte a byte contra o render atual de um trecho de 2 s da bancada.
 3. Se os dois passarem, migrar o motor 2D (`lib/cena.js`) para composições HyperFrames e manter o `lib/3d` como está, chamado pelo mesmo `seek(t)`.
 4. O Remotion só volta à mesa se aparecer um caso de produto com modelos React guiados por dados em escala de nuvem.
-
-## 16.8 O que ficou instalado nesta máquina
-
-| Item | Onde |
-|---|---|
-| `rembg` 2.0.88, `demucs` 4.1.0, `cmake` 4.5.1 | `~/.local/bin`, pela `uv tool` |
-| `whisper-cli` (whisper.cpp, commit `1978877`, Metal) | `~/.local/bin`; código em `~/.local/src/whisper.cpp` |
-| Modelo `ggml-large-v3-turbo-q5_0.bin` | `~/.local/share/whisper.cpp/models` |
-| Modelo `u2netp` do rembg | `~/.rembg/models` |
-| Skills: canvas-design, gsap-core, gsap-timeline, gsap-plugins, gsap-utils, gsap-performance, onze de three.js, emil-design-eng, choreograph, animation-vocabulary, hyperframes, hyperframes-cli, hallmark, reanimate | `~/.claude/skills` |
-| HyperFrames e Remotion | Sem instalação global; rodam por `npx` ou dentro de cada projeto |
-| MediaPipe | Sem instalação global; ambiente do uv criado sob demanda pelo script |
 
 ---
 

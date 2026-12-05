@@ -7,12 +7,12 @@ Regras (para Eleven v3/v4):
   - [serious] na abertura;
   - uma ênfase por frase, em CAIXA ALTA, na primeira palavra de conteúdo;
   - lista em staccato (3 ou mais frases curtas seguidas, ou 3 ou mais frases de até 5 palavras que começam com a
-    mesma palavra, como "Sem X. Sem Y. Sem Z."): [short pause] entre TODOS os itens, sem [rushed]. Medido em 03/12:
-    com [rushed] os itens saem colados (40 a 180 ms); com [short pause] entre eles, 170 a 350 ms (ref: 250 a 360);
+    mesma palavra, como "Sem X. Sem Y. Sem Z."): [short pause] entre TODOS os itens, sem [rushed]
+    (que cola os itens); pausa de item alvo: 170 a 360 ms;
   - [short pause] antes da pergunta-ponte ("E o que ele fez?"), antes da resposta a ela e antes do CTA;
   - pontuação final preservada; nada de "!" no staccato;
-  - grafia de pronúncia (PRONUNCIA): "IA" vai como "i-á", porque escrito "IA" a voz às vezes diz "ii" ou "iê"
-    (medido em 03/12; confira com voz_pronuncia.py). A tela continua com "IA".
+  - grafia de pronúncia (PRONUNCIA): "IA" vai como "i-á"
+    (confira com voz_pronuncia.py). A tela continua com "IA".
 Quem já tem falas_dirigidas escritas à mão é preservado, a não ser com --sobrescrever.
 """
 import json, re, sys

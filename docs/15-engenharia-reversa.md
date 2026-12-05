@@ -116,4 +116,4 @@ Só depois do clone aprovado. O que costuma dar para superar:
 - Nada de depoimento, número de clientes ou resultado inventado.
 - Narração sintética segue as políticas da plataforma de anúncios.
 
-> **Conferência de copy, antes da voz.** `python3 scripts/conferir_copia.py <roteiros.json> refs/*.json` lista cada fala com 4 ou mais palavras seguidas iguais a uma referência. Estrutura genérica pode ficar; gancho, bordão e frase de efeito da referência não. Em 03/12, duas varreduras manuais deixaram passar 12 frases copiadas: só a conferência automática pegou tudo. Texto trocado depois da voz custa voz nova e remontagem do filme.
+> **Conferência de copy, antes da voz.** `python3 scripts/conferir_copia.py <roteiros.json> refs/*.json` lista cada fala com 4 ou mais palavras seguidas iguais a uma referência. Estrutura genérica pode ficar; gancho, bordão e frase de efeito da referência não. A varredura manual deixa passar frases copiadas; use a conferência automática. Texto trocado depois da voz custa voz nova e remontagem do filme.

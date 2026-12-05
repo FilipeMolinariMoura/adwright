@@ -40,7 +40,7 @@ Todas valem para a pesquisa descrita abaixo.
 
 ## 9.2 A tabela de referências
 
-Levantamento de 16 nov. 2026. Dezessete entradas em seis grupos. Os endereços estão em [referencias.md](referencias.md#filmes-e-anúncios-de-referência).
+Dezessete entradas em seis grupos. Os endereços estão em [referencias.md](referencias.md#filmes-e-anúncios-de-referência).
 
 ### A. A régua de acabamento
 

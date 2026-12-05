@@ -44,12 +44,12 @@ No motor 2D, `trilha.json` é escrito à mão. No motor 3D, o filme o calcula a 
 
 ### Alternativa paga: música gerada por IA, alinhada à fala
 
-A trilha sintetizada casa sozinha com a fala e é grátis, com timbre eletrônico. Quando o anúncio pede uma música de mais impacto, com textura de produção, gere-a na **ElevenLabs Music** e alinhe-a à narração com `scripts/trilha_eleven.py`. Foi assim a trilha publicada de A bancada.
+A trilha sintetizada casa sozinha com a fala e é grátis, com timbre eletrônico. Quando o anúncio pede uma música de mais impacto, com textura de produção, gere-a na **ElevenLabs Music** e alinhe-a à narração com `scripts/trilha_eleven.py`. 
 
 O processo tem três passos:
 
 1. **Planejar sobre a fala.** O arquivo `musica.json` do filme descreve a música em seções: introdução tensa, queda em "Ele foi programado", respiro nas três perguntas, subida, tensão e final no CTA. O plano usado está em [`exemplos/bancada/musica.json`](../exemplos/bancada/musica.json).
-2. **Gerar tomadas e escolher de ouvido.** Em A bancada, seis faixas em três estilos (trailer, bass house e trap); as favoritas foram ouvidas já no vídeo, e a de trailer ficou.
+2. **Gerar tomadas e escolher de ouvido.** Gere faixas em estilos diferentes e ouça as favoritas já no vídeo.
 3. **Alinhar medindo.** A geração não garante os tempos exatos pedidos (uma introdução de 3,0 s pode sair com 3,9 a 4,5 s), e é por isso que o script mede: acha no áudio a virada (o maior salto de energia no começo) e o impacto final, leva a virada para `reveal` e o impacto para `cta`, e estica o tempo de cada trecho sem mudar o tom.
 
 ```bash
@@ -60,7 +60,7 @@ npm run audio -- exemplos/bancada        # refaz efeitos e mixagem com a música
 
 No macOS e no Linux, a última linha também pode ser `make audio3d FILME=exemplos/bancada`.
 
-Na tomada publicada, a virada foi medida em 4,12 s e o impacto final em 30,32 s. Para caírem em 2,40 s e 29,02 s, os dois trechos foram esticados em 1,6% e 2,0%. Quando uma tomada pede mais de 8%, o script usa um esticamento único e avisa onde o impacto final caiu.
+O script estica os trechos para a virada e o impacto final caírem nos tempos do filme. Quando a tomada pede mais de 8%, usa um esticamento único e avisa onde o impacto final caiu.
 
 Boas práticas:
 
@@ -85,13 +85,11 @@ Cada evento visual do filme tem uma linha: instante, rótulo e som.
 
 Os instantes são os **mesmos** que movem a imagem (`T.editor` é o início audível de "editor"). Por construção, o som cai no quadro do evento.
 
-Sons usados em A bancada: `whoosh` (deslize, com duração e faixa de frequência), `click`, `tick`, `thud` (batida grave), `blip`, `pop` e `impact`.
+Sons disponíveis: `whoosh` (deslize, com duração e faixa de frequência), `click`, `tick`, `thud` (batida grave), `blip`, `pop` e `impact`.
 
 ## 13.4 A mixagem
 
 `mix.mjs` soma voz, música e efeitos, abaixa a música enquanto há voz (*sidechain*) e masteriza em **−14 LUFS integrados e pico verdadeiro de até −1 dBTP**, conforme ITU-R BS.1770 e EBU R 128.
-
-O arquivo final de A bancada mediu −14,0 LUFS e −1,3 dBTP.
 
 ## 13.5 Mixagem que se ouve: os ajustes recomendados
 
@@ -126,7 +124,7 @@ As quatro opções `--duck-*` e a `--music-db` são uma extensão de uma linha n
 
 ### Faça cada efeito ser ouvido
 
-Efeito que fica de 15 a 27 dB abaixo da voz some na prática. Meça o pico de cada evento contra a voz e ajuste. Em A bancada, com 44 eventos de som, a mixagem final segue estas escolhas:
+Efeito que fica de 15 a 27 dB abaixo da voz some na prática. Meça o pico de cada evento contra a voz e ajuste. A mixagem segue estas escolhas:
 
 | Situação | Escolha |
 |---|---|
@@ -140,7 +138,7 @@ Efeito que fica de 15 a 27 dB abaixo da voz some na prática. Meça o pico de ca
 
 ### Mantenha o filme vivo depois da última palavra
 
-O cartão final é parte do anúncio. Em A bancada, um acorde entra logo depois de "hoje", a música se mantém até o fim, e o botão pulsa em duas batidas com um som suave.
+O cartão final é parte do anúncio. Um acorde entra logo depois de "hoje", a música se mantém até o fim, e o botão pulsa em duas batidas com um som suave.
 
 ## 13.6 As regras do som
 
