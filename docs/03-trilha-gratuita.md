@@ -223,7 +223,7 @@ npm run checar -- entrega/finais/meu-anuncio.mp4
 
 Na prévia e no final dá para renderizar só um trecho (`--de 10 --ate 15`), mudar a qualidade do 3D (`--spp 64`), mudar os quadros por segundo (`--fps 30`) ou reaproveitar a mixagem que já existe, sem refazer o áudio (`--sem-audio`). Para refazer só a trilha, os efeitos e a mixagem: `npm run audio -- criativos/meu-anuncio`.
 
-Para um filme 3D, comece copiando `exemplos/bancada` e trocando o roteiro, as telas e os objetos. O [capítulo 11](11-3d-fotorrealista.md) explica o motor e o [capítulo 14](14-estudo-de-caso-a-bancada.md) mostra o filme plano a plano.
+Para um filme 3D, comece copiando `exemplos/bancada` e trocando o roteiro, as telas e os objetos. O [capítulo 11](11-3d-fotorrealista.md) explica o motor e o [capítulo 14](14-estudo-de-caso-a-bancada.md) traz os comandos para reproduzi-lo.
 
 ## 3.9 A voz gratuita: Kokoro
 

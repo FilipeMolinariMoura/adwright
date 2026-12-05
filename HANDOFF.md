@@ -21,7 +21,7 @@ Para uma sessão nova (Claude Code ou outro agente) produzir **qualquer** anúnc
 
 **Exemplos de referência (o nível a alcançar):**
 
-- `exemplos/bancada/`: anúncio 3D fotorrealista de 35 s. É o padrão de qualidade. O making-of completo está em `docs/14-estudo-de-caso-a-bancada.md`.
+- `exemplos/bancada/`: anúncio 3D fotorrealista de 35 s. É o padrão de qualidade. Como reproduzi-lo está em `docs/14-estudo-de-caso-a-bancada.md`.
 - `exemplos/divulgacao/`: o vídeo de divulgação do próprio repositório.
 - `exemplos/demo/`: o exemplo 2D mínimo (`npm run demo`).
 
@@ -32,7 +32,7 @@ Para uma sessão nova (Claude Code ou outro agente) produzir **qualquer** anúnc
 Nesta ordem. Cada um leva poucos minutos.
 
 1. `docs/01-metodo.md`: as 10 etapas e as regras de tempo (corte, frase, impacto).
-2. `docs/14-estudo-de-caso-a-bancada.md`: como as etapas viraram um filme de verdade.
+2. `docs/14-estudo-de-caso-a-bancada.md`: como reproduzir o exemplo e as decisões que viraram regra.
 3. `docs/08-qualidade-e-solucao-de-problemas.md`: a rubrica, a especificação de entrega e a tabela de problemas conhecidos.
 4. O capítulo do motor escolhido: `docs/06-tecnicas-de-motion.md` (2D) ou `docs/11-3d-fotorrealista.md` (3D).
 5. `docs/12-voz-dirigida.md` e `docs/13-som.md`, antes de mexer em voz e trilha.

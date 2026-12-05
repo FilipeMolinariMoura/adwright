@@ -73,7 +73,7 @@ Full table in [references/armadilhas-e-materiais.md](references/armadilhas-e-mat
 ## 8. References
 - [docs/10](../../docs/10-look-dev.md): look-dev, ruler, what makes frames read as photographs, cost per frame
 - [docs/11](../../docs/11-3d-fotorrealista.md): accumulation pipeline, studio light, materials, commands, performance
-- [docs/14](../../docs/14-estudo-de-caso-a-bancada.md): a full film, shot list and decisions
+- [docs/14](../../docs/14-estudo-de-caso-a-bancada.md): how to reproduce a full film, and the decisions that became rules
 - [references/lookdev.md](references/lookdev.md)
 - [references/escrever-um-filme.md](references/escrever-um-filme.md)
 - [references/armadilhas-e-materiais.md](references/armadilhas-e-materiais.md)

@@ -1,6 +1,6 @@
 # Referências
 
-[Índice](README.md) · [Relatório técnico](relatorio-tecnico.md)
+[Índice](README.md)
 
 Formato ABNT NBR 6023. Os endereços foram acessados em novembro de 2026.
 

@@ -170,7 +170,7 @@ O tratamento é uma frase e uma tabela.
 
 **A frase:** *o filme se passa num estúdio de produto, sobre uma bancada; tudo o que o roteiro cita vira objeto físico fotografado com lente longa.* A timeline vira blocos de vidro em trilhos. A voz vira uma régua de pinos metálicos que sobem com o áudio real. "Custa zero" vira uma alavanca que estala.
 
-**A tabela:** um plano por linha, com fala, assunto, câmera, luz, texto na tela, saída e som. A do filme final está no [capítulo 14](14-estudo-de-caso-a-bancada.md#143-lista-de-planos).
+**A tabela:** um plano por linha, com fala, assunto, câmera, luz, texto na tela, saída e som.
 
 Duas decisões de tratamento que valem como regra geral:
 
