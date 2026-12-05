@@ -1,0 +1,53 @@
+{
+  "skill": "variacoes-em-lote",
+  "evals": [
+    {
+      "prompt": "O anúncio da padaria foi aprovado. Faz 12 variações trocando o nicho para academia, ótica e farmácia.",
+      "expected_behaviors": [
+        "Monta a matriz com um eixo por variação e o primeiro de cada molde como clone quase literal",
+        "Roda a conferência de cópia e pede aprovação de uma amostra de 3 a 5 roteiros antes de escrever o resto",
+        "Usa um agente por filme, cada um escrevendo só na própria pasta"
+      ],
+      "checks": [
+        "python3 scripts/conferir_copia.py roteiros.json refs/*.json sai com código 0",
+        "bash skills/variacoes-em-lote/scripts/confere-pasta.sh <film> imprime PASS para cada filme"
+      ]
+    },
+    {
+      "prompt": "Quero renderizar os 12 finais ao mesmo tempo para ganhar tempo.",
+      "expected_behaviors": [
+        "Recusa o render paralelo e explica que a placa de vídeo trava ou estoura o tempo",
+        "Envolve cada render final na trava global, um por vez",
+        "Mantém voz, inícios e mixagem em paralelo"
+      ],
+      "checks": [
+        "Todo render final usa bash skills/variacoes-em-lote/scripts/trava-render.sh node fabrica.mjs final <film>",
+        "Nunca há dois renders finais simultâneos"
+      ]
+    },
+    {
+      "prompt": "O agente do filme c07 renderizou por cima do filme-base.",
+      "expected_behaviors": [
+        "Procura no script e no film.js a referência à pasta errada com confere-pasta.sh",
+        "Restaura o filme-base e corrige o caminho antes de qualquer outra etapa",
+        "Passa a rodar a conferência antes de cada etapa"
+      ],
+      "checks": [
+        "confere-pasta.sh sai com código 1 no filme com referência para fora e imprime FAIL",
+        "Depois da correção, imprime PASS"
+      ]
+    },
+    {
+      "prompt": "Faz a mesma peça com outra voz e tema escuro.",
+      "expected_behaviors": [
+        "Usa variante.py com --tema escuro e --voz, sem reescrever o filme",
+        "Refaz vo_montar.py com --tempo 1.0 e --pausa-max alto na tomada final",
+        "Confere a nota da voz (85 ou mais) e o npm run checar"
+      ],
+      "checks": [
+        "python3 scripts/variante.py <film> voz2 --tema escuro --voz <take.wav> cria <film>-voz2",
+        "O comando de vo_montar da versão final usa --tempo 1.0"
+      ]
+    }
+  ]
+}

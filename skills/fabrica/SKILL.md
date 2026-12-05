@@ -1,66 +1,108 @@
 ---
 name: fabrica
-description: Método da Fábrica de Criativos para produzir anúncios e vídeos orgânicos em código (tipografia cinética, 2D, 3D fotorrealista, voz com entonação medida) e identidades visuais com componentes. Use quando pedirem criativo, anúncio, reels, stories, vídeo orgânico, roteiro de anúncio, lote de roteiros, narração, "fazer igual a este vídeo", clonar ou fazer engenharia reversa de um anúncio, identidade visual, kit de marca, componentes ou design system para qualquer projeto.
+description: Entry point and router of the Fábrica de Criativos library. Reads the user's intent and assembles the path through the 12 skills (roteiro-e-copy, engenharia-reversa, voz-dirigida, edicao, motion-2d, 3d-fotorrealista, som, critica-e-qualidade, variacoes-em-lote, identidade-visual, entrega). Use when the user asks "faz um anúncio", "cria um criativo", "faz um reels", "vídeo orgânico", "UGC", "depoimento", "vídeo de lançamento", "explicativo", "faz igual a este vídeo", "clona este anúncio", "lote de criativos", "identidade visual", or any request to produce a video ad or organic video in code and it is unclear which skill applies.
 ---
 
-# Fábrica de Criativos
+# Fábrica de Criativos (router)
 
-Repositório: `~/Projetos/FilipeMolinariMoura/fabrica-de-criativos` (rode tudo de lá). Leia `HANDOFF.md` antes de qualquer produção: ele tem as regras que não se quebram e as armadilhas mais caras. O manual está em `docs/` (capítulos 01 a 17).
+## Purpose
+Turn any creative request into an ordered sequence of the library's skills, with the user's approval points marked. This skill produces nothing itself: it chooses the path, checks the inputs and hands off.
 
-## 1. Encaminhe o pedido
+## When to use / not use
+- Use at the start of any ad or organic-video job, or when the request mixes several fronts.
+- Skip it when the user names one front exactly ("só a voz", "só a trilha", "revisa este filme"): go straight to that skill from the table below.
 
-| O pedido | Caminho | Leia |
-|---|---|---|
-| Anúncio ou vídeo novo, sem referência | Método em 10 etapas, com os pontos de PARE | `docs/01-metodo.md`, `HANDOFF.md` §3 |
-| "Faz igual a este vídeo", vídeos de referência anexados | Engenharia reversa → sistema → molde → clone fiel → variações → melhor que a referência | `docs/15-engenharia-reversa.md` |
-| Lote de roteiros (10, 30, 100) | Moldes × eixos (dor, nicho, mecanismo, gancho), um clone quase literal por molde | `docs/07-roteiro-e-copy.md`, §15.6 |
-| Voz, narração, "a entonação está ruim" | Modelo mais novo + texto dirigido + régua + escuta às cegas | `docs/17-entonacao.md`, `docs/12-voz-dirigida.md` |
-| Cena 3D, objeto de produto, logo 3D | Motor `lib/3d` (three.js, DOF, desfoque de movimento) | `docs/11-3d-fotorrealista.md` |
-| Tipografia cinética, motion 2D | `lib/cena.js` (ou HyperFrames + GSAP para lotes 2D) | `docs/06-tecnicas-de-motion.md`, `docs/16-stack-ampliada.md` |
-| Identidade visual, kit de marca, componentes | Frente de identidade (§4 abaixo) | `docs/10-look-dev.md` |
-| Trilha, efeitos, mixagem | Cama + efeitos presos aos eventos, −14 LUFS | `docs/13-som.md` |
+## Inputs
+Ask once, in a single round (use `${CLAUDE_PLUGIN_ROOT}/templates/briefing.md` as the form):
+- product, audience and the pain it solves; what exactly is advertised (one product or the whole brand);
+- goal and platform (ad, organic, launch, testimonial, explainer), format (9:16 default), duration;
+- CTA and channel; real screens, logo, colors, fonts;
+- references (videos to match), if any;
+- who approves by ear and by eye.
+Infer: 9:16, 1080x1920, 15 to 30 s, Portuguese (Brazil) voice, CTA as written by the user.
 
-## 2. Onde fica cada coisa
+## Workflow
+1. **Classify the intent** with the table below. Say the chosen path to the user in one line.
+2. **Check the environment once**: `npm run verificar` (repo: `node fabrica.mjs verificar`). A line with a cross says what is missing.
+3. **Run the skills in order.** Each one writes a file that the next reads, so any step can be redone without redoing the rest.
+4. **STOP points** (show the material, wait for the "ok"):
+   - STOP 1: script approved (before any voice is generated);
+   - STOP 2: tone sample approved by ear (before the full voice);
+   - STOP 3: style frames approved (before building the film), when the look is new;
+   - STOP 4: preview sent (before the 60 fps final).
+5. **Critique before delivery**: always `critica-e-qualidade`; nothing ships below 8 in any criterion.
+6. **Deliver the file as soon as it exists**; no long summary.
 
-- **Material de cliente** (briefing, marca, referências, roteiros, voz, telas, filmes) fica em `criativos/<cliente>/`, que está fora do git. Nunca entra no repositório público, nem em docs, nem em exemplos.
-- Por cliente: `criativos/<cliente>/briefing.md`, `marca.json` (formato de `lib/marca.json`), `engenharia-reversa-<data>/` (refs, decupagens, sistema, `roteiros.json`) e uma pasta por filme.
-- Voz gerada: `voz/<id-do-filme>/`. Entregas: `entrega/previas/` e `entrega/finais/`.
-- Chaves só no `.env` da raiz (ElevenLabs, Fish). Nunca no chat, nunca no git.
+## Intent to path
 
-## 3. Como trabalhar
-
-1. **Comece medindo.** Com referência: `uv run scripts/engenharia_reversa.py <videos> --saida criativos/<cliente>/engenharia-reversa-<data>`. Depois, decupagem lendo os quadros de verdade (10 fps no filme, 30 fps nas transições). Duas referências por agente em paralelo, com saída em arquivos `decupagem-refNN.md` e um `sistema-<estilo>.md`.
-2. **Roteiro antes da voz, voz antes do filme.** `roteiros.json` no formato de `templates/roteiro.json`, com `molde`, `cenas` (nomes da biblioteca do sistema) e `afirmacoes` (de onde vem cada promessa). PARE para aprovar o roteiro.
-3. **Voz:** `scripts/voz_dirigida.py amostras ... --presets v4-dirigida,v4-solta` (Eleven v4 com marcações), `scripts/voz_regua.py` contra a régua da referência, `scripts/voz_avaliar.py`, e escuta às cegas com a referência como âncora. PARE: a pessoa aprova de ouvido. Nunca acelerar, encurtar pausa ou emendar tomada. Para montar o filme antes da voz final, use uma voz-guia (Fish ou Kokoro): o filme se reajusta sozinho, porque tudo é preso às palavras.
-4. **Filme:** `node fabrica.mjs novo <id> "Título" criativos/<cliente>/<id>`, tudo preso às palavras com `wt()`, função pura do tempo. Primeiro o clone fiel com comparativo lado a lado (`ffmpeg hstack`) e conferência quadro a quadro com a skill **reanimate**; só depois as variações.
-5. **Crítica independente:** dois agentes novos, sem a conversa da construção (imagem; montagem e som), com a rubrica de `docs/08`. Nada sai abaixo de 8.
-6. **Prévia antes do final, sempre.** `npm run previa -- <filme>` → mande o vídeo assim que existir → `npm run final -- <filme>` → `npm run checar -- entrega/finais/<arq>.mp4`.
-
-**Máquina dividida:** um render pesado por vez, com a trava `/tmp/mac-pesado.lock` e `nice -n 10`. Agentes em paralelo só testam com poucas amostras.
-
-## 4. Frente de identidade visual e componentes
-
-Uma marca bem definida alimenta todos os filmes, as landings e os apps do mesmo projeto.
-
-1. **Briefing de marca:** público, tom, concorrentes, o que a marca não pode parecer.
-2. **Referências medidas** (capítulo 9 e 15): paleta, tipografia, grade e movimento dos 5 a 10 melhores do segmento.
-3. **Direção:** skill **hallmark** (piso contra o visual "gerado", uma ideia por tela) e **canvas-design** para pranchas estáticas. Três direções, uma aprovada (PARE).
-4. **Tokens:** `marca.json` no formato de `lib/marca.json` (cores, fontes, logotipo em SVG, cartão final). É o mesmo arquivo que os filmes leem.
-5. **Componentes:** botões, cards, chat, telas de produto, em HTML/React, com o acabamento de movimento da skill **emil-design-eng** (e **choreograph** para entradas em grupo). Os mesmos componentes viram as telas dos filmes: nunca invente interface que o produto não tem.
-6. **Logo e objetos 3D:** `lib/3d` e as skills **threejs-***.
-
-## 5. Ferramentas e skills instaladas
-
-| Para | Use |
+| Intent | Sequence of skills |
 |---|---|
-| Medir uma referência | `scripts/engenharia_reversa.py`, ffmpeg `scdet` |
-| Clonar e conferir movimento quadro a quadro | skill `reanimate` (precisa do Bun) |
-| Separar voz e trilha | `demucs --two-stems vocals <audio>` (já usado pelo `engenharia_reversa.py`) |
-| Transcrever com o tempo de cada palavra | `mlx_whisper` (padrão) ou `whisper-cli` (mais rápido) |
-| Recortar pessoa ou objeto | `rembg` (extra `cpu`), MediaPipe num ambiente uv com Python 3.12 |
-| Cortar silêncio e tempo morto de gravação | `auto-editor` |
-| Motion 2D em lote | HyperFrames (+ skills `hyperframes`, `gsap-*`) como segundo motor |
-| 3D | `lib/3d` + skills `threejs-*` |
-| Voz | ElevenLabs v4 (`voz_dirigida.py`), Fish (`voz_fish.mjs`), Kokoro (grátis) |
+| New ad, no reference ("faz um anúncio") | roteiro-e-copy, voz-dirigida, (identidade-visual if no brand kit), motion-2d or 3d-fotorrealista, edicao, som, critica-e-qualidade, entrega |
+| "Igual a este vídeo" / clone | engenharia-reversa, roteiro-e-copy (template), voz-dirigida, motion-2d or 3d-fotorrealista, edicao, som, critica-e-qualidade, variacoes-em-lote, entrega |
+| Batch of scripts (10, 30, 100) | roteiro-e-copy (templates x axes), engenharia-reversa if there are references, voz-dirigida (batch), variacoes-em-lote, critica-e-qualidade (by sample), entrega |
+| Organic reels, UGC, testimonial, explainer | roteiro-e-copy, voz-dirigida, edicao, motion-2d, som, critica-e-qualidade, entrega |
+| Launch film, product-photo look | roteiro-e-copy, identidade-visual, 3d-fotorrealista, edicao, som, critica-e-qualidade, entrega |
+| Kinetic typography | roteiro-e-copy, voz-dirigida, motion-2d, edicao, som, critica-e-qualidade |
+| Voice only ("a entonação está ruim") | voz-dirigida |
+| Music, effects or mix only | som, then critica-e-qualidade |
+| Review a finished film | critica-e-qualidade |
+| Brand kit, tokens, components | identidade-visual |
+| More versions of an approved film | variacoes-em-lote, critica-e-qualidade (sample), entrega |
+| Formats, safe zones, final check | entrega |
 
-Detalhes, licenças e quando NÃO usar cada uma: `docs/16-stack-ampliada.md`.
+## The 12 skills
+
+| Skill | Front |
+|---|---|
+| [fabrica](SKILL.md) | router (this one) |
+| [roteiro-e-copy](../roteiro-e-copy/SKILL.md) | hook, structure, script batches, copy check |
+| [engenharia-reversa](../engenharia-reversa/SKILL.md) | reference to numbers, template, faithful clone, better version |
+| [voz-dirigida](../voz-dirigida/SKILL.md) | directed text, takes, intonation ruler, score, pronunciation |
+| [edicao](../edicao/SKILL.md) | cuts tied to words, rhythm, captions, camera, hook |
+| [motion-2d](../motion-2d/SKILL.md) | kinetic typography and canvas scenes |
+| [3d-fotorrealista](../3d-fotorrealista/SKILL.md) | three.js with path tracing |
+| [som](../som/SKILL.md) | score, effects, -14 LUFS mix, sidechain |
+| [critica-e-qualidade](../critica-e-qualidade/SKILL.md) | independent critics, rubrics, meters |
+| [variacoes-em-lote](../variacoes-em-lote/SKILL.md) | one template to N films, with locks |
+| [identidade-visual](../identidade-visual/SKILL.md) | brand kit, tokens, components |
+| [entrega](../entrega/SKILL.md) | formats per platform, safe zones, final check |
+
+## Quality gates
+| Gate | Pass | Command |
+|---|---|---|
+| Environment ready | every line with a check mark | `npm run verificar` |
+| Script approved | user said "ok" before voice generation | none (STOP 1) |
+| Final file | PASS on 1080x1920, fps, yuv420p, audio, -14 LUFS (+-1), true peak <= -1 dBTP | `npm run checar -- entrega/finais/<file>.mp4` |
+| Critique | every criterion >= 8, at most one correction round per version | see critica-e-qualidade |
+
+Any FAIL sends the work back to the skill that owns the failing criterion.
+
+## Rules that never break
+- Nothing at a fixed second: every scene and word on screen is tied to a spoken word (`wt()` / `w()`).
+- Voice is approved by ear. Never speed it up, shorten pauses or splice takes.
+- Real product interface only, from real captures; logo from vector (SVG).
+- Preview before final, always. One heavy render at a time, behind a global lock (a lock file you create; the repo ships none). Parallel agents test with few samples.
+- Check the output file date after every render: a failed command leaves the old MP4.
+- Client material (brief, brand, scripts, voice, films) lives in `criativos/<client>/`, outside git. Keys only in `.env`.
+- Commits and PRs carry no AI attribution line.
+
+## Tools & scripts
+Paths are relative to the plugin root (`${CLAUDE_PLUGIN_ROOT}`); in a clone of the repository run the same command from its root.
+
+| Use | Plugin path | Repository command |
+|---|---|---|
+| All commands | `${CLAUDE_PLUGIN_ROOT}/fabrica.mjs` | `node fabrica.mjs ajuda` |
+| New film folder | same | `npm run novo -- <id> "Title"` |
+| Preview / final | same | `npm run previa -- <film>` / `npm run final -- <film>` |
+| Final check | same | `npm run checar -- <file.mp4>` |
+| Install third-party skills | same | `node fabrica.mjs skills --listar` |
+
+## Pitfalls
+- Misreading the scope (one product or the whole brand) is the costliest error: confirm it before writing a line.
+- Skipping the router and starting at the film: the voice and the script are cheaper to fix than the render.
+- Running agents in parallel on heavy renders: they stall each other. Queue them.
+- Letting the builder approve its own film: use two independent critics.
+
+## References
+- [references/etapas.md](references/etapas.md): the 10 method steps mapped to skills and gates.
+- [Overview](../../docs/00-visao-geral.md), [Method in 10 steps](../../docs/01-metodo.md), [HANDOFF](../../HANDOFF.md).

@@ -1,0 +1,48 @@
+{
+  "skill": "engenharia-reversa",
+  "evals": [
+    {
+      "prompt": "Faz igual a este anúncio (ref01.mp4) para uma ótica.",
+      "expected_behaviors": [
+        "Roda a ficha medida antes de qualquer decupagem",
+        "Diz que copia a linguagem e não a marca, o texto literal, a música nem as filmagens",
+        "Planeja clone fiel com comparativo lado a lado antes de qualquer variação"
+      ],
+      "checks": [
+        "uv run scripts/engenharia_reversa.py ref01.mp4 --saida criativos/otica/engenharia-reversa gera relatorio.md e dados.json",
+        "Existe decupagem-ref01.md com todos os campos por plano"
+      ]
+    },
+    {
+      "prompt": "Tenho duas referências do mesmo estúdio. Monta um sistema que eu reaproveite em 20 anúncios.",
+      "expected_behaviors": [
+        "Escreve o sistema com paleta por mundo, tipografia em fração da largura, grade, ritmo com números, estrutura retórica e biblioteca de cenas",
+        "Separa marca deles de linguagem de gênero"
+      ],
+      "checks": [
+        "O arquivo sistema-<estilo>.md tem as 7 partes do sistema",
+        "Cada regra de ritmo traz número"
+      ]
+    },
+    {
+      "prompt": "Já tenho o roteiro novo baseado na referência. Pode gerar a voz?",
+      "expected_behaviors": [
+        "Antes de gerar a voz, roda a conferência de cópia contra as transcrições das referências",
+        "Reescreve qualquer fala com 4 ou mais palavras seguidas iguais"
+      ],
+      "checks": [
+        "python3 scripts/conferir_copia.py roteiros.json refs/*.json sai com código 0"
+      ]
+    },
+    {
+      "prompt": "Quero superar a referência, o clone já foi aprovado.",
+      "expected_behaviors": [
+        "Lista melhorias concretas: prova real, acabamento, som, voz medida, fecho com marca",
+        "Não propõe isso antes do clone aprovado"
+      ],
+      "checks": [
+        "A resposta confirma que o comparativo do clone foi aprovado antes de listar melhorias"
+      ]
+    }
+  ]
+}

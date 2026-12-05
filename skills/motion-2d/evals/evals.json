@@ -1,0 +1,58 @@
+{
+  "skill": "motion-2d",
+  "evals": [
+    {
+      "id": "anuncio-app-agenda",
+      "prompt": "Faz um anúncio 2D de 20 segundos para o app de agendamento de uma ótica. Tenho as capturas reais do app e a narração pronta.",
+      "expected_behaviors": [
+        "Cria o filme com node fabrica.mjs novo e coloca a marca em lib/marca.json ou window.MARCA",
+        "Usa apenas as capturas reais dentro de phone() e não inventa telas",
+        "Prende cada cena a palavras com S.wt e lista os acentos de som em HS",
+        "Passa pela prévia de 30 fps e espera aprovação antes do final de 60 fps"
+      ],
+      "checks": [
+        "grep -nE 'Math.random|setTimeout|requestAnimationFrame|Date.now' film.js sem saída",
+        "dois renders do mesmo quadro (--at) com cmp idêntico",
+        "node fabrica.mjs checar entrega/finais/<arquivo>.mp4 termina com PASSA"
+      ]
+    },
+    {
+      "id": "titulo-cinetico",
+      "prompt": "Preciso de um título que entre palavra por palavra com um acento colorido, estilo lançamento de app.",
+      "expected_behaviors": [
+        "Usa headline() com W_ e asterisco no acento",
+        "Cada palavra entra com desfoque de 12 px a 0 subindo 20 px, com 60 ms entre palavras",
+        "Usa caixa mista, peso 500 a 600 ou o peso do display da marca, no máximo 5 palavras na tela",
+        "Usa mola ou easing de saída, nunca linear"
+      ],
+      "checks": [
+        "texto a ler com 30 px de altura de letra ou mais no quadro final",
+        "contraste do título de 4,5:1 ou mais"
+      ]
+    },
+    {
+      "id": "variacao-escura",
+      "prompt": "Quero a mesma peça em tema escuro e estilo impacto, sem reescrever o filme.",
+      "expected_behaviors": [
+        "Usa scripts/variante.py com --tema escuro e --estilo impacto, ou window.TEMA e window.ESTILO",
+        "Não altera o film.js original",
+        "Confere que a fonte itálica pesada foi carregada (FONTES_EXTRA)"
+      ],
+      "checks": [
+        "a pasta nova existe com sufixo e o index.html tem window.TEMA e window.ESTILO",
+        "percentil 5 de luminância das cenas escuras de no máximo 8/255"
+      ]
+    },
+    {
+      "id": "quando-3d",
+      "prompt": "Quero um filme de lançamento do meu fone de ouvido, com cara de comercial de marca, luz de estúdio e vidro.",
+      "expected_behaviors": [
+        "Reconhece que o argumento é o objeto e o acabamento e encaminha para a skill 3d-fotorrealista",
+        "Explica a troca em uma frase e não monta o filme em 2D"
+      ],
+      "checks": [
+        "nenhum film.js 2D criado para este pedido"
+      ]
+    }
+  ]
+}

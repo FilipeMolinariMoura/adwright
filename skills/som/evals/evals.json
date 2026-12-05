@@ -1,0 +1,49 @@
+{
+  "skill": "som",
+  "evals": [
+    {
+      "prompt": "Faz a trilha, os efeitos e a mixagem do filme em criativos/padaria/c01.",
+      "expected_behaviors": [
+        "Mede os inícios audíveis das palavras antes de ancorar efeitos",
+        "Usa o sidechain suave (--music-db 2 --duck-threshold 0.08 --duck-ratio 3 --duck-attack 15 --duck-release 350)",
+        "Para e pede a escuta final no celular"
+      ],
+      "checks": [
+        "uv run scripts/inicios.py criativos/padaria/c01 grava assets/onsets.json",
+        "npm run checar -- <mp4> imprime PASSA com LUFS entre -15 e -13 e pico <= -1 dBTP"
+      ]
+    },
+    {
+      "prompt": "A música some quando a voz fala e no celular não se escuta nada de fundo.",
+      "expected_behaviors": [
+        "Mede a cama nos vãos com passa-alta de 300 Hz",
+        "Troca o sidechain pelos valores suaves e refaz só a mixagem, sem novo render de imagem"
+      ],
+      "checks": [
+        "python3 skills/som/scripts/medir_vaos.py <film> --passa-alta 300 mostra cada vão entre 10 e 15 dB abaixo da voz"
+      ]
+    },
+    {
+      "prompt": "Os efeitos estão em cima das palavras e alguns quase não se ouvem.",
+      "expected_behaviors": [
+        "Compara cada efeito com a voz e com assets/onsets.json",
+        "Move golpes fortes para os vãos ou logo depois da palavra e sobe o ganho dos fracos"
+      ],
+      "checks": [
+        "python3 skills/som/scripts/medir_vaos.py <film> --efeitos <instantes> não mostra FRACO",
+        "Nenhum efeito forte começa dentro de uma palavra tônica"
+      ]
+    },
+    {
+      "prompt": "Quero uma trilha com mais impacto, gerada por IA, alinhada à fala.",
+      "expected_behaviors": [
+        "Avisa que exige plano pago e licença comercial",
+        "Gera tomadas, ouve, alinha com trilha_eleven.py alinhar e guarda a tomada escolhida"
+      ],
+      "checks": [
+        "uv run scripts/trilha_eleven.py gerar <film> --dry-run não gasta crédito",
+        "audio/music.origem.json existe depois de alinhar"
+      ]
+    }
+  ]
+}

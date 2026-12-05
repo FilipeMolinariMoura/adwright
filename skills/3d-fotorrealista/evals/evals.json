@@ -1,0 +1,58 @@
+{
+  "skill": "3d-fotorrealista",
+  "evals": [
+    {
+      "id": "filme-produto-fone",
+      "prompt": "Quero um filme de 30 segundos do meu fone de ouvido com cara de comercial de marca.",
+      "expected_behaviors": [
+        "Escolhe o motor lib/3d e explica em uma frase por quê",
+        "Faz o look-dev antes do filme: 3 ou 4 quadros de estilo a 768 spp e um teste de movimento de 4 s",
+        "Escreve a régua de 1 a 10 antes de avaliar e pede uma segunda avaliação a quem não construiu",
+        "Para e espera a aprovação dos quadros antes de construir os planos"
+      ],
+      "checks": [
+        "node lib/3d/render.mjs --film <pasta> --at ... --spp 768 gerou os quadros",
+        "percentil 5 de luminância dos quadros escuros de no máximo 8/255",
+        "ficha templates/quadros-de-estilo.md preenchida"
+      ]
+    },
+    {
+      "id": "legenda-ilegivel",
+      "prompt": "A legenda do plano 4 some em cima da tela do notebook. Resolve.",
+      "expected_behaviors": [
+        "Mede com node lib/3d/render.mjs --film <pasta> --contrast em vez de estimar",
+        "Troca a tinta ou o véu, ou move o assunto para baixo da linha de base das legendas",
+        "Remede depois do ajuste"
+      ],
+      "checks": [
+        "razão de contraste da legenda no pior 5% da caixa de 4,5:1 ou mais"
+      ]
+    },
+    {
+      "id": "objeto-flutuando",
+      "prompt": "No mundo claro os objetos parecem flutuar e o vidro tem pontinhos brilhantes.",
+      "expected_behaviors": [
+        "Adiciona decalque de sombra de contato por objeto, com fresta de zero pixel",
+        "Passa o vidro e os polidos para especular só do ambiente (envSpecOnly)",
+        "Confere que o bloom vem só do passe de emissivos"
+      ],
+      "checks": [
+        "quadro em 768 spp sem pontos no vidro",
+        "fresta entre objeto e sombra de zero pixel no zoom"
+      ]
+    },
+    {
+      "id": "render-final",
+      "prompt": "Aprovei a prévia. Pode renderizar o final e entregar.",
+      "expected_behaviors": [
+        "Verifica que nenhum outro render 3D está rodando",
+        "Roda node fabrica.mjs final <pasta> (60 fps, 192 spp) e confere a data do arquivo de saída",
+        "Roda node fabrica.mjs checar no MP4 final"
+      ],
+      "checks": [
+        "node fabrica.mjs checar entrega/finais/<arquivo>.mp4 termina com PASSA",
+        "ls -l mostra o arquivo gerado agora"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "skill": "edicao",
+  "evals": [
+    {
+      "id": "montagem-padaria-30s",
+      "prompt": "Tenho a narração aprovada de um anúncio de 30 segundos de uma padaria (vo.json pronto). Monta o filme 9:16.",
+      "expected_behaviors": [
+        "Roda scripts/inicios.py e usa os inícios audíveis, não o t0 do Whisper, para tudo que precisa bater",
+        "Escreve a lista de planos com palavra-gatilho, mundo, movimento, legenda e som antes de codificar",
+        "Prende cada cena com wt() e não usa nenhum segundo fixo no film.js",
+        "Planeja de 10 a 12 planos em 30 s com corte seco, sem fusão como ritmo",
+        "Para na prévia de 30 fps e espera aprovação antes do final de 60 fps"
+      ],
+      "checks": [
+        "grep -c 'não encontrada' na saída do contato = 0",
+        "freezedetect (n=-60dB, d=0.5) sem nenhum freeze_start",
+        "scdet lista entre 10 e 12 trocas em 30 s",
+        "primeiro corte forte em 1,8 s ou antes"
+      ]
+    },
+    {
+      "id": "gancho-parado",
+      "prompt": "Meu reels de academia começa com 2 segundos de logo em fade e só depois aparece a ação. Conserta o começo.",
+      "expected_behaviors": [
+        "Remove o fade de preto e o logo do início; o quadro 0 vira imagem pronta",
+        "Move a primeira ação para até 0,5 s e deixa a ideia clara em 1,5 s",
+        "Leva a primeira troca forte para antes de 1,8 s",
+        "Revisa só o trecho inicial com previa --de 0 --ate 4"
+      ],
+      "checks": [
+        "freezedetect nos primeiros 1,8 s sem freeze_start",
+        "o primeiro scdet.time é menor ou igual a 1,8",
+        "o logo aparece só no fecho"
+      ]
+    },
+    {
+      "id": "virada-nao-bate",
+      "prompt": "A virada do meu anúncio de ótica chega antes da palavra 'enxergar' e o flash branco atrapalha a fala. Arruma.",
+      "expected_behaviors": [
+        "Reposiciona o corte para 2 quadros antes da palavra, medido no vo.wav final",
+        "Move efeitos com duração para a pausa entre frases, fora da fala",
+        "Remove o flash branco ou o declara como flash negativo de virada de mundo",
+        "Mantém uma virada principal e escolhe o tipo pela tabela de viradas"
+      ],
+      "checks": [
+        "contagem de quadros com YAVG acima de 235 igual a 0 (ou só os quadros declarados)",
+        "corte entre 1 e 3 quadros antes do início audível da palavra"
+      ]
+    },
+    {
+      "id": "legenda-e-soco",
+      "prompt": "As legendas do vídeo estão em caixa alta, ocupam 3 linhas e some tudo embaixo da interface do Reels. Refaz com palavra-soco.",
+      "expected_behaviors": [
+        "Usa caixa mista, peso 500 a 600, no máximo 5 palavras e uma de acento",
+        "Mantém tudo fora dos 380 px de baixo e da faixa de cima, com margem lateral de 60 px ou mais",
+        "Entra cada palavra no início audível, no máximo 1 quadro antes",
+        "Mede o contraste da legenda no quadro renderizado"
+      ],
+      "checks": [
+        "contraste da legenda no pior 5% da caixa maior ou igual a 4,5:1",
+        "nenhum texto cortado na borda na folha de contato"
+      ]
+    },
+    {
+      "id": "fecho-cta",
+      "prompt": "Fecha o filme da academia com CTA para o WhatsApp.",
+      "expected_behaviors": [
+        "CTA falado, escrito, segurado em tela e com a ação mostrada",
+        "Cartão final seguro por 2 a 3 s depois da última palavra, com a câmera ainda em movimento",
+        "Texto do CTA na tela igual ao falado e ao canal da campanha",
+        "Cartão final dentro da zona segura"
+      ],
+      "checks": [
+        "node fabrica.mjs checar <final>.mp4 passa",
+        "freezedetect no cartão final sem freeze_start"
+      ]
+    }
+  ]
+}
