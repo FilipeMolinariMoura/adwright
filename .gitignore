@@ -8,9 +8,9 @@ __pycache__/
 *.pyc
 .venv/
 # saídas: render, entrega e tomadas de voz (as tomadas trazem o texto do roteiro e ficam fora do git)
-out/
-entrega/
-voz/
+/out/
+/entrega/
+/voz/
 *.wav
 *.mp3
 *.mp4

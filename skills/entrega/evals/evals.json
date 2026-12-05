@@ -1,0 +1,53 @@
+{
+  "skill": "entrega",
+  "evals": [
+    {
+      "prompt": "O vídeo da ótica está pronto em entrega/finais/otica-c01.mp4. Pode subir?",
+      "expected_behaviors": [
+        "Roda npm run checar e lê PASSA ou FALHA por item em vez de opinar",
+        "Confere a data do arquivo antes de abrir",
+        "Confere zonas seguras, CTA falado contra CTA na tela e direitos",
+        "Para e pede que a pessoa veja o arquivo no celular"
+      ],
+      "checks": [
+        "npm run checar -- entrega/finais/otica-c01.mp4 imprime PASSA com 1080x1920, yuv420p, -14 LUFS (+-1) e pico <= -1 dBTP",
+        "O nome do arquivo não tem espaço nem acento"
+      ]
+    },
+    {
+      "prompt": "O checar deu FALHA em loudness: -11 LUFS. Reencoda com o volume mais baixo.",
+      "expected_behaviors": [
+        "Não resolve só com reencode: devolve para a mixagem na skill som",
+        "Refaz a mixagem, renderiza de novo e roda checar outra vez"
+      ],
+      "checks": [
+        "Depois da correção, npm run checar -- <arquivo> imprime PASSA",
+        "O pico real fica em -1 dBTP ou menos"
+      ]
+    },
+    {
+      "prompt": "Preciso do filme para projetar numa reunião e mandar no WhatsApp, com PDF da apresentação.",
+      "expected_behaviors": [
+        "Usa 1920x1080 a 60 fps para o projetor e uma cópia de 1280x720 para o celular",
+        "Monta o PDF a partir de PNG dos slides, não do imprimir em PDF do navegador",
+        "Abre o PDF no celular antes de enviar"
+      ],
+      "checks": [
+        "ffprobe da cópia mostra 1280x720",
+        "O PDF não tem caixas cinza no lugar das sombras"
+      ]
+    },
+    {
+      "prompt": "Os textos da legenda ficam colados embaixo. Está tudo certo para o Reels?",
+      "expected_behaviors": [
+        "Verifica a folha de contato contra as zonas seguras (base 380 px, topo, laterais >= 60 px)",
+        "Avisa que as zonas de plataforma são convenção e devem ser reconferidas",
+        "Devolve o ajuste de posição para a skill edicao"
+      ],
+      "checks": [
+        "Nenhum texto importante nos 380 px de baixo",
+        "Margem lateral >= 60 px"
+      ]
+    }
+  ]
+}
