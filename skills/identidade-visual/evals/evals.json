@@ -1,0 +1,57 @@
+{
+  "skill": "identidade-visual",
+  "evals": [
+    {
+      "id": "kit-de-marca-padaria",
+      "prompt": "Cria a identidade visual da minha padaria artesanal, vou usar em vídeos e no site.",
+      "expected_behaviors": [
+        "Pede público, tom, concorrentes e o que a marca não pode parecer",
+        "Apresenta três direções e para para o usuário escolher uma",
+        "Gera tokens.json compatível com lib/marca.json e tokens.css derivado por script",
+        "Entrega pasta brand com brand.md, tokens, logo SVG e PNG, fontes com licença e componentes"
+      ],
+      "checks": [
+        "node skills/identidade-visual/scripts/contraste.mjs brand/tokens.json sai com código 0",
+        "node skills/identidade-visual/scripts/tokens-css.mjs brand/tokens.json gera :root com --cores-destaque",
+        "no máximo duas famílias de fonte no tokens.json"
+      ]
+    },
+    {
+      "id": "marca-no-filme",
+      "prompt": "Coloca as cores e o logo do cliente neste filme 2D, ainda está tudo vermelho padrão.",
+      "expected_behaviors": [
+        "Coloca a marca em window.MARCA no index.html do filme antes do film.js, ou em lib/marca.json",
+        "Converte o logo SVG em PNG com scripts/util/svg2png.mjs e passa como IMG.logo no endCard",
+        "Renderiza o cartão final e uma cena para conferir antes de seguir"
+      ],
+      "checks": [
+        "o quadro do cartão final mostra as cores do cliente e não #D7263D",
+        "o logo no filme é idêntico ao arquivo SVG"
+      ]
+    },
+    {
+      "id": "contraste-reprova",
+      "prompt": "Meu destaque é um amarelo claro e quero escrever palavras de acento nele sobre fundo branco.",
+      "expected_behaviors": [
+        "Roda o script de contraste e mostra a razão",
+        "Explica que abaixo de 4,5:1 o amarelo serve para preenchimento, não para texto",
+        "Propõe um tom de texto seguro derivado do destaque em tokens"
+      ],
+      "checks": [
+        "o par proposto passa com 4,5:1 ou mais no contraste.mjs"
+      ]
+    },
+    {
+      "id": "componentes-reuso",
+      "prompt": "Quero o mesmo botão e o mesmo cartão no site e nos filmes.",
+      "expected_behaviors": [
+        "Escreve o contrato de cada componente com tokens, estados e movimento",
+        "Mapeia botão para pill e cartão para card/appCard de lib/cena.js",
+        "Não inventa telas de produto: usa captura real"
+      ],
+      "checks": [
+        "nenhum hex solto nos componentes, só variáveis dos tokens"
+      ]
+    }
+  ]
+}

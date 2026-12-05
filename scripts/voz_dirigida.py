@@ -47,6 +47,8 @@ API = "https://api.elevenlabs.io"
 SR = 48000
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V3 = "eleven_v3"
+V4 = "eleven_v4"
+TAGS_OK = ("eleven_v3", "eleven_v4", "eleven_v4_turbo")  # modelos que obedecem marcações e language_code
 V2 = "eleven_multilingual_v2"
 FORMATO = "mp3_44100_128"
 TAG = re.compile(r"\[[^\[\]]*\]")
@@ -59,6 +61,9 @@ PRESETS = {
     "v2": {"modelo": V2, "estabilidade": 0.30, "similaridade": 0.8, "estilo": 0.55, "dirigido": False,
            "nota": "multilingual v2 expressivo (stability 0.30, style 0.55)"},
     "v3-criativa": {"modelo": V3, "estabilidade": 0.0, "dirigido": True, "nota": "v3, estabilidade 0.0 (mais solta), com marcações"},
+    "v4-limpa": {"modelo": V4, "estabilidade": 0.5, "dirigido": False, "nota": "v4, estabilidade 0.5, texto limpo"},
+    "v4-dirigida": {"modelo": V4, "estabilidade": 0.5, "dirigido": True, "nota": "v4, estabilidade 0.5, com marcações"},
+    "v4-solta": {"modelo": V4, "estabilidade": 0.3, "dirigido": True, "nota": "v4, estabilidade 0.3 (mais variação), com marcações"},
 }
 PRESETS_PADRAO = "v3-natural,v3-estavel,v3-dirigida,v2"
 
@@ -175,7 +180,7 @@ def chave():
 def req_fala(voice_id, texto, modelo, semente, formato, idioma, estabilidade, similaridade, estilo):
     """Uma voz, um texto. v3: language_code + stability. v2: stability, similarity_boost e style."""
     corpo = {"text": texto, "model_id": modelo}
-    if modelo == V3:
+    if modelo in TAGS_OK:
         if idioma:
             corpo["language_code"] = idioma
         ajustes = {"stability": estabilidade}
@@ -395,7 +400,7 @@ def cmd_bloco(a):
             sys.exit("nenhuma fala sobrou depois de --falas/--so-voz")
     voz = conferir_voz(vozes.get(a.voz, a.voz), a.dry_run)
     dirigido = " ".join(x["texto"] for x in itens)
-    if a.modelo != V3 and TAG.search(dirigido):
+    if a.modelo not in TAGS_OK and TAG.search(dirigido):
         print(f"aviso: {a.modelo} não entende marcações entre colchetes; elas foram tiradas do texto enviado", file=sys.stderr)
         dirigido = limpar(dirigido)
     limpo = limpar(dirigido)
@@ -436,8 +441,8 @@ def cmd_bloco(a):
         feitas += 1
         print(f"ok {arq} (semente {semente})", flush=True)
     if not a.dry_run:
-        ajustes = {"stability": a.estabilidade} if a.modelo == V3 else {"stability": a.estabilidade, "similarity_boost": a.similaridade, "style": a.estilo}
-        json.dump({"modo": "bloco", "voice_id": voz, "modelo": a.modelo, "idioma": a.idioma if a.modelo == V3 else None,
+        ajustes = {"stability": a.estabilidade} if a.modelo in TAGS_OK else {"stability": a.estabilidade, "similarity_boost": a.similaridade, "style": a.estilo}
+        json.dump({"modo": "bloco", "voice_id": voz, "modelo": a.modelo, "idioma": a.idioma if a.modelo in TAGS_OK else None,
                    "ajustes": ajustes, "campo": usado, "falas": [x["k"] for x in itens], "sementes": sementes,
                    "texto_enviado": dirigido}, open(os.path.join(pasta, f"{a.rotulo}.geracao.json"), "w", encoding="utf-8"),
                   ensure_ascii=False, indent=1)
@@ -687,7 +692,7 @@ def main():
     p.add_argument("id", help="id do criativo no roteiro (vira a pasta voz/<id>)")
     p.add_argument("voz", help="voice_id da ElevenLabs ou um apelido do mapa \"vozes\" do roteiro (ex.: f1)")
     p.add_argument("rotulo", help="nome curto da voz e do ajuste; vira o nome do arquivo (ex.: ana-v3)")
-    p.add_argument("--modelo", default=V3, choices=[V3, V2], help=f"padrão {V3}")
+    p.add_argument("--modelo", default=V3, choices=[V3, V4, "eleven_v4_turbo", V2], help=f"padrão {V3}")
     p.add_argument("--idioma", default="pt", help="language_code enviado ao eleven_v3 (padrão pt; \"\" não envia)")
     p.add_argument("--estabilidade", type=float, default=0.5, help="stability (padrão 0.5; no v3: 0.0, 0.5 ou 1.0)")
     p.add_argument("--similaridade", type=float, default=0.8, help="similarity_boost, só no v2 (padrão 0.8)")

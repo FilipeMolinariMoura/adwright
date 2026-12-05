@@ -44,7 +44,7 @@ Na pesquisa de referências deste projeto ([capítulo 9](09-pesquisa-de-referenc
 | **Desafio ao espectador** | "Un plan dans cette vidéo n'existe pas. Tu l'as repéré ?" (HeyGen) | 56 |
 | **Sequência de verbos** | "Idea, type, generate, edit, done!" (Canva) | 53 |
 
-Coleta em 16 nov. 2026. Só foram vistos o primeiro quadro e o texto de cada anúncio, não o vídeo.
+Só foram vistos o primeiro quadro e o texto de cada anúncio, não o vídeo.
 
 Padrões que se repetem nos mais antigos:
 

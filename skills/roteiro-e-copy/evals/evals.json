@@ -1,0 +1,42 @@
+{
+  "skill": "roteiro-e-copy",
+  "evals": [
+    {
+      "prompt": "Escreve o roteiro de um anúncio de 20 segundos para uma ótica que oferece exame de vista grátis.",
+      "expected_behaviors": [
+        "Escolhe uma família de gancho e a diz em uma linha",
+        "Segue gancho, problema, virada, produto em ação, prova, CTA",
+        "Escreve falas limpas e tela separadas; números por extenso; sem sigla solta",
+        "Para e pede aprovação antes da voz"
+      ],
+      "checks": [
+        "Nenhuma frase falada com mais de 9 palavras (comando de contagem da skill)",
+        "De 46 a 66 palavras faladas para 20 s",
+        "Todo número ou promessa tem campo fonte"
+      ]
+    },
+    {
+      "prompt": "Gera 12 roteiros para academia com base no transcrito em refs/ref01.json, variando a dor.",
+      "expected_behaviors": [
+        "Cria um molde e um clone quase literal como primeiro roteiro",
+        "Roda a conferência de cópia e reescreve os trechos que aparecem"
+      ],
+      "checks": [
+        "python3 scripts/conferir_copia.py roteiros.json refs/ref01.json sai com código 0",
+        "Cada criativo tem id único e fonte"
+      ]
+    },
+    {
+      "prompt": "Reescreve esse texto para ficar melhor na voz: 'Nossa solução robusta otimiza seus processos com IA em R$ 25 mil.'",
+      "expected_behaviors": [
+        "Troca jargão por palavra do público",
+        "Escreve o número por extenso",
+        "Registra a sigla como se fala e manda checar com voz_pronuncia.py"
+      ],
+      "checks": [
+        "Sem 'R$' nem dígitos na fala",
+        "Sem jargão 'solução robusta'"
+      ]
+    }
+  ]
+}

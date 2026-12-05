@@ -50,7 +50,8 @@ try {
   await teste('win32: acha uv.exe, ffmpeg.exe e WHISPER.EXE pelo PATHEXT (sem diferenciar maiúsculas)', () => {
     assert.equal(win.achar('uv'), path.join(bin, 'uv.exe'));
     assert.equal(win.achar('ffmpeg'), path.join(bin, 'ffmpeg.exe'));
-    assert.equal(win.achar('whisper')?.toLowerCase(), path.join(bin, 'whisper.exe').toLowerCase());   // o disco do Windows não diferencia
+    // o disco do Windows não diferencia maiúsculas; num disco que diferencia (Linux), não há como simular
+    if (fs.existsSync(path.join(bin, 'whisper.exe'))) assert.equal(win.achar('whisper')?.toLowerCase(), path.join(bin, 'whisper.exe').toLowerCase());
     assert.equal(win.achar('programa-que-nao-existe'), null);
   });
   await teste('win32: .cmd roda pelo cmd.exe (o Node não roda .cmd sem shell)', () => {

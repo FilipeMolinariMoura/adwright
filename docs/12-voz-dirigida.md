@@ -57,8 +57,6 @@ No anúncio do projeto foram sete amostras: quatro com a voz feminina e três co
 
 Mande os arquivos numerados e pergunte qual número. Não descreva as amostras antes: a descrição contamina a escuta.
 
-Em A bancada, a escolha foi a variação dirigida para a voz 1 e a `v2` expressiva para a voz 2.
-
 ### Passo 3: o roteiro inteiro, com sementes
 
 Com o tom aprovado, gere o texto dirigido **inteiro numa geração só**, para a entonação atravessar as frases. Faça de 5 a 8 tomadas, cada uma com uma semente diferente. A semente torna a tomada repetível: se a quarta for a boa, você consegue gerá-la de novo.
@@ -97,7 +95,7 @@ uv run scripts/voz_dirigida.py juntar c01-final narracao \
 uv run scripts/vo_montar.py <pasta-do-filme> voz/c01-final/narracao-1.wav --tempo 1.10 --pausa-max 0.36
 ```
 
-Os valores de `--tempo` e `--pausa-max` são os usados em A bancada.
+Valores de referência para `--tempo` e `--pausa-max`.
 
 ## 12.3 Como se dirige
 
@@ -142,6 +140,8 @@ As vírgulas de respiro e as exclamações fazem o trabalho. O registro completo
 
 **Dois textos, sempre.** O roteiro aprovado fica limpo. O texto dirigido é outro campo (`falas_dirigidas` no roteiro). O filtro e o `vo_montar.py` conferem contra o texto limpo.
 
+**Siglas no fim da frase.** O `eleven_v3` tende a engolir a última letra de uma sigla no fim da fala. Termine a geração com uma palavra a mais e corte no silêncio antes dela, ou escreva a sigla como se fala.
+
 **Dose certa.** Uma marcação por ideia. Com uma marcação por frase, a leitura fica teatral e instável.
 
 ## 12.4 `language_code`: a melodia do português
@@ -155,7 +155,7 @@ Para o resultado mais natural, escolha uma **voz brasileira nativa** da bibliote
 
 ## 12.5 Qual motor usar quando
 
-Avaliação de ouvido, em português do Brasil, em novembro de 2026. Todos os motores abaixo deram narrações boas; a escolha depende do anúncio e do orçamento.
+Avaliação de ouvido, em português do Brasil. Todos os motores abaixo deram narrações boas; a escolha depende do anúncio e do orçamento.
 
 | Motor | Ponto forte | Custo | Use para |
 |---|---|---|---|
@@ -173,13 +173,13 @@ Dicas para tirar o melhor de cada um:
 
 ## 12.6 Duas vozes
 
-No filme, a voz 1 lê as onze primeiras frases, e a voz 2 entra só nas duas últimas ("O método…" e "Procure…"). A segunda voz marca a passagem do filme para o convite.
+A voz 1 lê o corpo do roteiro, e a voz 2 entra só nas últimas frases. A segunda voz marca a passagem para o convite.
 
 Boas práticas ao emendar vozes:
 
-- **Iguale o loudness.** Em A bancada, as duas vozes foram niveladas no mesmo valor (−19,6 LUFS).
+- **Iguale o loudness.** As duas vozes ficam no mesmo valor de loudness.
 - **Trate a sibilância e a dinâmica.** Um de-esser na faixa de 5 a 9 kHz e compressão suave de 3:1 deixam os níveis de palavra parelhos.
-- **Mostre a troca na imagem.** No filme, a legenda muda de cor de acento quando a voz muda, e uma etiqueta "voz 1 → voz 2" aparece.
+- **Mostre a troca na imagem.** A legenda muda de cor de acento quando a voz muda, e uma etiqueta "voz 1 → voz 2" aparece.
 - **Troque com propósito.** Uma segunda voz funciona melhor num momento marcado (o fecho, o convite) do que alternando frase a frase.
 
 ## 12.7 Custos

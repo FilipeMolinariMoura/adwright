@@ -51,7 +51,7 @@ Vídeo correto não basta: o anúncio precisa parecer filme de produto. O métod
 | **Voz dirigida** | Um processo para chegar à narração certa: amostras de tom, marcações de direção, sementes, filtro às cegas e aprovação de ouvido | [12](12-voz-dirigida.md) |
 | **Crítica independente** | Dois críticos que não construíram o filme, um de imagem e um de montagem e som, com medições objetivas e correções em números | [8](08-qualidade-e-solucao-de-problemas.md) |
 
-O anúncio do próprio projeto, **A bancada**, foi feito com essas peças e está inteiro em [`exemplos/bancada/`](../exemplos/bancada/): roteiro, cenas, câmera, luz, materiais e som. O [capítulo 14](14-estudo-de-caso-a-bancada.md) é o making-of.
+O anúncio do próprio projeto, **A bancada**, foi feito com essas peças e está inteiro em [`exemplos/bancada/`](../exemplos/bancada/): roteiro, cenas, câmera, luz, materiais e som. O [capítulo 14](14-estudo-de-caso-a-bancada.md) ensina a reproduzi-lo.
 
 ## 0.5 Dois motores, o mesmo contrato
 
@@ -87,7 +87,7 @@ O manual tem três partes.
 |---|---|---|
 | **Base** | 0 a 5 | O método, as ferramentas, o caminho gratuito, os serviços opcionais e as skills |
 | **Ofício** | 6 a 13 | Uma disciplina por capítulo: motion 2D, roteiro, qualidade, referências, look-dev, 3D, voz e som |
-| **Prova** | 14, relatório técnico e referências | O método aplicado, os números e as fontes |
+| **Prova** | 14 e referências | O método aplicado, os números e as fontes |
 
 Os caminhos de leitura por objetivo estão no [índice](README.md#caminhos-de-leitura).
 

@@ -4,6 +4,52 @@ Todas as mudanças relevantes deste projeto ficam registradas aqui.
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e o projeto adota o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## [4.0.0] — 2026-12-05
+
+### Adicionado
+
+- **Biblioteca de 12 skills por frente** em `skills/`: fabrica (roteador), roteiro-e-copy, engenharia-reversa, voz-dirigida, edicao, motion-2d, 3d-fotorrealista, som, critica-e-qualidade, variacoes-em-lote, identidade-visual e entrega. Cada uma com `SKILL.md`, `references/` e `evals/evals.json`.
+- **Plugin e marketplace do Claude Code** em `.claude-plugin/` (`plugin.json` e `marketplace.json`).
+- **Validador** `scripts/validar_skills.mjs` (`npm run validar`): frontmatter, links, caminhos `${CLAUDE_PLUGIN_ROOT}`, evals e versão do plugin; PASSA ou FALHA por skill.
+- **CI** em `.github/workflows/ci.yml`: sintaxe, validador e testes rápidos, sem Chromium, GPU nem chave de API.
+
+### Alterado
+
+- `node fabrica.mjs skills` liga todas as skills da Fábrica (link simbólico; cópia no Windows), mantendo as de terceiros e as opções `--listar`, `--so` e `--forcar`.
+- O manual passa a ter só as regras globais; o detalhe de cada etapa mora na skill correspondente.
+- README em inglês e em português.
+
+## [3.0.0] — 2026-12-04
+
+### Adicionado
+
+- **Engenharia reversa de anúncios** (capítulo 15, `scripts/engenharia_reversa.py`): desmonta o vídeo de referência em números (cortes, ritmo, folha de quadros) para virar molde, cenas e um clone fiel na estrutura, com texto próprio.
+- **Conferência de cópia** (`scripts/conferir_copia.py`): acusa trechos de roteiro iguais ao da referência, antes de gerar a voz.
+- **Entonação medida** (capítulo 17): régua de ritmo, pitch, finais e pausas (`voz_regua.py`), nota de 0 a 100 por tomada (`voz_nota.py`), conferência acústica de pronúncia (`voz_pronuncia.py`), texto dirigido automático (`voz_dirigir.py`) e lote com escolha da melhor tomada (`voz_lote.py`); `voz_avaliar.py` e `voz_dirigida.py` passam a usar a régua.
+- **Stack ampliada** (capítulo 16): ferramentas e skills novas por etapa e a escolha do motor principal.
+- **Pacote de skills**: a pasta `skills/` traz a skill `fabrica` e `skills/terceiros.json`, com a fonte, a licença e o tamanho das skills de terceiros (GSAP, three.js, HyperFrames, Hallmark, Reanimate e outras). O novo `node fabrica.mjs skills` (`--listar`, `--so`, `--forcar`) liga a fabrica ao Claude Code e baixa as demais direto da fonte, sem redistribuí-las.
+- **`scripts/inicios.py`**: início audível de cada palavra, onde o impacto deve cair.
+- **`scripts/deesser.py`**: de-esser de fase zero para os /s da voz.
+
+### Corrigido
+
+- **Mixagem**: os valores do capítulo 13 (música e sidechain) valem também nos filmes 2D.
+- **Limitador**: `vo_montar.py` ganha um limitador em −1 dBFS, que segura os estouros de plosiva.
+- `.gitignore` passa a incluir `criativos/`, para o trabalho de cliente nunca entrar num clone.
+
+## [2.2.0] — 2026-11-26
+
+### Adicionado
+
+- Narração no tempo (capítulo 1): a imagem não muda no meio da frase, e os tempos saem das palavras medidas no `vo.wav` final.
+- Crítica (capítulos 1 e 8): julgar no movimento, com folha a 4 quadros por segundo e render rápido em movimento, além da folha de contato; achados "filme que só funciona parado" e "começo arrastado".
+- Render e entrega (capítulos 1 e 8): mandar a prévia antes do final, um render pesado por vez, conferir a data do arquivo de saída, e a especificação de filme para apresentação (16:9, cópia para celular, PDF e PPTX com o vídeo embutido, PDF montado das imagens dos slides).
+- Técnicas de motion (capítulo 6): abertura de marca montada no tempo da música e saída por mergulho de claro para claro.
+- 3D (capítulo 11): logo a partir do SVG da marca, furos pela regra par-ou-ímpar, coordenadas absolutas e limpeza do contorno antes do chanfro.
+- Voz (capítulos 8 e 12): o `eleven_v3` engole a última letra de uma sigla no fim da frase, e como contornar.
+- Solução de problemas (capítulo 8): tabela de After Effects por script (3D Clássico com desfoque de movimento, `setParentWithJump`, diálogos, tempo limite do `osascript`, PNG em 8 bits) e a armadilha do zsh com opções do `ffmpeg` numa variável.
+- Guia em PDF atualizado com as mesmas lições.
+
 ## [2.1.1] — 2026-11-17
 
 ### Adicionado
@@ -26,7 +72,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e
 
 ### Alterado
 
-- Documentação e guia em PDF reescritos em tom de manual: cada lição virou recomendação de boa prática, e o capítulo 14 virou o making-of de A bancada.
+- Documentação e guia em PDF reescritos em tom de manual; o capítulo 14 é o making-of de A bancada.
 - O capítulo 4 passa a apresentar os serviços pagos como opcionais, para ir além numa etapa específica.
 
 ## [2.0.1] — 2026-11-16
@@ -38,12 +84,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e
 
 ### Alterado
 
-- O vídeo de A bancada passa a usar a trilha gerada por IA (estilo trailer), escolhida de ouvido entre três opções. A imagem é a mesma: só o áudio foi refeito.
+- O exemplo A bancada usa trilha gerada por IA (estilo trailer).
 - Capítulo 13 da documentação: seção sobre a música produzida como opção paga.
 
 ## [2.0.0] — 2026-11-16
 
-A versão 2 leva o método do vídeo correto ao vídeo com cara de filme de produto: motor 3D fotorrealista, pesquisa de referências, look-dev, voz dirigida e crítica independente, todos com medição.
+Motor 3D fotorrealista, pesquisa de referências, look-dev, voz dirigida e crítica independente, todos com medição.
 
 ### Adicionado
 
@@ -54,7 +100,7 @@ A versão 2 leva o método do vídeo correto ao vídeo com cara de filme de prod
 - **`scripts/finalizar3d.sh`** e os atalhos `make contato3d`, `contraste3d`, `audio3d`, `previa3d`, `final3d`, `voz-amostras` e `voz-dirigida`.
 - **Duas etapas novas no método**: pesquisa de referências (etapa 2) e look-dev (etapa 6). O método passa de 8 para 10 etapas.
 - **Crítica independente**: dois críticos que não construíram o filme, um de imagem e um de montagem e som, com medições objetivas e correções numéricas. Rubrica ampliada.
-- **Documentação**: manual renumerado de 0 a 14, com capítulos novos sobre pesquisa de referências, look-dev, 3D fotorrealista, voz dirigida, som e o estudo de caso; índice com caminhos de leitura; relatório técnico na versão 2; bibliografia ampliada.
+- **Documentação**: manual renumerado de 0 a 14, com capítulos novos sobre pesquisa de referências, look-dev, 3D fotorrealista, voz dirigida, som e o estudo de caso; índice com caminhos de leitura; relatório técnico; bibliografia ampliada.
 - **Modelos novos** em `templates/`: quadro de referências e quadros de estilo.
 - **Padrão de repositório**: código de conduta, política de segurança, formulários de issue e modelo de pull request.
 
@@ -62,21 +108,18 @@ A versão 2 leva o método do vídeo correto ao vídeo com cara de filme de prod
 
 - **A crítica do construtor deixa de ser aprovação.** O critério de saída passa a ser "todos os critérios ≥ 8 pela crítica independente, ou exceção registrada por escrito".
 - **A etapa de voz muda de ordem**: o tom é aprovado em amostras curtas antes de gerar o roteiro inteiro. A conferência automática passa a ser descrita como filtro, e a aprovação é de ouvido.
-- **Roteiro do anúncio do projeto** reescrito no meio (de 84 para 78 palavras); o gancho ficou.
 - **Mixagem**: o sidechain da música passa a ser configurável (`--duck-threshold`, `--duck-ratio`, `--duck-attack`, `--duck-release`, `--music-db`), por uma alteração local de uma linha em `vendor/motion-reel` (documentada em `vendor/README.md`).
 - `scripts/voz_por_frase.py` aceita o motor ElevenLabs além da Fish Audio.
 - `scripts/voz_avaliar.py` termina lembrando que a aprovação final da voz é de ouvido.
-- README, guia em PDF e `CITATION.cff` reescritos para a versão 2.
+- README, guia em PDF e `CITATION.cff` atualizados.
 - O campo `falas_v3` do roteiro dá lugar a `falas_dirigidas` (o antigo continua aceito).
 
-### Destaques técnicos
+### Regras medidas
 
-- **Rubrica com medição.** Ocupação do quadro, preto profundo (percentil 5 ≤ 8/255) e cortes secos passam a ser medidos contra as referências.
-- **Crítica independente.** Dois críticos que não construíram o filme, um de imagem e um de montagem e som, devolvem ajustes em números.
-- **Voz aprovada em amostras de tom.** O filtro automático confere palavras e entonação; a emoção é aprovada de ouvido, antes de gerar o roteiro inteiro.
-- **Som medido além do loudness.** Música cerca de 9 LU abaixo da voz nos intervalos e nenhum efeito mais de 15 dB abaixo da voz.
-- **Impacto no início audível da palavra.** O `t0` do Whisper fica de 50 a 235 ms adiantado; impactos usam o início medido no áudio.
-- **Contraste de legenda medido** no quadro renderizado, com meta de 4,5:1.
+- Rubrica com medição: ocupação do quadro, preto profundo (percentil 5 ≤ 8/255) e cortes secos.
+- Som: música cerca de 9 LU abaixo da voz nos intervalos; nenhum efeito mais de 15 dB abaixo da voz.
+- Impacto no início audível da palavra (o `t0` do Whisper adianta de 50 a 235 ms).
+- Contraste de legenda medido no quadro renderizado, meta 4,5:1.
 
 ### Escopo
 

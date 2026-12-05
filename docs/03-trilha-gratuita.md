@@ -45,7 +45,7 @@ Os nomes e tamanhos dos modelos mudam rápido. Confira <https://ollama.com/libra
 
 **Você não precisa do agente para gerar vídeos.** Os comandos deste capítulo bastam para rodar os exemplos e fazer um anúncio novo. O agente ajuda a escrever o roteiro e a criar cenas novas.
 
-**Para o render 3D**, a placa integrada dá conta. Num notebook Apple M1 Pro com 16 GB e GPU integrada, os 35 segundos de A bancada a 60 fps saem em cerca de 40 minutos. Uma placa mais simples renderiza o mesmo filme em mais tempo, ou com menos amostras por quadro (`--spp`).
+**Para o render 3D**, a placa integrada dá conta. Num notebook com GPU integrada, 35 segundos a 60 fps saem em cerca de 40 minutos. Uma placa mais simples renderiza o mesmo filme em mais tempo, ou com menos amostras por quadro (`--spp`).
 
 ## 3.3 Passo 1: abra o terminal e baixe o projeto
 
@@ -223,7 +223,7 @@ npm run checar -- entrega/finais/meu-anuncio.mp4
 
 Na prévia e no final dá para renderizar só um trecho (`--de 10 --ate 15`), mudar a qualidade do 3D (`--spp 64`), mudar os quadros por segundo (`--fps 30`) ou reaproveitar a mixagem que já existe, sem refazer o áudio (`--sem-audio`). Para refazer só a trilha, os efeitos e a mixagem: `npm run audio -- criativos/meu-anuncio`.
 
-Para um filme 3D, comece copiando `exemplos/bancada` e trocando o roteiro, as telas e os objetos. O [capítulo 11](11-3d-fotorrealista.md) explica o motor e o [capítulo 14](14-estudo-de-caso-a-bancada.md) mostra o filme plano a plano.
+Para um filme 3D, comece copiando `exemplos/bancada` e trocando o roteiro, as telas e os objetos. O [capítulo 11](11-3d-fotorrealista.md) explica o motor e o [capítulo 14](14-estudo-de-caso-a-bancada.md) traz os comandos para reproduzi-lo.
 
 ## 3.9 A voz gratuita: Kokoro
 

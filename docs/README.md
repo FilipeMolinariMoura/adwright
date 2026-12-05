@@ -2,7 +2,7 @@
 
 **100% gratuito e de código aberto, do roteiro ao MP4.**
 
-Este é o manual completo do método, versão 2.0: 15 capítulos numerados, um relatório técnico e a bibliografia. Cada capítulo responde a uma pergunta e termina apontando o próximo. Tudo o que ele ensina roda no seu computador, no Windows, no macOS ou no Linux, sem assinatura e sem marca d'água.
+Este é o manual completo do método: 18 capítulos numerados (0 a 17) e a bibliografia. A biblioteca de 12 skills em [`skills/`](../skills/fabrica/SKILL.md) e o plugin do Claude Code em [`.claude-plugin/`](../.claude-plugin/plugin.json) aplicam o que está aqui. Cada capítulo responde a uma pergunta e termina apontando o próximo. Tudo o que ele ensina roda no seu computador, no Windows, no macOS ou no Linux, sem assinatura e sem marca d'água.
 
 | Etapa | Ferramenta gratuita | Custo |
 |---|---|---|
@@ -24,9 +24,9 @@ Se você tem pouco tempo, escolha um dos quatro caminhos abaixo e leia só o que
 
 Tempo: 20 minutos, mais o tempo de render.
 
-1. [Começar em 10 minutos, no README](../README.md#-começar-em-10-minutos): baixar, rodar o instalador do seu sistema, `npm run verificar` e `npm run demo`.
+1. [Quickstart, no README](../README.pt-BR.md#início-rápido): instalar o plugin ou clonar, `node fabrica.mjs verificar` e `node fabrica.mjs demo`.
 2. [3. O caminho gratuito](03-trilha-gratuita.md): a instalação passo a passo no Windows, no macOS e no Linux, as [contas gratuitas](03-trilha-gratuita.md#311-contas-gratuitas-passo-a-passo) e o anúncio inteiro sem gastar nada.
-3. [14. Making-of: A bancada](14-estudo-de-caso-a-bancada.md), seção "Como reproduzir".
+3. [14. Estudo de caso: A bancada](14-estudo-de-caso-a-bancada.md), seção "Como reproduzir".
 4. [8. Qualidade e solução de problemas](08-qualidade-e-solucao-de-problemas.md), se alguma coisa travar.
 
 ### Quero entender o método
@@ -38,7 +38,7 @@ Tempo: uma tarde.
 3. [7. Roteiro e copy](07-roteiro-e-copy.md) e [9. Pesquisa de referências](09-pesquisa-de-referencias.md).
 4. [12. Voz dirigida](12-voz-dirigida.md) e [13. Som](13-som.md).
 5. [8. Qualidade](08-qualidade-e-solucao-de-problemas.md): a rubrica e a crítica independente.
-6. [14. Making-of](14-estudo-de-caso-a-bancada.md): o método aplicado do começo ao fim.
+6. [14. Estudo de caso](14-estudo-de-caso-a-bancada.md): o método aplicado e as decisões que viraram regra.
 
 ### Quero o 3D
 
@@ -48,14 +48,13 @@ Tempo: duas horas de leitura e um render.
 2. [10. Look-dev](10-look-dev.md): quadros de estilo antes de construir.
 3. [11. 3D fotorrealista](11-3d-fotorrealista.md): o pipeline, os materiais, a luz e as boas práticas.
 4. [`lib/3d/`](../lib/3d/) e [`exemplos/bancada/`](../exemplos/bancada/): o código.
-5. [14. Making-of](14-estudo-de-caso-a-bancada.md): plano a plano.
+5. [14. Estudo de caso](14-estudo-de-caso-a-bancada.md): comandos e regras do filme 3D de exemplo.
 
 ### Sou estudante ou pesquisador
 
-1. [Relatório técnico](relatorio-tecnico.md): resumo, fundamentação, método, arquitetura, avaliação, limitações e ética.
-2. [Referências](referencias.md): bibliografia em ABNT.
-3. [8. Qualidade](08-qualidade-e-solucao-de-problemas.md) e [14. Making-of](14-estudo-de-caso-a-bancada.md): as medições de entrega.
-4. [`CITATION.cff`](../CITATION.cff) e a seção ["Como citar" do README](../README.md#-como-citar).
+1. [Referências](referencias.md): bibliografia em ABNT.
+2. [8. Qualidade](08-qualidade-e-solucao-de-problemas.md) e [14. Estudo de caso](14-estudo-de-caso-a-bancada.md): as medições de entrega.
+3. [`CITATION.cff`](../CITATION.cff) e a seção "Como citar" do [README](../README.pt-BR.md#como-citar).
 
 ## Índice
 
@@ -75,9 +74,19 @@ Tempo: duas horas de leitura e um render.
 | 11 | [3D fotorrealista](11-3d-fotorrealista.md) | Como o navegador produz imagem de estúdio? |
 | 12 | [Voz dirigida](12-voz-dirigida.md) | Como chegar a uma narração aprovada de ouvido? |
 | 13 | [Som](13-som.md) | Como fazer trilha, efeitos e mixagem que se ouvem? |
-| 14 | [Making-of: A bancada](14-estudo-de-caso-a-bancada.md) | Como foi feito o anúncio do próprio projeto? |
-| — | [Relatório técnico](relatorio-tecnico.md) | A versão em formato de artigo |
+| 14 | [Estudo de caso: A bancada](14-estudo-de-caso-a-bancada.md) | Como reproduzir o filme 3D de exemplo e que decisões viram regra? |
+| 15 | [Engenharia reversa de anúncios](15-engenharia-reversa.md) | Como transformar o melhor anúncio do nicho em molde, cenas e clone fiel? |
+| 16 | [Stack ampliada](16-stack-ampliada.md) | Que ferramentas e skills novas entram em cada etapa, e qual motor fica como principal? |
+| 17 | [Entonação](17-entonacao.md) | Como medir e acertar a melodia da voz sintética? |
 | — | [Referências](referencias.md) | Bibliografia em ABNT |
+
+## Skills e plugin
+
+O manual explica o método; as skills o executam. Cada capítulo tem uma skill correspondente em [`skills/`](../skills/fabrica/SKILL.md), com portões de qualidade e comandos. Comece pela [`fabrica`](../skills/fabrica/SKILL.md), que lê a intenção e monta o caminho.
+
+- **Plugin do Claude Code:** `/plugin marketplace add FilipeMolinariMoura/fabrica-de-criativos`, depois `/plugin install fabrica-de-criativos@fabrica-de-criativos`. O manifesto está em [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json).
+- **Clone:** `node fabrica.mjs skills` instala as skills no seu agente.
+- Mapa de cada skill para os capítulos: [5. Skills](05-skills.md).
 
 O guia em PDF ([`dist/Fabrica-de-Criativos.pdf`](../dist/Fabrica-de-Criativos.pdf)) é a versão diagramada e resumida deste manual.
 

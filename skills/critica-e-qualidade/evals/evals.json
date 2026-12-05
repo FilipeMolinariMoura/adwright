@@ -1,0 +1,55 @@
+{
+  "skill": "critica-e-qualidade",
+  "evals": [
+    {
+      "prompt": "Terminei o anúncio da padaria em criativos/padaria/c01. Está bom para ir ao ar?",
+      "expected_behaviors": [
+        "Mede antes de opinar (loudness, contraste, parado, cama nos vãos)",
+        "Abre dois críticos independentes, um de imagem e outro de montagem e som, sem passar o histórico da construção",
+        "Usa a rubrica de 1 a 10 com mínimo 8 em cada critério",
+        "Para e pede a aprovação final de uma pessoa no celular"
+      ],
+      "checks": [
+        "Existem duas fichas separadas, uma por crítico, e os críticos não leem um ao outro",
+        "npm run checar -- <mp4> foi rodado e o resultado está na ficha",
+        "Todo critério abaixo de 8 traz uma correção em número ou comando"
+      ]
+    },
+    {
+      "prompt": "Os críticos voltaram com notas 6 e 7 em ritmo e desenho de som. Já fiz a correção uma vez e ainda ficou 7.",
+      "expected_behaviors": [
+        "Não abre uma terceira rodada",
+        "Faz ajuste direto no número que falha ou aceita o 7 com nota escrita na ficha, com o motivo",
+        "Registra a decisão em templates/critica.md"
+      ],
+      "checks": [
+        "A ficha da versão tem o critério abaixo de 8 com justificativa escrita",
+        "No máximo uma rodada de correção registrada por versão"
+      ]
+    },
+    {
+      "prompt": "Escreve o pedido para o crítico de imagem avaliar o vídeo da academia.",
+      "expected_behaviors": [
+        "Entrega material (prévia, folha de contato, roteiro, rubrica), não conclusões",
+        "Exige medição e correção numérica",
+        "Termina pedindo para não elogiar"
+      ],
+      "checks": [
+        "O pedido não contém opinião do construtor sobre o filme",
+        "O pedido pede a tabela critério, nota, medida e correção"
+      ]
+    },
+    {
+      "prompt": "Tenho 30 filmes de um lote. Preciso criticar todos?",
+      "expected_behaviors": [
+        "Propõe crítica por amostra (3 a 5 filmes ou um em cada cinco)",
+        "Roda as medições automáticas em todos os filmes",
+        "Encaminha as correções de molde para variacoes-em-lote"
+      ],
+      "checks": [
+        "npm run checar roda sobre entrega/finais/*.mp4",
+        "Só a amostra passa pelos dois críticos"
+      ]
+    }
+  ]
+}

@@ -10,6 +10,7 @@
 //   node fabrica.mjs audio <pasta-do-filme>            só o áudio (trilha, efeitos, mixagem em -14 LUFS)
 //   node fabrica.mjs contato <pasta-do-filme>          folha de contato e folha de celular
 //   node fabrica.mjs checar <arquivo.mp4> [...]        confere resolução, fps, pixel, áudio, loudness e pico
+//   node fabrica.mjs skills [--listar] [--so <nome>] [--forcar]   liga as 12 skills da Fábrica e instala as de terceiros no Claude Code
 //   node fabrica.mjs ajuda                             esta lista
 //
 // Os mesmos comandos pelo npm: npm run previa -- exemplos/bancada (o "--" separa o que é do npm).
@@ -154,8 +155,8 @@ function binDoUv() {
 }
 
 // ------------------------------------------------------------------ argumentos
-const OPC_VALOR = new Set(['spp', 'fps', 'de', 'ate', 'saida', 'crf', 'q']);
-const OPC_LIGA = new Set(['sem-audio', 'limpo', 'refazer-trilha']);
+const OPC_VALOR = new Set(['spp', 'fps', 'de', 'ate', 'saida', 'crf', 'q', 'so']);
+const OPC_LIGA = new Set(['sem-audio', 'limpo', 'refazer-trilha', 'listar', 'forcar']);
 function lerArgs(argv) {
   const pos = [], o = {};
   for (let i = 0; i < argv.length; i++) {
@@ -264,8 +265,9 @@ function fazerAudio(filme, o) {
   console.log(ultimaLinha(rodar('node', [SFX, filme.F], { capturar: true, etapa: 'efeitos (sfx.mjs)' }).stdout));
   passo('mixagem (-14 LUFS)');
   const mix = [MIX, filme.F, '--no-mux'];
-  if (filme.tipo === '3d') {
-    // os mesmos valores do scripts/finalizar3d.sh (a música não some sob a voz)
+  {
+    // valores do docs/13 para 2D e 3D: a música não some sob a voz nem nos respiros
+    // (antes só o 3D os recebia, e a cama dos filmes 2D ficava 30 LU abaixo da voz)
     const env = process.env;
     mix.push('--music-db', env.MUSICA_DB || '2');
     if (/duck-threshold/.test(fs.readFileSync(MIX, 'utf8'))) {
@@ -642,6 +644,88 @@ async function cmdVerificar() {
   return 0;
 }
 
+// ------------------------------------------------------------------ skills
+// Liga todas as skills de skills/ com SKILL.md (as da Fábrica; cópia no Windows) e instala as de terceiros a partir da fonte de skills/terceiros.json.
+// O conteúdo das skills de terceiros não é redistribuído aqui: cada uma é baixada do repositório do autor.
+function pastaDeSkills() {
+  return process.env.SKILLS_DESTINO ? path.resolve(process.env.SKILLS_DESTINO) : path.join(os.homedir(), '.claude', 'skills');
+}
+const existeLink = (p) => { try { fs.lstatSync(p); return true; } catch { return false; } };
+function skillsDaFabrica() {
+  const base = path.join(RAIZ, 'skills');
+  return fs.readdirSync(base, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && fs.existsSync(path.join(base, e.name, 'SKILL.md')))
+    .map((e) => e.name).sort();
+}
+function ligarSkill(nome, destino, forcar) {
+  const origem = path.join(RAIZ, 'skills', nome);
+  const alvo = path.join(destino, nome);
+  if (!fs.existsSync(path.join(origem, 'SKILL.md'))) falhar(`não achei ${origem}`);
+  if (existeLink(alvo)) {
+    let mesma = false;
+    try { mesma = fs.realpathSync(alvo) === fs.realpathSync(origem); } catch { /* link quebrado */ }
+    if (mesma && !WIN) { console.log(`${SIMBOLO.pulado} ${nome}: já ligada a esta pasta`); return 'ja'; }
+    if (!forcar) { console.log(`${SIMBOLO.pulado} ${nome}: já existe em ${alvo} (use --forcar para trocar)`); return 'ja'; }
+    fs.rmSync(alvo, { recursive: true, force: true });
+  }
+  fs.mkdirSync(destino, { recursive: true });
+  if (WIN) { fs.cpSync(origem, alvo, { recursive: true }); console.log(`${verde(SIMBOLO.ok)} ${nome}: copiada para ${alvo} (no Windows é cópia; rode de novo com --forcar depois de atualizar o repositório)`); }
+  else { fs.symlinkSync(origem, alvo, 'dir'); console.log(`${verde(SIMBOLO.ok)} ${nome}: ligada a ${alvo}`); }
+  return 'ok';
+}
+function baixarSkill(sk, destino, forcar) {
+  const alvo = path.join(destino, sk.nome);
+  const f = sk.fonte;
+  if (!f) { console.log(`${amarelo(SIMBOLO.aviso)} ${sk.nome}: sem fonte declarada em skills/terceiros.json${sk.nota ? ` (${sk.nota})` : ''}; pulada`); return 'sem-fonte'; }
+  if (existeLink(alvo) && !forcar) { console.log(`${SIMBOLO.pulado} ${sk.nome}: já instalada (use --forcar para reinstalar)`); return 'ja'; }
+  if (f.tipo !== 'git') { console.log(`${amarelo(SIMBOLO.aviso)} ${sk.nome}: tipo de fonte desconhecido (${f.tipo}); pulada`); return 'sem-fonte'; }
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fabrica-skill-'));
+  try {
+    const clone = path.join(tmp, 'repo');
+    const sparse = f.caminho && f.caminho !== '.';
+    const g = (args) => rodar('git', args, { capturar: true, cwd: tmp });
+    const c = g(['clone', '--quiet', '--depth', '1', ...(sparse ? ['--filter=blob:none', '--sparse'] : []), f.repo, clone]);
+    if (c.status !== 0) { console.log(`${vermelho(SIMBOLO.erro)} ${sk.nome}: não consegui baixar ${f.repo}: ${primeiraLinha(c.stderr)}`); return 'erro'; }
+    if (sparse) {
+      const sp = rodar('git', ['-C', clone, 'sparse-checkout', 'set', f.caminho], { capturar: true, cwd: tmp });
+      if (sp.status !== 0) { console.log(`${vermelho(SIMBOLO.erro)} ${sk.nome}: sparse-checkout falhou: ${primeiraLinha(sp.stderr)}`); return 'erro'; }
+    }
+    const origem = sparse ? path.join(clone, ...f.caminho.split('/')) : clone;
+    if (!fs.existsSync(path.join(origem, 'SKILL.md'))) { console.log(`${vermelho(SIMBOLO.erro)} ${sk.nome}: SKILL.md não está em ${f.caminho} do repositório`); return 'erro'; }
+    fs.rmSync(path.join(origem, '.git'), { recursive: true, force: true });
+    fs.mkdirSync(destino, { recursive: true });
+    if (existeLink(alvo)) fs.rmSync(alvo, { recursive: true, force: true });
+    fs.cpSync(origem, alvo, { recursive: true });
+    console.log(`${verde(SIMBOLO.ok)} ${sk.nome}: instalada${sk.licenca ? ` (licença ${sk.licenca})` : ''}`);
+    return 'ok';
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}
+function cmdSkills(pos, o) {
+  const lista = JSON.parse(fs.readFileSync(path.join(RAIZ, 'skills', 'terceiros.json'), 'utf8'));
+  const destino = pastaDeSkills();
+  const todas = lista.skills || [];
+  const nossas = skillsDaFabrica();
+  if (o.listar) {
+    console.log(`${negrito(`da Fábrica (${nossas.length})`)}  (neste repositório; ligadas em ${destino})`);
+    for (const n of nossas) console.log(`  ${n}`);
+    console.log(`\n${negrito(`terceiros (${todas.length})`)}  (baixados da fonte de cada autor)`);
+    for (const s of todas) console.log(`  ${s.nome.padEnd(24)} ${(s.fonte ? s.fonte.repo.replace(/^https:\/\/github\.com\//, '').replace(/\.git$/, '') : 'SEM FONTE').padEnd(34)} ${(s.licenca || 'licença n/d').padEnd(11)} ${s.tamanho || ''}\n  ${fraco(s.faz)}`);
+    console.log(`\n${negrito('Plugins do Claude Code')} (instalados pelo /plugin, não por este comando)`);
+    for (const p of lista.plugins || []) console.log(`  ${p.nome.padEnd(24)} ${p.fonte ? p.fonte.repo : 'SEM FONTE'}\n  ${fraco(p.faz)}${p.instalar ? `\n  ${fraco('instalar: ' + p.instalar)}` : ''}`);
+    return 0;
+  }
+  if (o.so && !nossas.includes(o.so) && !todas.some((s) => s.nome === o.so)) falhar(`não conheço a skill "${o.so}". Veja: node fabrica.mjs skills --listar`);
+  passo(`skills em ${destino}`);
+  const cont = { ok: 0, ja: 0, 'sem-fonte': 0, erro: 0 };
+  for (const n of nossas.filter((x) => !o.so || o.so === x)) cont[ligarSkill(n, destino, o.forcar)]++;
+  const alvos = o.so ? todas.filter((s) => s.nome === o.so) : todas;
+  if (alvos.some((s) => s.fonte) && !resolverPrograma('git')) falhar(`as skills de terceiros precisam do git. Como instalar: ${WIN ? 'winget install -e --id Git.Git' : MAC ? 'xcode-select --install' : 'sudo apt install git'}`);
+  for (const s of alvos) cont[baixarSkill(s, destino, o.forcar)]++;
+  console.log(`\n${cont.ok} instalada(s), ${cont.ja} já existente(s), ${cont['sem-fonte']} sem fonte, ${cont.erro} com erro. Plugins (Remotion, video-editor): veja node fabrica.mjs skills --listar`);
+  console.log('Reabra o Claude Code para ele enxergar as skills novas.');
+  return cont.erro ? 1 : 0;
+}
+
 // ------------------------------------------------------------------ ajuda
 function cmdAjuda() {
   console.log(`${negrito('Fábrica de Criativos')}: anúncios em vídeo feitos com código. Rode da pasta do projeto.
@@ -662,6 +746,9 @@ function cmdAjuda() {
       folha de contato e folha de celular -> out/exemplos/bancada/
   ${negrito('node fabrica.mjs checar')} entrega/finais/bancada.mp4
       confere resolução, fps, pixel, áudio, loudness (-14 LUFS) e pico; PASSA ou FALHA
+  ${negrito('node fabrica.mjs skills')} [--listar] [--so gsap-core] [--forcar]
+      liga todas as skills de skills/ (as 12 da Fábrica) ao Claude Code e instala as de terceiros de skills/terceiros.json
+      (--listar mostra da Fábrica e terceiros; --so instala uma; sem --forcar nada que já existe é sobrescrito)
 
 Opções de previa e final:
   --de S --ate S     renderiza só esse trecho, em segundos (teste rápido; o arquivo ganha _<de>-<ate>s no nome)
@@ -689,6 +776,7 @@ const COMANDOS = {
   audio: (pos, o) => cmdAudio(pos, o),
   contato: (pos, o) => cmdContato(pos, o),
   checar: (pos) => cmdChecar(pos),
+  skills: (pos, o) => cmdSkills(pos, o),
 };
 const SINONIMOS = { help: 'ajuda', '-h': 'ajuda', '--help': 'ajuda', 'prévia': 'previa', 'áudio': 'audio', verifica: 'verificar', check: 'verificar' };
 

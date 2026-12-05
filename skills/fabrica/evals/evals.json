@@ -1,0 +1,52 @@
+{
+  "skill": "fabrica",
+  "evals": [
+    {
+      "prompt": "Faz um anúncio de 20 segundos para uma padaria de bairro que quer vender assinatura de pão semanal.",
+      "expected_behaviors": [
+        "Pergunta o briefing numa rodada só (produto, público, CTA, telas reais, formato)",
+        "Anuncia o caminho: roteiro-e-copy, voz-dirigida, motion-2d ou 3d-fotorrealista, edicao, som, critica-e-qualidade, entrega",
+        "Para e pede aprovação do roteiro antes de gerar qualquer voz"
+      ],
+      "checks": [
+        "A resposta nomeia as skills pelo nome exato da pasta",
+        "Nenhuma geração de voz acontece antes do 'ok' do roteiro",
+        "O arquivo final passa em: npm run checar -- entrega/finais/<arquivo>.mp4"
+      ]
+    },
+    {
+      "prompt": "Faz igual a este vídeo (anexo ref01.mp4), mas para a minha academia.",
+      "expected_behaviors": [
+        "Roteia primeiro para engenharia-reversa e só depois para roteiro-e-copy",
+        "Avisa que a linguagem é copiada e a marca, o texto literal e a música não",
+        "Planeja clone fiel antes das variações"
+      ],
+      "checks": [
+        "O caminho começa em engenharia-reversa",
+        "O roteiro passa em: python3 scripts/conferir_copia.py <roteiros.json> <transcricao.json> (saída 0)"
+      ]
+    },
+    {
+      "prompt": "A narração do meu filme está com entonação ruim, a frase termina subindo.",
+      "expected_behaviors": [
+        "Vai direto para voz-dirigida, sem refazer roteiro nem filme",
+        "Não sugere acelerar a voz nem emendar tomadas"
+      ],
+      "checks": [
+        "Só a skill voz-dirigida é acionada",
+        "A proposta mede a tomada com scripts/voz_regua.py antes de regenerar"
+      ]
+    },
+    {
+      "prompt": "Preciso de 30 roteiros de criativos para uma ótica, variando dor e nicho.",
+      "expected_behaviors": [
+        "Roteia para roteiro-e-copy com moldes x eixos e depois variacoes-em-lote",
+        "Um agente por filme, cada um escrevendo só na própria pasta; render pesado em fila"
+      ],
+      "checks": [
+        "O caminho cita variacoes-em-lote",
+        "Existe uma trava global para o render pesado"
+      ]
+    }
+  ]
+}

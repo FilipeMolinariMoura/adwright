@@ -1,0 +1,25 @@
+{
+  "name": "fabrica-de-criativos",
+  "displayName": "Fábrica de Criativos",
+  "version": "4.0.0",
+  "description": "Biblioteca de 12 skills para produzir anúncios e vídeos orgânicos em código: roteiro e copy, engenharia reversa de referências, voz dirigida com entonação medida, edição presa à palavra, motion 2D, 3D fotorrealista, som a -14 LUFS, crítica independente, variações em lote, identidade visual e entrega. A skill fabrica lê a intenção e monta o caminho.",
+  "author": {
+    "name": "Filipe Molinari",
+    "url": "https://github.com/FilipeMolinariMoura"
+  },
+  "homepage": "https://github.com/FilipeMolinariMoura/fabrica-de-criativos",
+  "repository": "https://github.com/FilipeMolinariMoura/fabrica-de-criativos",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "ads",
+    "creative",
+    "anuncio",
+    "reels",
+    "voice-over",
+    "motion-graphics",
+    "three.js",
+    "reverse-engineering",
+    "brand-identity"
+  ]
+}

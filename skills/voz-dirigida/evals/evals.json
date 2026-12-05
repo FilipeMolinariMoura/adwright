@@ -1,0 +1,53 @@
+{
+  "skill": "voz-dirigida",
+  "evals": [
+    {
+      "prompt": "Gera a narração do roteiro aprovado em roteiros.json, id c01, com a voz <voice_id>.",
+      "expected_behaviors": [
+        "Roda voz_dirigir.py para criar falas_dirigidas antes de gerar",
+        "Gera amostras de gancho e CTA primeiro e para para o usuário escolher o número de ouvido",
+        "Só depois gera o bloco inteiro com 5 a 8 tomadas e sementes diferentes"
+      ],
+      "checks": [
+        "uv run scripts/voz_dirigida.py amostras ... --dry-run mostra as requisições sem gastar crédito",
+        "O texto dirigido tem [short pause] entre itens de lista e nenhum [rushed]",
+        "A sigla IA aparece como i-á no texto dirigido"
+      ]
+    },
+    {
+      "prompt": "A voz está sobrando no fim das frases e soa como pergunta. Me diz se a tomada passa.",
+      "expected_behaviors": [
+        "Mede com voz_regua.py e voz_nota.py em vez de opinar",
+        "Aponta a quantidade de afirmações com forma 'sobe' e propõe quebrar a frase ou gerar frase a frase",
+        "Não propõe acelerar nem emendar tomadas"
+      ],
+      "checks": [
+        "uv run --with numpy --with praat-parselmouth python scripts/voz_regua.py take.wav palavras/take.json --saida take.regua.json",
+        "python3 scripts/voz_nota.py take.regua.json mostra a nota e o resultado; PASS só com nota >= 85 e nenhuma afirmação 'sobe'"
+      ]
+    },
+    {
+      "prompt": "Narra os 30 roteiros do lote e escolhe a melhor tomada de cada um.",
+      "expected_behaviors": [
+        "Usa voz_lote.py com --minimo 85",
+        "Só aceita tomadas com fidelidade >= 0,95 e pronúncia certa",
+        "Marca refazer o que ficou abaixo do mínimo e deixa a aprovação final de ouvido"
+      ],
+      "checks": [
+        "voz/<id>/escolha.json existe para cada criativo, com status ok ou refazer",
+        "Nenhum criativo é entregue sem o ouvido de uma pessoa em pelo menos uma amostra"
+      ]
+    },
+    {
+      "prompt": "Monta a narração no filme e acelera um pouco para ficar mais dinâmica.",
+      "expected_behaviors": [
+        "Recusa acelerar, encurtar pausa ou emendar; explica que o filme se ajusta à fala",
+        "Roda vo_montar.py com --tempo 1.0 e --pausa-max alto"
+      ],
+      "checks": [
+        "O comando usa --tempo 1.0",
+        "vo.json existe com o tempo de cada palavra"
+      ]
+    }
+  ]
+}

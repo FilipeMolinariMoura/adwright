@@ -98,7 +98,9 @@ const tCTA    = ph(VO, -1).t0;                      // início da última frase
 Duas regras de precisão:
 
 - **O corte vai dois quadros antes da palavra.** O olho precisa de um instante para ler a imagem nova.
-- **O impacto vai no início audível da palavra.** O tempo que o Whisper grava (`t0`) fica adiantado em relação ao som: nas medições de A bancada, de 50 a 235 ms, com média perto de 140 ms. Tudo o que precisa "bater" numa palavra usa o início de energia medido no áudio, ou `t0` mais uns 0,10 s.
+- **A imagem não muda no meio da frase.** Legenda, plano e animação trocam entre frases, nunca antes de a frase falada terminar. Quem assiste lê e ouve ao mesmo tempo; a troca no meio da fala parte a ideia em duas.
+- **Meça os tempos no áudio final.** Corte e evento saem das palavras medidas no `vo.wav` já tratado e acelerado, não do arquivo da geração. Cada tratamento muda os tempos em alguns centésimos.
+- **O impacto vai no início audível da palavra.** O tempo que o Whisper grava (`t0`) fica adiantado em relação ao som: de 50 a 235 ms, com média perto de 140 ms. Tudo o que precisa "bater" numa palavra usa o início de energia medido no áudio, ou `t0` mais uns 0,10 s.
 
 ## 1.6 Look-dev
 
@@ -132,7 +134,9 @@ Quem construiu o filme não o aprova sozinho. Dois críticos que não participar
 - um de **imagem**, que compara quadros com as referências e mede cor, contraste e ocupação;
 - um de **montagem e som**, que mede ritmo, movimento, níveis e posição dos efeitos.
 
-Cada um devolve uma avaliação por critério e uma lista de ajustes com números (posição, intensidade, tempo). O construtor aplica, registra o que decidiu não aplicar e por quê, e a rodada se repete até todos os critérios chegarem a 8. Veja o [capítulo 8](08-qualidade-e-solucao-de-problemas.md).
+Cada um devolve uma avaliação por critério e uma lista de ajustes com números (posição, intensidade, tempo). **Julgue no movimento, não no quadro parado.** Uma folha de contato com dois quadros por plano esconde um filme que é, na prática, uma sequência de slides. Antes de cada rodada, olhe uma folha a 4 quadros por segundo do trecho e um render rápido em movimento (640 px, 10 fps, um ou dois minutos de render). Se o quadro só fica bonito parado, ele ainda não está pronto.
+
+O construtor aplica, registra o que decidiu não aplicar e por quê, e a rodada se repete até todos os critérios chegarem a 8. Veja o [capítulo 8](08-qualidade-e-solucao-de-problemas.md).
 
 ## 1.10 Render, variações e entrega
 
@@ -140,6 +144,12 @@ Cada um devolve uma avaliação por critério e uma lista de ajustes com número
 2. Gere o final a 60 fps.
 3. Faça as variações de cor, estilo e voz. No motor 2D, `scripts/variante.py` faz as três com um comando.
 4. Rode `npm run checar -- entrega/finais/<arquivo>.mp4` em todos os arquivos antes de enviar.
+
+Três hábitos que evitam retrabalho:
+
+- **Mande a prévia antes do final.** O render a 60 fps só começa depois do "pode montar".
+- **Um render pesado por vez.** Dois renders 3D em paralelo disputam a mesma placa de vídeo, ficam mais lentos que em fila e podem estourar o tempo limite do navegador. Agentes em paralelo testam com 16 amostras ou menos; o render de verdade roda em fila, na sessão principal.
+- **Confira a data do arquivo de saída.** Um comando que falha calado deixa o MP4 antigo no lugar, e você revisa a versão errada. `ls -l` antes de abrir.
 
 A especificação de entrega está no [capítulo 8](08-qualidade-e-solucao-de-problemas.md#83-especificação-de-entrega).
 

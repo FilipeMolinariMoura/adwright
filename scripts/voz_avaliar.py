@@ -44,7 +44,7 @@ import soundfile as sf
 # números e grafias que o Whisper escreve do jeito dele: a fala é a mesma
 HOMO = {"1": "um", "2": "dois", "3": "tres", "4": "quatro", "5": "cinco", "6": "seis", "7": "sete", "8": "oito",
         "9": "nove", "10": "dez", "15": "quinze", "20": "vinte", "30": "trinta", "60": "sessenta", "100": "cem", "app": "aplicativo",
-        "pra": "para", "ta": "esta"}
+        "pra": "para", "ta": "esta", "tava": "estava", "tá": "esta"}
 WH = ("quant", "onde", "cade", "quem", "como", "quando", "qual", "o que", "por que", "que ")
 
 
@@ -52,8 +52,36 @@ def norm(s):
     s = unicodedata.normalize("NFD", s.lower())
     s = "".join(c for c in s if unicodedata.category(c) != "Mn")
     s = s.replace("whats app", "whatsapp").replace("e-mail", "email")
+    s = re.sub(r"\bi-a\b", "ia", s)  # grafia de pronúncia do voz_dirigir.py ("i-á") = "IA"
+    s = re.sub(r"(?<=\d)[.,](?=\d{3}\b)", "", s)  # 2.147 -> 2147
+    s = re.sub(r"r\$\s*(\d+)", r"\1 reais", s)  # R$ 137 -> 137 reais
+    s = re.sub(r"\be[\s\-\u2010\u2011]mail\b", "email", s)
+    s = re.sub(r"\bai ha\b", "a ia", s)  # "a i-á" soa e é transcrito como "aí há"
     toks = re.findall(r"[a-z0-9]+", s)
-    return [HOMO.get(t, t) for t in toks]
+    out = []
+    for t in toks:
+        out += numero_por_extenso(int(t)) if t.isdigit() and len(t) <= 6 else [HOMO.get(t, t)]
+    return out
+
+
+UNID = "zero um dois tres quatro cinco seis sete oito nove dez onze doze treze catorze quinze dezesseis dezessete dezoito dezenove".split()
+DEZ = "_ _ vinte trinta quarenta cinquenta sessenta setenta oitenta noventa".split()
+CEM = "_ cento duzentos trezentos quatrocentos quinhentos seiscentos setecentos oitocentos novecentos".split()
+
+
+def numero_por_extenso(n):
+    """O Whisper escreve "11" onde o roteiro diz "onze": compara sempre por extenso."""
+    if n < 20:
+        return [UNID[n]]
+    if n < 100:
+        return [DEZ[n // 10]] + (["e"] + numero_por_extenso(n % 10) if n % 10 else [])
+    if n == 100:
+        return ["cem"]
+    if n < 1000:
+        return [CEM[n // 100]] + (["e"] + numero_por_extenso(n % 100) if n % 100 else [])
+    mil = [] if n // 1000 == 1 else numero_por_extenso(n // 1000)
+    resto = n % 1000
+    return mil + ["mil"] + ((["e"] if resto < 100 or resto % 100 == 0 else []) + numero_por_extenso(resto) if resto else [])
 
 
 def frases(texto):
@@ -78,7 +106,7 @@ def whisper(audio, modelo=None):
 def avaliar(audio, texto):
     pal = json.load(open(os.path.splitext(audio)[0] + ".json", encoding="utf-8"))
     words = [w for seg in pal["segments"] for w in seg.get("words", [])]
-    ouvido = norm(" ".join(w["word"] for w in words))
+    ouvido = norm("".join(w["word"] for w in words))  # o Whisper já traz o espaço; palavra sem espaço é continuação ("-mail", ".000")
     esperado = norm(texto)
     sm = difflib.SequenceMatcher(a=esperado, b=ouvido, autojunk=False)
     fiel = sm.ratio()
@@ -114,8 +142,21 @@ def avaliar(audio, texto):
         y = 12 * np.log2(f0[m] / np.median(f0[voz]))
         inc = float(np.polyfit(tt[m], y, 1)[0])  # semitons por segundo
         sn = " ".join(norm(f))
+        # "E o que ele fez?", "Mas quem responde?": a conjunção na frente não muda o tipo de pergunta
+        sn = re.sub(r"^(e|mas|entao|e ai|ai|agora) ", "", sn)
         pergunta = f.endswith("?") and not sn.startswith(WH)
-        ok = inc > 2 if pergunta else inc < 3
+        if pergunta:
+            ok = inc > 2
+        else:
+            # afirmação boa = termina abaixo do tom da própria frase (régua medida em locutores de anúncio:
+            # 3 a 6 semitons abaixo). Em frase curta ("Assa.") a tônica sobe e despenca dentro da janela,
+            # e a inclinação engana; por isso vale também o nível final contra o meio da frase.
+            ini = words[idx - len(norm(f)) + 1]["start"] if len(norm(f)) <= idx + 1 else 0
+            mf = (tt >= ini) & (tt <= fim) & voz
+            mz = (tt > fim - 0.12) & (tt <= fim + 0.05) & voz
+            abaixo = (mf.sum() > 5 and mz.sum() > 2 and
+                      12 * np.log2(np.median(f0[mz]) / np.median(f0[mf])) < -1.5)
+            ok = inc < 3 or bool(abaixo)
         notas_fim.append((f, round(inc, 1), ok))
 
     gaps = [words[i + 1]["start"] - words[i]["end"] for i in range(len(words) - 1)]

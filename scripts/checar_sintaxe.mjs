@@ -7,7 +7,7 @@
 //   3. imports: todo pacote importado pelo nome (ex.: 'three') está no package.json, e o importmap de cada
 //      index.html aponta para um pacote declarado
 //   4. filmes: as fontes e os scripts locais que cada exemplos/*/index.html pede existem
-//   5. as peças da versão 2 estão no lugar (lib/3d, exemplos/bancada, voz dirigida)
+//   5. as peças principais estão no lugar (lib/3d, exemplos/bancada, voz dirigida)
 //   6. nenhum arquivo de texto traz caminho de pasta pessoal ou temporária da máquina de alguém, nem chave de API
 //
 // uso: node scripts/checar_sintaxe.mjs
@@ -123,13 +123,13 @@ for (const f of html.filter((h) => /^exemplos\/[^/]+\/index\.html$/.test(rel(h))
 }
 linhas.push(`filmes de exemplo: ${pedidos} fontes e scripts locais conferidos`);
 
-// ------------------------------------------------------------------ 5. peças da versão 2
+// ------------------------------------------------------------------ 5. peças principais
 const PECAS = ['lib/3d/render.mjs', 'exemplos/bancada/index.html', 'exemplos/bancada/film.js', 'exemplos/bancada/film.json',
   'scripts/voz_dirigida.py', 'scripts/finalizar3d.sh', 'templates/roteiro.json'];
 const vistos = new Set(arquivos.map(rel));
 for (const p of PECAS) if (!vistos.has(p)) falhar(p, 'faltou (ou está ignorado pelo git)');
 const em = (pasta) => [...vistos].filter((f) => f.startsWith(pasta + '/') && /\.(m?js|json|html)$/.test(f)).length;
-linhas.push(`versão 2: lib/3d com ${em('lib/3d')} arquivos conferidos, exemplos/bancada com ${em('exemplos/bancada')}`);
+linhas.push(`peças: lib/3d com ${em('lib/3d')} arquivos conferidos, exemplos/bancada com ${em('exemplos/bancada')}`);
 if (!declarados.has('three')) falhar('package.json', "lib/3d precisa de 'three' nas dependências");
 
 // ------------------------------------------------------------------ 6. caminhos locais e chaves

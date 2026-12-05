@@ -110,6 +110,10 @@ O motor já resolve cada uma destas armadilhas. A tabela explica o porquê de ca
 | **Quadro frontal** | Uma régua de pinos vista de frente parece gráfico de barras 2D | Girar o objeto e a câmera; luz rasante para as sombras encherem o quadro |
 | **Movimento que chega antes da hora** | A transformação já estava 87% pronta 250 ms antes do impacto | Segurar, e resolver em 2 quadros no início audível da palavra |
 | **Canvas de tela grande redesenhado por amostra** | Render dezenas de vezes mais lento | Redesenhar uma vez por quadro (`prepare`), nunca por amostra |
+| **Logo traçado a partir do PNG** | Letras moles, cantos arredondados, cores um tom fora | Sempre do vetor (SVG) da marca: cada caminho vira uma peça, na cor exata do arquivo |
+| **Furos de letra errados no SVG** | O miolo do "P" ou do "O" preenchido | O `toShapes` do three.js erra a regra par-ou-ímpar em alguns arquivos. Conte quantos contornos envolvem cada contorno: número ímpar é furo, e o furo pertence ao menor contorno que o contém |
+| **Comando relativo depois de fechar o caminho** | Uma peça do logo deslocada ou deformada | O `SVGLoader` lê mal `Z` seguido de `m` minúsculo. Converta o SVG para coordenadas absolutas antes (Inkscape, ou `svgpathtools`) |
+| **Chanfro que estoura** | Pontas e triângulos saindo da peça extrudada | Limpe os pontos repetidos, os colineares e as "idas e voltas" do contorno antes de extrudar com chanfro |
 | **Cronômetro que mente** | Tempos de render bons demais | A GPU ainda não terminou. Ler um pixel no fim do quadro antes de parar o cronômetro |
 
 ## 11.7 Comandos
@@ -204,7 +208,7 @@ window.seek = (t) => pipe.render(stage, t, { spp, fps, typeTex, frame });
 window.filmReady = true;
 ```
 
-O passo a passo usado em A bancada:
+Passo a passo:
 
 1. **Carregue o `vo.json` e monte os tempos.** Uma tabela `T` com o instante de cada palavra que importa, e uma tabela `CUT` com os cortes: o início da frase menos dois quadros.
 2. **Descreva cada plano como um objeto** com quatro partes: o mundo de luz, o que as telas mostram em *t*, a função `at(t)` que posiciona objetos e devolve a câmera, e a legenda.
