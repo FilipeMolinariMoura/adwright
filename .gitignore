@@ -22,3 +22,6 @@ ebook/out/
 .DS_Store
 
 criativos/
+
+# pacotes gerados (zips de skills e arquivos de conhecimento do GPT)
+dist/
