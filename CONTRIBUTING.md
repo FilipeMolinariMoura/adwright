@@ -14,7 +14,7 @@ Ao participar, você aceita o [código de conduta](CODE_OF_CONDUCT.md).
 | Um motor de voz, sobretudo aberto e em português | `scripts/voz_<motor>.*` |
 | Correção de erro, de documentação ou de tradução | onde o erro estiver |
 | Suporte e testes em Windows, macOS e Linux | `instalar/`, `fabrica.mjs` e [`docs/08`](docs/08-qualidade-e-solucao-de-problemas.md) |
-| Uma ideia das [issues abertas](https://github.com/FilipeMolinariMoura/fabrica-de-criativos/issues) | conforme o item |
+| Uma ideia das [issues abertas](https://github.com/FilipeMolinariMoura/adwright/issues) | conforme o item |
 
 Para mudança grande, abra uma issue antes e descreva a proposta. Assim a conversa sobre o desenho acontece antes do código.
 

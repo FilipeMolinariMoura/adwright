@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Se este trabalho for útil na sua pesquisa ou produção, cite-o como abaixo."
-title: "Fábrica de Criativos: método aberto para anúncios em vídeo a partir de código, com 3D fotorrealista e IA"
+title: "Adwright, a fábrica de criativos com IA: método aberto para anúncios em vídeo a partir de código, com 3D fotorrealista e IA"
 abstract: >-
   Método reprodutível e kit de código aberto para produzir anúncios de vídeo vertical (9:16)
   a partir de código. Cada quadro é função pura do tempo e cada evento do filme é ancorado no
@@ -15,11 +15,11 @@ authors:
   - family-names: Molinari
     given-names: Filipe
 type: software
-version: 4.0.0
-date-released: 2026-12-05
+version: 5.0.0
+date-released: 2026-12-07
 license: MIT
-repository-code: "https://github.com/FilipeMolinariMoura/fabrica-de-criativos"
-url: "https://github.com/FilipeMolinariMoura/fabrica-de-criativos"
+repository-code: "https://github.com/FilipeMolinariMoura/adwright"
+url: "https://github.com/FilipeMolinariMoura/adwright"
 keywords:
   - vídeo como código
   - vídeo publicitário

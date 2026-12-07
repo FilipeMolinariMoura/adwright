@@ -4,6 +4,24 @@ Todas as mudanças relevantes deste projeto ficam registradas aqui.
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e o projeto adota o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## [5.0.0] — 2026-12-07
+
+### Adicionado
+
+- **Nome e marca Adwright** ("a fábrica de criativos com IA"): logo, ícone, banner, paleta e fontes em `assets/brand/`, guia em `docs/brand.md`. O comando de terminal continua `node fabrica.mjs`.
+- **Skill `comecar`** para leigos: inventário em linguagem simples (o que você quer, o que já tem, contas e integrações, máquina e orçamento), detecção de ambiente, chaves e conectores, proposta de caminho grátis ou pago. Total de 13 skills; a de entrada passa a se chamar `adwright` e chama a `comecar` primeiro.
+- **7 comandos de barra** em `commands/` (`/adwright:comecar`, `anuncio`, `igual`, `lote`, `voz`, `revisar`, `entregar`) e **5 subagentes** em `agents/` (construtor-de-filme, construtor-de-variacao, critico-imagem, critico-som, diretor-de-voz).
+- **`efeitos_sob_a_voz`** no núcleo (`scripts/efeitos_sob_a_voz.py` e opção do `fabrica.mjs`): efeitos abaixados sob a voz.
+- **OpenAI Codex**: `node fabrica.mjs skills --codex`, `AGENTS.md` e `plugin.json` na raiz.
+- **ChatGPT**: GPT personalizado em `gpt/` (instruções, conversation starters e `gpt/scripts/gpt_pacote.mjs`, que gera os arquivos de conhecimento).
+- **Claude.ai**: `node scripts/skill_zip.mjs` gera um zip por skill.
+- **`short-description`** no frontmatter de todas as skills, para a lista de skills das plataformas.
+
+### Alterado
+
+- Plugin e marketplace do Claude Code em 5.0.0, com o nome `adwright`; repositório renomeado para `adwright`.
+- README em inglês e em português refeitos: instalação por plataforma, conversa de exemplo, comandos, subagentes e as 13 skills.
+
 ## [4.0.0] — 2026-12-05
 
 ### Adicionado
