@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "adwright",
+  "version": "5.0.0",
+  "description": "Adwright, a fábrica de criativos com IA: anúncios e vídeos verticais (9:16) a partir de uma conversa em português. Skills de roteiro, voz, motion 2D, 3D, som, crítica, lote e entrega."
+}

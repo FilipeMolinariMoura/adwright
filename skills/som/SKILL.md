@@ -1,6 +1,8 @@
 ---
 name: som
 description: Sound design and mix for ads and organic videos, all synthesized in code: music bed tied to the turn and the CTA, effects tied to visual events, sidechain under the voice, de-esser, mix at -14 LUFS with true peak <= -1 dBTP, and measurements of the gaps and effects. Use when the user asks "faz a trilha", "efeitos sonoros", "mixagem", "-14 LUFS", "o som está baixo", "a música some", "efeito em cima da palavra", "sidechain", "de-esser", "trilha com IA", "mix para celular". Not for the narration itself (voz-dirigida) or the final file check (entrega).
+metadata:
+  short-description: "Trilha, efeitos e mixagem a -14 LUFS, com a música abaixando sob a voz. Use em "trilha", "efeitos sonoros", "mixa o áudio", "volume do vídeo"."
 ---
 
 # Som
@@ -48,18 +50,19 @@ Build and mix everything that is not voice so that it is heard on a phone, lands
 | Film does not end with the voice | final chord, bed and a last gesture on the end card | cuts dry | listen |
 Sidechain values: `--music-db 2 --duck-threshold 0.08 --duck-ratio 3 --duck-attack 15 --duck-release 350` (the defaults of `mix.mjs`, 0.02 / 6 / 12 / 280, duck hard and leave the bed 14 to 15 LU under the voice).
 
+## Talking to the user
+Say "vou criar a música e os efeitos e deixar tudo no volume certo para celular". Ask the person to listen on a phone and say "o texto fica claro?" and "algum som atrapalha?". Never talk about LUFS or dB with the person; say "volume padrão das redes".
+
 ## Tools & scripts
-| Use | Plugin path | Repository command |
-|---|---|---|
-| Audible onsets | `${CLAUDE_PLUGIN_ROOT}/scripts/inicios.py` | `uv run scripts/inicios.py <film> [--ver=word1,word2]` |
-| De-esser | `${CLAUDE_PLUGIN_ROOT}/scripts/deesser.py` | `uv run scripts/deesser.py <film> [--db 4.5]` |
-| Synth bed | `${CLAUDE_PLUGIN_ROOT}/scripts/trilha.py` | `uv run scripts/trilha.py <film> [--bpm auto] [--key A] [--mood M] [--lufs -20] [--checar]` |
-| Paid bed | `${CLAUDE_PLUGIN_ROOT}/scripts/trilha_eleven.py` | `uv run scripts/trilha_eleven.py {gerar,alinhar} <film> ...` |
-| Effects | `${CLAUDE_PLUGIN_ROOT}/vendor/motion-reel/skills/motion-reel/scripts/sfx.mjs` | `node vendor/motion-reel/skills/motion-reel/scripts/sfx.mjs <film>` |
-| Mix | `${CLAUDE_PLUGIN_ROOT}/vendor/motion-reel/skills/motion-reel/scripts/mix.mjs` | see step 5 |
-| All audio, 3D | `${CLAUDE_PLUGIN_ROOT}/fabrica.mjs` | `npm run audio -- <film>` |
-| Measure gaps and effects | `${CLAUDE_PLUGIN_ROOT}/skills/som/scripts/medir_vaos.py` | `python3 skills/som/scripts/medir_vaos.py <film> [--passa-alta 300] [--efeitos t,t]` |
-| Final loudness | `${CLAUDE_PLUGIN_ROOT}/scripts/checar_entrega.sh` | `npm run checar -- <file.mp4>` |
+- Run: `uv run ${CLAUDE_PLUGIN_ROOT}/scripts/inicios.py <film>` (audible onsets of the words).
+- Run: `uv run ${CLAUDE_PLUGIN_ROOT}/scripts/deesser.py <film> [--db 4.5]` (soften the /s/ of the voice).
+- Run: `uv run ${CLAUDE_PLUGIN_ROOT}/scripts/trilha.py <film> [--bpm auto] [--mood tech]` (free synthesized music bed).
+- Run (paid path): `uv run ${CLAUDE_PLUGIN_ROOT}/scripts/trilha_eleven.py gerar <film> --tomadas 2`, then `uv run ${CLAUDE_PLUGIN_ROOT}/scripts/trilha_eleven.py alinhar <film> <take.raw.wav>`.
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/vendor/motion-reel/skills/motion-reel/scripts/sfx.mjs <film>` (effects; `--list` shows the palette).
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs audio <film> --efeitos-sob-a-voz` (events, bed, effects lowered under the voice, and the mix at -14 LUFS; omit the flag to keep effects as they are).
+- Run: `uv run ${CLAUDE_PLUGIN_ROOT}/scripts/efeitos_sob_a_voz.py <film> [--margem 14.5]` (only the lowering of the effects, if the audio already exists).
+- Run: `python3 ${CLAUDE_PLUGIN_ROOT}/skills/som/scripts/medir_vaos.py <film> [--passa-alta 300] [--efeitos t,t]` (gaps and effects against the voice).
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs checar <file.mp4>` (loudness and peak of the final).
 
 Keep the separate stems (`vo.wav`, `music.wav`, `sfx.wav`): they are what makes the measurements possible.
 

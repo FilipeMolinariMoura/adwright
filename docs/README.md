@@ -2,7 +2,7 @@
 
 **100% gratuito e de código aberto, do roteiro ao MP4.**
 
-Este é o manual completo do método: 18 capítulos numerados (0 a 17) e a bibliografia. A biblioteca de 12 skills em [`skills/`](../skills/fabrica/SKILL.md) e o plugin do Claude Code em [`.claude-plugin/`](../.claude-plugin/plugin.json) aplicam o que está aqui. Cada capítulo responde a uma pergunta e termina apontando o próximo. Tudo o que ele ensina roda no seu computador, no Windows, no macOS ou no Linux, sem assinatura e sem marca d'água.
+Este é o manual completo do método: 18 capítulos numerados (0 a 17) e a bibliografia. A biblioteca de 13 skills em [`skills/`](../skills/adwright/SKILL.md) e o plugin do Claude Code em [`.claude-plugin/`](../.claude-plugin/plugin.json) aplicam o que está aqui. Cada capítulo responde a uma pergunta e termina apontando o próximo. Tudo o que ele ensina roda no seu computador, no Windows, no macOS ou no Linux, sem assinatura e sem marca d'água.
 
 | Etapa | Ferramenta gratuita | Custo |
 |---|---|---|
@@ -82,9 +82,9 @@ Tempo: duas horas de leitura e um render.
 
 ## Skills e plugin
 
-O manual explica o método; as skills o executam. Cada capítulo tem uma skill correspondente em [`skills/`](../skills/fabrica/SKILL.md), com portões de qualidade e comandos. Comece pela [`fabrica`](../skills/fabrica/SKILL.md), que lê a intenção e monta o caminho.
+O manual explica o método; as skills o executam. Cada capítulo tem uma skill correspondente em [`skills/`](../skills/adwright/SKILL.md), com portões de qualidade e comandos. Comece pela [`adwright`](../skills/adwright/SKILL.md), que chama a `comecar` (inventário em linguagem simples), lê a intenção e monta o caminho.
 
-- **Plugin do Claude Code:** `/plugin marketplace add FilipeMolinariMoura/fabrica-de-criativos`, depois `/plugin install fabrica-de-criativos@fabrica-de-criativos`. O manifesto está em [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json).
+- **Plugin do Claude Code:** `/plugin marketplace add FilipeMolinariMoura/adwright`, depois `/plugin install adwright@adwright`. O manifesto está em [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json).
 - **Clone:** `node fabrica.mjs skills` instala as skills no seu agente.
 - Mapa de cada skill para os capítulos: [5. Skills](05-skills.md).
 

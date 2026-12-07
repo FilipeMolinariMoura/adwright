@@ -1,6 +1,8 @@
 ---
 name: entrega
 description: Final packaging and check of ad and organic videos: vertical 9:16 spec (1080x1920, H.264, yuv420p, AAC, 60 fps final), -14 LUFS with true peak <= -1 dBTP, safe zones for platform interface, naming, poster frame, presentation copies (16:9, 720p for messaging apps, PDF built from PNG slides) and the delivery checklist. Use when the user asks "entrega", "exporta o vídeo", "formato para Reels", "zona segura", "checar o arquivo", "pronto para subir", "nome do arquivo", "capa do vídeo", "cópia para WhatsApp", "PDF da apresentação", "pacote final", "o arquivo passa?". For judging quality use critica-e-qualidade; for fixing loudness use som.
+metadata:
+  short-description: "Confere e empacota o vídeo final: formato 9:16, volume, zonas seguras, nome e PDF. Use em "entrega", "pronto para postar", "confere o arquivo final"."
 ---
 
 # Entrega
@@ -47,18 +49,17 @@ Turn an approved film into files that upload cleanly, play on every phone and pa
 | Critique | all criteria 8 or more, last version judged by independent critics | missing | [critica-e-qualidade](../critica-e-qualidade/SKILL.md) |
 | Rights | voice, fonts, logos, screens cleared | unknown | checklist |
 
-## Tools & scripts
-| Use | Plugin path | Repository command |
-|---|---|---|
-| Check files | `${CLAUDE_PLUGIN_ROOT}/scripts/checar_entrega.sh` | `npm run checar -- <files>` or `make checar ARQS="entrega/finais/*.mp4"` |
-| Final render | `${CLAUDE_PLUGIN_ROOT}/fabrica.mjs` | `node fabrica.mjs final <film> [--saida FILE.mp4]` |
-| Contact sheet of any MP4 | `${CLAUDE_PLUGIN_ROOT}/scripts/folha_contato.py` | `uv run scripts/folha_contato.py <f> [--n 12]` |
-| Approval page | `${CLAUDE_PLUGIN_ROOT}/scripts/util/pagina_aprovacao.py` | `python3 scripts/util/pagina_aprovacao.py [roteiros.json] [saida.html]` |
-| HTML to PDF | `${CLAUDE_PLUGIN_ROOT}/scripts/util/html2pdf.mjs` | `node scripts/util/html2pdf.mjs <in.html> <out.pdf> ["footer"]` |
-| SVG to PNG | `${CLAUDE_PLUGIN_ROOT}/scripts/util/svg2png.mjs` | `node scripts/util/svg2png.mjs <in.svg> <out.png> [height]` |
-| Checklist | `${CLAUDE_PLUGIN_ROOT}/templates/checklist-entrega.md` | `templates/checklist-entrega.md` |
+## Talking to the user
+Say "vou conferir se o arquivo está no formato certo para o Instagram, TikTok e Meta e se nada importante fica escondido pelos botões da plataforma". Report PASSA or FALHA in one line per item and what you will fix. Deliver the file path and ask the person to watch it on their phone.
 
-`checar_entrega.sh` reads `ALVO_LUFS` (default -14) and `TOL_LUFS` (default 1) from the environment; keep the defaults for delivery.
+## Tools & scripts
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs final <film> [--saida FILE.mp4]` (60 fps final; check the file date after).
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs checar entrega/finais/<file>.mp4` (format, loudness, peak; PASSA or FALHA).
+- Run: `uv run ${CLAUDE_PLUGIN_ROOT}/scripts/folha_contato.py <file.mp4> --n 12` (contact sheet to check safe zones).
+- Run: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/util/pagina_aprovacao.py [roteiros.json] [saida.html]` (approval page).
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/scripts/util/html2pdf.mjs <in.html> <out.pdf> ["footer"]` (HTML to PDF).
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/scripts/util/svg2png.mjs <in.svg> <out.png> [height]` (SVG to PNG).
+- Checklist: `${CLAUDE_PLUGIN_ROOT}/templates/checklist-entrega.md`. `checar_entrega.sh` reads `ALVO_LUFS` (default -14) and `TOL_LUFS` (default 1); keep the defaults for delivery.
 
 ## Pitfalls
 - Opening an old file: a render that failed leaves the previous MP4 in place. Check the date.

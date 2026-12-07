@@ -1,0 +1,27 @@
+/* Adwright: tokens da marca (gerado por assets/brand/src/build_svgs.py) */
+:root {
+  --ad-brand: #5B3DF5;
+  --ad-brand-high: #7A5CFF;
+  --ad-brand-low: #3F22D6;
+  --ad-accent: #FFB224;
+  --ad-ink: #0A0A12;
+  --ad-neutral-950: #0A0A12;
+  --ad-neutral-900: #12121C;
+  --ad-neutral-800: #1C1C2A;
+  --ad-neutral-700: #2C2C3E;
+  --ad-neutral-600: #4A4A5E;
+  --ad-neutral-500: #6B6B80;
+  --ad-neutral-400: #9A9AAD;
+  --ad-neutral-300: #C9C9D6;
+  --ad-neutral-200: #E4E4EC;
+  --ad-neutral-100: #F1F1F6;
+  --ad-neutral-50: #F8F8FB;
+  --ad-neutral-0: #FFFFFF;
+  --ad-success: #12B76A;
+  --ad-danger: #E5484D;
+  --ad-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ad-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --ad-radius-sm: 6px; --ad-radius-md: 10px; --ad-radius-lg: 16px;
+  --ad-bg: var(--ad-neutral-0); --ad-fg: var(--ad-ink); --ad-muted: var(--ad-neutral-600);
+}
+@media (prefers-color-scheme: dark) { :root { --ad-bg: var(--ad-ink); --ad-fg: var(--ad-neutral-0); --ad-muted: var(--ad-neutral-300); } }

@@ -2,46 +2,76 @@
 
 **English** · [Português (Brasil)](README.pt-BR.md)
 
-# Fábrica de Criativos
+<img src="assets/brand/readme-banner.png" width="100%" alt="Adwright: the AI creative factory">
 
-**Skills that turn one request into a finished vertical video ad: script, voice, image, edit, sound, critique and delivery, all in code.**
+**The AI creative factory.** Say what ad you want in plain words; Adwright writes, voices, builds, checks and delivers the vertical video.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version 4.0.0](https://img.shields.io/badge/version-4.0.0-FF6B4A.svg)](CHANGELOG.md)
+[![Version 5.0.0](https://img.shields.io/badge/version-5.0.0-5B3DF5.svg)](CHANGELOG.md)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757.svg)](.claude-plugin/plugin.json)
-[![CI](https://github.com/FilipeMolinariMoura/fabrica-de-criativos/actions/workflows/ci.yml/badge.svg)](https://github.com/FilipeMolinariMoura/fabrica-de-criativos/actions/workflows/ci.yml)
+[![Claude.ai skills](https://img.shields.io/badge/Claude.ai-skills-D97757.svg)](scripts/skill_zip.mjs)
+[![OpenAI Codex](https://img.shields.io/badge/OpenAI-Codex%20%26%20ChatGPT-10A37F.svg)](gpt/README.md)
+[![CI](https://github.com/FilipeMolinariMoura/adwright/actions/workflows/ci.yml/badge.svg)](https://github.com/FilipeMolinariMoura/adwright/actions/workflows/ci.yml)
 
-<img src="exemplos/divulgacao/preview/divulgacao.gif" width="300" alt="Vertical ad built with the library">
+<img src="exemplos/divulgacao/preview/divulgacao.gif" width="300" alt="Vertical ad built with Adwright">
+
+*Adwright* = a creative "wright" (a maker, like a playwright). In Portuguese: a fábrica de criativos com IA.
 
 </div>
 
 ## Why
 
-- **Every frame is code.** Each scene is a pure function of time, so a change in the script reflows the whole film.
-- **Everything is pinned to a spoken word.** Cuts, captions, effects and beats land on the audible start of the word.
+- **No jargon.** You talk, the agent asks three simple questions, picks the path and does the work.
+- **Every frame is code, pinned to a spoken word.** Cuts, captions, effects and beats land on the audible start of the word, so a script change reflows the whole film.
 - **Quality is measured, not guessed.** Numeric gates for voice, sound, screen and critique decide what ships.
 
-## Quickstart
+## Use it anywhere
 
-**A. As a Claude Code plugin**
+Pick your tool. In all of them you just ask for the ad in plain words.
+
+| Where | How to install | Then |
+|---|---|---|
+| **Claude Code** (plugin) | `/plugin marketplace add FilipeMolinariMoura/adwright` then `/plugin install adwright@adwright` | Type `/adwright:comecar` or just ask for an ad |
+| **Claude.ai** (skill zips) | Run `node scripts/skill_zip.mjs`. It writes `dist/skills-zip/<skill>.zip`. In Customize > Skills, upload the zips and turn them on | Ask for the ad in the chat; code steps need Claude Code or Codex on your computer |
+| **OpenAI Codex** | `node fabrica.mjs skills --codex` links the skills into `~/.agents/skills`; restart Codex. The [`AGENTS.md`](AGENTS.md) at the root gives the rules | Ask for the ad in Codex |
+| **ChatGPT** (custom GPT) | Follow [`gpt/README.md`](gpt/README.md): build the knowledge files and paste the instructions | The GPT plans, writes scripts and critiques; render runs in Claude Code or Codex |
+| **Local clone** | `git clone https://github.com/FilipeMolinariMoura/adwright.git`, then `cd adwright`, `npm install`, `node fabrica.mjs verificar` | `node fabrica.mjs demo` for the free example |
+
+## Just talk to it
+
+You do not need to know what a terminal, a key or an MCP is. The [`comecar`](skills/comecar/SKILL.md) skill runs first: it detects your machine, the keys in `.env` (names only) and the connectors in the session, asks only what is still missing (what you want, what you have, which accounts you use, free or paid), proposes one path in one sentence and goes. It never asks for a key in the chat.
 
 ```text
-/plugin marketplace add FilipeMolinariMoura/fabrica-de-criativos
-/plugin install fabrica-de-criativos@fabrica-de-criativos
+You:      I want an ad for my coffee subscription.
+Adwright: Nice. Three quick questions. What is the goal (first purchase?),
+          what do you already have (logo, product photos?) and do you use
+          ElevenLabs, Canva or an ads account? I already see Canva connected.
+You:      First purchase. I have a logo and 3 photos. No ElevenLabs.
+Adwright: Then I suggest the free path: free voice, 20 s, 9:16. I will stop
+          twice: so you approve the script and so you hear the voice.
+          Shall I go?
+You:      Go.
 ```
 
-Then ask for an ad in plain words. The `fabrica` skill picks the path.
+### Slash commands (Claude Code)
 
-**B. From a clone**
+| Command | What it does |
+|---|---|
+| `/adwright:comecar` | starts here: simple questions, detects machine, keys and connectors, proposes free or paid path |
+| `/adwright:anuncio` | makes a new ad from an idea |
+| `/adwright:igual` | makes an ad in the style of a video you saw, never copying brand or words |
+| `/adwright:lote` | makes many videos from an approved model, changing one thing at a time |
+| `/adwright:voz` | handles only the voice: directed script, tone samples, takes, score |
+| `/adwright:revisar` | reviews a finished video with two independent critics and applies one correction round |
+| `/adwright:entregar` | prepares and checks the final file: format, loudness, safe zones, package |
 
-```bash
-git clone https://github.com/FilipeMolinariMoura/fabrica-de-criativos.git
-cd fabrica-de-criativos
-npm install
-node fabrica.mjs verificar   # checks what is installed and what is missing
-node fabrica.mjs demo        # end-to-end 2D example with the free voice
-node fabrica.mjs skills      # installs the skills in your agent
-```
+### Subagents
+
+- [`construtor-de-filme`](agents/construtor-de-filme.md): builds one full film from the approved script and voice; never approves its own work.
+- [`construtor-de-variacao`](agents/construtor-de-variacao.md): cheap executor that builds one variation, only inside its own folder and behind the render lock.
+- [`critico-imagem`](agents/critico-imagem.md): independent image critic: realism, composition, typography, finish; scores 1 to 10.
+- [`critico-som`](agents/critico-som.md): independent sound and editing critic: hook, rhythm, story without sound, CTA; scores 1 to 10.
+- [`diretor-de-voz`](agents/diretor-de-voz.md): directs and measures the narration and picks two finalists for you to hear.
 
 ## Step-by-step guide
 
@@ -99,7 +129,7 @@ The sources of this video are in [`exemplos/demo/`](exemplos/demo/). You will ed
 <details>
 <summary><b>3. Your first ad with Claude Code</b></summary>
 
-Install the skills once (`node fabrica.mjs skills`, or the plugin from the Quickstart). Then open Claude Code in the project folder and ask in plain words. The `fabrica` skill reads your intent and picks the path. Three examples, one per intention:
+Install the skills once (`node fabrica.mjs skills`, or the plugin from Use it anywhere). Then open Claude Code in the project folder and ask in plain words. The `adwright` skill reads your intent and picks the path. Three examples, one per intention:
 
 **New ad, no reference**
 
@@ -130,7 +160,7 @@ I approved the coffee ad. Make 10 versions: 5 pains times 2 hooks.
 | 3. Style frames | Still images of the look, when the look is new | "ok", or what to change (colors, type, mood) |
 | 4. Preview | The preview video (30 fps) | "ok" for the 60 fps final, or a list of fixes with the time of each one |
 
-Before delivery two independent critics review the film. Nothing ships below 8 out of 10 in any criterion. More on the path: [skills/fabrica/SKILL.md](skills/fabrica/SKILL.md).
+Before delivery two independent critics review the film. Nothing ships below 8 out of 10 in any criterion. More on the path: [skills/adwright/SKILL.md](skills/adwright/SKILL.md).
 
 </details>
 
@@ -313,11 +343,12 @@ Always start with `node fabrica.mjs verificar`. Full list: [docs/08](docs/08-qua
 | <img src="exemplos/demo/preview/demo.gif" width="220" alt="demo"> | <img src="exemplos/divulgacao/preview/divulgacao.gif" width="220" alt="divulgacao"> | <img src="exemplos/bancada/preview/bancada.gif" width="220" alt="bancada"> |
 | [`demo`](exemplos/demo/) 2D example, free voice, runs in minutes | [`divulgacao`](exemplos/divulgacao/) announcement film for the project | [`bancada`](exemplos/bancada/) photoreal 3D product film, 35 s, 60 fps |
 
-## The 12 skills
+## The 13 skills
 
 | Skill | Front | What it does |
 |---|---|---|
-| [`fabrica`](skills/fabrica/SKILL.md) | entry point | reads the intent and assembles the path through the other skills |
+| [`comecar`](skills/comecar/SKILL.md) | first step | plain-language inventory for non-programmers, detects environment, keys and connectors, proposes the path |
+| [`adwright`](skills/adwright/SKILL.md) | entry point | calls `comecar` first, reads the intent and assembles the path through the other skills |
 | [`roteiro-e-copy`](skills/roteiro-e-copy/SKILL.md) | script | hook, structure, script batches, copy check against a reference |
 | [`engenharia-reversa`](skills/engenharia-reversa/SKILL.md) | research | turns a reference ad into numbers, a template and a faithful clone, then a better version |
 | [`voz-dirigida`](skills/voz-dirigida/SKILL.md) | voice | directed text, takes in batch, intonation ruler, score, pronunciation check |
@@ -332,7 +363,7 @@ Always start with `node fabrica.mjs verificar`. Full list: [docs/08](docs/08-qua
 
 ## Recipes by intent
 
-Start with `fabrica`; it reads the request and assembles the path.
+Start with `adwright`; it reads the request and assembles the path.
 
 | Intent | Sequence of skills |
 |---|---|
@@ -403,11 +434,11 @@ Code under [MIT](LICENSE); documentation under [LICENSE-docs.md](LICENSE-docs.md
 See [CITATION.cff](CITATION.cff), or:
 
 ```bibtex
-@software{molinari_fabrica_de_criativos_2026,
+@software{molinari_adwright_2026,
   author  = {Molinari, Filipe},
-  title   = {Fábrica de Criativos},
+  title   = {Adwright},
   year    = {2026},
-  version = {4.0.0},
-  url     = {https://github.com/FilipeMolinariMoura/fabrica-de-criativos}
+  version = {5.0.0},
+  url     = {https://github.com/FilipeMolinariMoura/adwright}
 }
 ```

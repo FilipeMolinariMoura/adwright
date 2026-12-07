@@ -1,6 +1,8 @@
 ---
 name: variacoes-em-lote
 description: Turns one approved film or script template into N films with safeguards: one agent per film writing only to its own folder, a global lock so only one heavy render runs at a time, a folder check before every stage, copy check against the reference, one axis changed per variation, and critique by sample. Use when the user asks "lote de criativos", "faz 10 variações", "mesmo anúncio para outros nichos", "versão escura", "outra voz", "30 roteiros", "variações do criativo aprovado", "um agente por filme", "render em paralelo", "A/B de gancho", or when more than one film comes from the same mold. For writing the scripts use roteiro-e-copy; for a single film use fabrica.
+metadata:
+  short-description: "Transforma um filme aprovado em vários, um subagente por filme, com travas de pasta e de render. Use em "mais versões", "lote de anúncios", "variações do vídeo"."
 ---
 
 # Variacoes em lote
@@ -11,7 +13,7 @@ Multiply an approved mold into many films without films overwriting each other, 
 ## When to use / not use
 - Use only after the first film (the clone or the base ad) is approved by [critica-e-qualidade](../critica-e-qualidade/SKILL.md).
 - Scripts per mold and axes: [roteiro-e-copy](../roteiro-e-copy/SKILL.md). Mold from a reference: [engenharia-reversa](../engenharia-reversa/SKILL.md).
-- One film only: [fabrica](../fabrica/SKILL.md) routes it. Brand colors across films: [identidade-visual](../identidade-visual/SKILL.md).
+- One film only: [adwright](../adwright/SKILL.md) routes it. Brand colors across films: [identidade-visual](../identidade-visual/SKILL.md).
 - Final files and naming: [entrega](../entrega/SKILL.md).
 
 ## Inputs
@@ -24,11 +26,11 @@ Multiply an approved mold into many films without films overwriting each other, 
 2. **Copy check** before any voice: `python3 scripts/conferir_copia.py roteiros.json refs/*.json`. No run of 4 or more words equal to a reference.
 3. **STOP**: approve a sample of 3 to 5 scripts, then write the rest.
 4. **Create one folder per film**: `node fabrica.mjs novo <id> "<title>"`, or for technical variants of a finished film `python3 scripts/variante.py <film> <suffix> [--tema escuro] [--estilo impacto] [--voz voz/<id>/<take>.wav]`.
-5. **One agent per film**, with a closed brief ([references/brief-do-agente.md](references/brief-do-agente.md)): its folder, its script, the commands, the gates. It writes only inside its folder and never edits `lib/`, the base film or another film. Executor agents can run on a cheaper model; the orchestrator reviews by sample.
+5. **One subagent per film**: use the plugin's `construtor-de-variacao` (model sonnet, with the folder and render locks), with a closed brief ([references/brief-do-agente.md](references/brief-do-agente.md)): its folder, its script, the commands, the gates. It writes only inside its folder and never edits `lib/`, the base film or another film. Executor agents can run on a cheaper model; the orchestrator reviews by sample.
 6. **Before every stage** run the folder check: `bash skills/variacoes-em-lote/scripts/confere-pasta.sh <film> [extra files]`. FAIL means the film points at another folder: fix before going on.
 7. **Heavy render behind the global lock**: `bash skills/variacoes-em-lote/scripts/trava-render.sh node fabrica.mjs final <film>`. Light work (script, voice, onsets, mix) runs in parallel.
 8. **Per-film gates**: voice score, sound and file gates (section 5). A film that fails goes back to its agent once.
-9. **Critique by sample** (3 to 5 films, or one in five) with [critica-e-qualidade](../critica-e-qualidade/SKILL.md). A defect found in the sample is a mold defect: fix the mold, regenerate the affected films, do not patch one by one.
+9. **Critique by sample** (3 to 5 films, or one in five) with the `critico-imagem` and `critico-som` subagents, following [critica-e-qualidade](../critica-e-qualidade/SKILL.md). A defect found in the sample is a mold defect: fix the mold, regenerate the affected films, do not patch one by one.
 10. **Collect** the finals in `entrega/finais/` and hand to [entrega](../entrega/SKILL.md).
 
 ## Quality gates
@@ -43,18 +45,19 @@ Multiply an approved mold into many films without films overwriting each other, 
 | Sample critique | every criterion 8 or more in the sample | any below | [critica-e-qualidade](../critica-e-qualidade/SKILL.md) |
 | Count | every id in `roteiros.json` has a final file | missing | `ls entrega/finais` against the ids |
 
+## Talking to the user
+Say "vou fazer cada versão separada, mudando uma coisa por vez, e conferir uma amostra antes de seguir". Give the number of films and an honest estimate of time and, if any, of voice credits before starting. Show the batch as a simple table (versão, o que muda, status).
+
 ## Tools & scripts
-| Use | Plugin path | Repository command |
-|---|---|---|
-| Folder check | `${CLAUDE_PLUGIN_ROOT}/skills/variacoes-em-lote/scripts/confere-pasta.sh` | `bash skills/variacoes-em-lote/scripts/confere-pasta.sh <film> [files]` |
-| Render lock | `${CLAUDE_PLUGIN_ROOT}/skills/variacoes-em-lote/scripts/trava-render.sh` | `bash skills/variacoes-em-lote/scripts/trava-render.sh <command...>` |
-| New film | `${CLAUDE_PLUGIN_ROOT}/fabrica.mjs` | `node fabrica.mjs novo <id> "<title>" [folder]` |
-| Technical variant | `${CLAUDE_PLUGIN_ROOT}/scripts/variante.py` | `python3 scripts/variante.py <film> <suffix> [--tema T] [--estilo E] [--voz F]` |
-| Copy check | `${CLAUDE_PLUGIN_ROOT}/scripts/conferir_copia.py` | `python3 scripts/conferir_copia.py <roteiros.json> refs/*.json [--n 4]` |
-| Voice batch | `${CLAUDE_PLUGIN_ROOT}/scripts/voz_lote.py` | `uv run scripts/voz_lote.py roteiros.json <voice_id> <label> [--ids a,b] [--tomadas 2] [--minimo 85]` |
-| Preview / final | `${CLAUDE_PLUGIN_ROOT}/fabrica.mjs` | `node fabrica.mjs previa <film>`, `node fabrica.mjs final <film>` |
-| Approval page | `${CLAUDE_PLUGIN_ROOT}/scripts/util/pagina_aprovacao.py` | `python3 scripts/util/pagina_aprovacao.py [roteiros.json] [saida.html]` |
-| File check | `${CLAUDE_PLUGIN_ROOT}/scripts/checar_entrega.sh` | `npm run checar -- <files>` |
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs novo <id> "<Title>"` (one folder per film).
+- Run: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/variante.py <film> <suffix> [--tema escuro] [--estilo impacto] [--voz voz/<id>/<take>.wav]` (technical variant of a finished film).
+- Run: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/conferir_copia.py roteiros.json refs/*.json [--n 4]` (copy check before any voice).
+- Run: `uv run ${CLAUDE_PLUGIN_ROOT}/scripts/voz_lote.py roteiros.json <voice_id> <label> [--ids a,b] [--tomadas 2] [--minimo 85]` (voice batch).
+- Run: `bash ${CLAUDE_PLUGIN_ROOT}/skills/variacoes-em-lote/scripts/confere-pasta.sh <film> [extra files]` (before every stage of a film).
+- Run: `bash ${CLAUDE_PLUGIN_ROOT}/skills/variacoes-em-lote/scripts/trava-render.sh node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs final <film>` (heavy render behind the lock; env `FABRICA_TRAVA`, `FABRICA_ESPERA`).
+- Run: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/util/pagina_aprovacao.py [roteiros.json] [saida.html]` (approval page).
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs checar <files.mp4>` (file check).
+- Subagent per film: `construtor-de-variacao` (cheaper model, folder and render locks; see `${CLAUDE_PLUGIN_ROOT}/agents/`). Orchestrator reviews by sample with `critico-imagem` and `critico-som`.
 
 Lock variables: `FABRICA_TRAVA` (lock folder), `FABRICA_ESPERA` (seconds between attempts, default 5). A dead holder's lock is rebuilt.
 

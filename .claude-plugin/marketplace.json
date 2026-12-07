@@ -1,5 +1,5 @@
 {
-  "name": "fabrica-de-criativos",
+  "name": "adwright",
   "description": "Plugins de Filipe Molinari",
   "owner": {
     "name": "Filipe Molinari",
@@ -7,9 +7,9 @@
   },
   "plugins": [
     {
-      "name": "fabrica-de-criativos",
+      "name": "adwright",
       "source": "./",
-      "description": "12 skills para produzir anúncios e vídeos orgânicos em código: roteiro, engenharia reversa, voz dirigida, edição, motion 2D, 3D, som, crítica, lote, identidade visual e entrega."
+      "description": "Adwright, a fábrica de criativos com IA: 13 skills, 7 comandos (/adwright:comecar, anuncio, igual, lote, voz, revisar, entregar) e 5 subagentes para anúncios em vídeo, para quem não programa."
     }
   ]
 }

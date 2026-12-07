@@ -40,7 +40,7 @@ Este código vale em todos os espaços do projeto (issues, pull requests, discus
 
 Relate comportamento abusivo, de assédio ou inaceitável **abrindo uma issue** no repositório:
 
-<https://github.com/FilipeMolinariMoura/fabrica-de-criativos/issues>
+<https://github.com/FilipeMolinariMoura/adwright/issues>
 
 Se o relato envolver informação que não deve ficar pública, abra a issue pedindo apenas um canal de contato reservado, **sem expor os detalhes**. Quem mantém o projeto responde por ali e combina o canal. Todo relato é analisado com rapidez e justiça, e a privacidade e a segurança de quem relata são respeitadas.
 

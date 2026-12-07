@@ -7,9 +7,9 @@ Para uma sessão nova (Claude Code ou outro agente) produzir **qualquer** anúnc
 | O quê | Onde |
 |---|---|
 | Repositório local (fonte da verdade) | `~/Projetos/FilipeMolinariMoura/fabrica-de-criativos` |
-| GitHub (público) | `github.com/FilipeMolinariMoura/fabrica-de-criativos` |
+| GitHub (público) | `github.com/FilipeMolinariMoura/adwright` |
 | Manual | `docs/README.md` (índice) e `docs/01` a `docs/17`: engenharia reversa (15), stack ampliada (16), entonação (17) |
-| Skills | `skills/fabrica` (nossa) e `skills/terceiros.json`; instale com `node fabrica.mjs skills` |
+| Skills | `skills/adwright` e `skills/comecar` (nossas) e `skills/terceiros.json`; instale com `node fabrica.mjs skills` |
 | Guia em PDF | `dist/Fabrica-de-Criativos.pdf` (fonte: `ebook/miolo.html`, gerar com `node ebook/build.mjs`) |
 | Comandos | `node fabrica.mjs ajuda` (todas as plataformas) e o cabeçalho do `Makefile` (macOS e Linux) |
 | Motor de vídeo (skill motion-reel) | `vendor/motion-reel/skills/motion-reel` e `skill/` |

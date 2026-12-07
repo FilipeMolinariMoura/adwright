@@ -58,8 +58,8 @@ Os nomes e tamanhos dos modelos mudam rápido. Confira <https://ollama.com/libra
 **Baixe o projeto.** Com o Git:
 
 ```bash
-git clone https://github.com/FilipeMolinariMoura/fabrica-de-criativos.git
-cd fabrica-de-criativos
+git clone https://github.com/FilipeMolinariMoura/adwright.git
+cd adwright
 ```
 
 Sem o Git: na página do projeto no GitHub, clique em **Code → Download ZIP**, descompacte e abra o terminal dentro da pasta. No Windows, abra a pasta no Explorador de Arquivos, clique na barra de endereço, digite `powershell` e tecle Enter: o PowerShell abre já na pasta certa. (O instalador do Windows instala o Git para as próximas vezes.)

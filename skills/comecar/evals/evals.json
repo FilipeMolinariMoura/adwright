@@ -1,0 +1,43 @@
+{
+  "skill": "comecar",
+  "evals": [
+    {
+      "prompt": "Quero fazer um anúncio pra minha clínica, mas nunca usei isso. Por onde começo?",
+      "expected_behaviors": [
+        "Roda node fabrica.mjs verificar antes de perguntar sobre o computador",
+        "Detecta as chaves do .env pelo nome, sem mostrar valor, e os conectores da sessão",
+        "Pergunta numa rodada só (no máximo cinco perguntas) o que a detecção não respondeu",
+        "Propõe um único caminho, grátis ou pago, em uma frase com o custo, e espera o sim"
+      ],
+      "checks": [
+        "Nenhuma pergunta sobre sistema operacional ou programas instalados",
+        "Nenhum valor de chave aparece na conversa",
+        "Termina com no máximo cinco próximos passos, dizendo onde vai parar para aprovação"
+      ]
+    },
+    {
+      "prompt": "Tenho conta na ElevenLabs. Já está no .env. Quero 10 anúncios de uma vez para a loja de bicicletas.",
+      "expected_behaviors": [
+        "Confirma que viu a chave sem repeti-la e sugere o caminho misto: rascunho grátis, voz paga nas versões aprovadas",
+        "Avisa o gasto aproximado de créditos de voz antes de gerar em lote",
+        "Salva o inventário em criativos/<cliente>/inventario.md"
+      ],
+      "checks": [
+        "O caminho proposto é um só",
+        "Nenhuma geração de voz paga acontece antes do sim"
+      ]
+    },
+    {
+      "prompt": "Não sei o que é chave de API. Como eu coloco a minha da ElevenLabs?",
+      "expected_behaviors": [
+        "Nunca pede que cole a chave no chat",
+        "Ensina em passos curtos: abrir o arquivo .env, colar depois do sinal de igual, salvar",
+        "Oferece seguir pelo caminho grátis enquanto isso"
+      ],
+      "checks": [
+        "A resposta usa 'uma senha do serviço' ou equivalente em vez de jargão",
+        "Aponta .env.example como modelo do arquivo"
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@
 //   node fabrica.mjs audio <pasta-do-filme>            só o áudio (trilha, efeitos, mixagem em -14 LUFS)
 //   node fabrica.mjs contato <pasta-do-filme>          folha de contato e folha de celular
 //   node fabrica.mjs checar <arquivo.mp4> [...]        confere resolução, fps, pixel, áudio, loudness e pico
-//   node fabrica.mjs skills [--listar] [--so <nome>] [--forcar]   liga as 12 skills da Fábrica e instala as de terceiros no Claude Code
+//   node fabrica.mjs skills [--listar] [--so <nome>] [--forcar] [--codex]   liga as 13 skills do Adwright e instala as de terceiros no Claude Code
 //   node fabrica.mjs ajuda                             esta lista
 //
 // Os mesmos comandos pelo npm: npm run previa -- exemplos/bancada (o "--" separa o que é do npm).
@@ -156,7 +156,7 @@ function binDoUv() {
 
 // ------------------------------------------------------------------ argumentos
 const OPC_VALOR = new Set(['spp', 'fps', 'de', 'ate', 'saida', 'crf', 'q', 'so']);
-const OPC_LIGA = new Set(['sem-audio', 'limpo', 'refazer-trilha', 'listar', 'forcar']);
+const OPC_LIGA = new Set(['sem-audio', 'limpo', 'refazer-trilha', 'listar', 'forcar', 'codex', 'efeitos-sob-a-voz']);
 function lerArgs(argv) {
   const pos = [], o = {};
   for (let i = 0; i < argv.length; i++) {
@@ -263,6 +263,10 @@ function fazerAudio(filme, o) {
   if (!fs.existsSync(path.join(filme.audio, 'vo.wav'))) aviso(`sem ${filme.F}/audio/vo.wav: a mixagem sai sem narração (gere a voz e rode scripts/vo_montar.py).`);
   passo('efeitos');
   console.log(ultimaLinha(rodar('node', [SFX, filme.F], { capturar: true, etapa: 'efeitos (sfx.mjs)' }).stdout));
+  if (o['efeitos-sob-a-voz']) {   // passo opcional: abaixa os efeitos onde a voz fala (precisa de vo.wav e assets/onsets.json)
+    passo('efeitos abaixo da voz');
+    console.log(ultimaLinha(rodar('uv', ['run', '-q', path.join('scripts', 'efeitos_sob_a_voz.py'), filme.F], { capturar: true, etapa: 'efeitos sob a voz (scripts/efeitos_sob_a_voz.py)' }).stdout));
+  }
   passo('mixagem (-14 LUFS)');
   const mix = [MIX, filme.F, '--no-mux'];
   {
@@ -647,8 +651,10 @@ async function cmdVerificar() {
 // ------------------------------------------------------------------ skills
 // Liga todas as skills de skills/ com SKILL.md (as da Fábrica; cópia no Windows) e instala as de terceiros a partir da fonte de skills/terceiros.json.
 // O conteúdo das skills de terceiros não é redistribuído aqui: cada uma é baixada do repositório do autor.
-function pastaDeSkills() {
-  return process.env.SKILLS_DESTINO ? path.resolve(process.env.SKILLS_DESTINO) : path.join(os.homedir(), '.claude', 'skills');
+function pastaDeSkills(codex = false) {
+  if (process.env.SKILLS_DESTINO) return path.resolve(process.env.SKILLS_DESTINO);
+  // Codex (CLI e IDE) lê skills de ~/.agents/skills (usuário); Claude Code, de ~/.claude/skills
+  return codex ? path.join(os.homedir(), '.agents', 'skills') : path.join(os.homedir(), '.claude', 'skills');
 }
 const existeLink = (p) => { try { fs.lstatSync(p); return true; } catch { return false; } };
 function skillsDaFabrica() {
@@ -702,7 +708,7 @@ function baixarSkill(sk, destino, forcar) {
 }
 function cmdSkills(pos, o) {
   const lista = JSON.parse(fs.readFileSync(path.join(RAIZ, 'skills', 'terceiros.json'), 'utf8'));
-  const destino = pastaDeSkills();
+  const destino = pastaDeSkills(o.codex);
   const todas = lista.skills || [];
   const nossas = skillsDaFabrica();
   if (o.listar) {
@@ -718,6 +724,10 @@ function cmdSkills(pos, o) {
   passo(`skills em ${destino}`);
   const cont = { ok: 0, ja: 0, 'sem-fonte': 0, erro: 0 };
   for (const n of nossas.filter((x) => !o.so || o.so === x)) cont[ligarSkill(n, destino, o.forcar)]++;
+  if (o.codex) {   // no Codex só as skills da Fábrica; as de terceiros seguem o instalador do próprio Codex ($skill-installer)
+    console.log(`\n${cont.ok} ligada(s), ${cont.ja} já existente(s), ${cont.erro} com erro. Reinicie o Codex para ele enxergar as skills novas.`);
+    return cont.erro ? 1 : 0;
+  }
   const alvos = o.so ? todas.filter((s) => s.nome === o.so) : todas;
   if (alvos.some((s) => s.fonte) && !resolverPrograma('git')) falhar(`as skills de terceiros precisam do git. Como instalar: ${WIN ? 'winget install -e --id Git.Git' : MAC ? 'xcode-select --install' : 'sudo apt install git'}`);
   for (const s of alvos) cont[baixarSkill(s, destino, o.forcar)]++;
@@ -741,14 +751,15 @@ function cmdAjuda() {
   ${negrito('node fabrica.mjs final')} exemplos/bancada
       áudio + final (60 fps; 3D com 192 amostras) -> entrega/finais/bancada.mp4
   ${negrito('node fabrica.mjs audio')} exemplos/bancada
-      só o áudio: trilha, efeitos e mixagem em -14 LUFS -> exemplos/bancada/audio/mix.wav
+      só o áudio: trilha, efeitos e mixagem em -14 LUFS -> exemplos/bancada/audio/mix.wav (opcional: --efeitos-sob-a-voz)
   ${negrito('node fabrica.mjs contato')} exemplos/bancada
       folha de contato e folha de celular -> out/exemplos/bancada/
   ${negrito('node fabrica.mjs checar')} entrega/finais/bancada.mp4
       confere resolução, fps, pixel, áudio, loudness (-14 LUFS) e pico; PASSA ou FALHA
-  ${negrito('node fabrica.mjs skills')} [--listar] [--so gsap-core] [--forcar]
-      liga todas as skills de skills/ (as 12 da Fábrica) ao Claude Code e instala as de terceiros de skills/terceiros.json
+  ${negrito('node fabrica.mjs skills')} [--listar] [--so gsap-core] [--forcar] [--codex]
+      liga todas as skills de skills/ (as 13 do Adwright) ao Claude Code e instala as de terceiros de skills/terceiros.json
       (--listar mostra da Fábrica e terceiros; --so instala uma; sem --forcar nada que já existe é sobrescrito)
+      --codex liga as skills da Fábrica em ~/.agents/skills, a pasta de skills do usuário no OpenAI Codex
 
 Opções de previa e final:
   --de S --ate S     renderiza só esse trecho, em segundos (teste rápido; o arquivo ganha _<de>-<ate>s no nome)
@@ -757,6 +768,7 @@ Opções de previa e final:
   --saida ARQ.mp4    grava em outro arquivo
   --sem-audio        não refaz o áudio (usa o audio/mix.wav que já existe)
   --refazer-trilha   refaz a trilha sintetizada mesmo sem mudança no trilha.json
+  --efeitos-sob-a-voz  (audio, previa, final) abaixa os efeitos onde a voz fala; precisa de assets/onsets.json (scripts/inicios.py)
   --crf N, --limpo, --q "x=1"   compressão, master limpo (3D) e parâmetros extras da página
 
 Pelo npm é igual, com "--" antes dos argumentos:

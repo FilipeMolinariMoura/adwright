@@ -1,14 +1,14 @@
 {
-  "name": "fabrica-de-criativos",
-  "displayName": "Fábrica de Criativos",
-  "version": "4.0.0",
-  "description": "Biblioteca de 12 skills para produzir anúncios e vídeos orgânicos em código: roteiro e copy, engenharia reversa de referências, voz dirigida com entonação medida, edição presa à palavra, motion 2D, 3D fotorrealista, som a -14 LUFS, crítica independente, variações em lote, identidade visual e entrega. A skill fabrica lê a intenção e monta o caminho.",
+  "name": "adwright",
+  "displayName": "Adwright",
+  "version": "5.0.0",
+  "description": "Adwright, a fábrica de criativos com IA: peça um anúncio em português comum e o agente faz. 13 skills, 7 comandos de barra e 5 subagentes para roteiro, voz dirigida, imagem 2D e 3D, som, revisão independente, lotes e entrega, com caminho grátis ou pago. Comece com /adwright:comecar.",
   "author": {
     "name": "Filipe Molinari",
     "url": "https://github.com/FilipeMolinariMoura"
   },
-  "homepage": "https://github.com/FilipeMolinariMoura/fabrica-de-criativos",
-  "repository": "https://github.com/FilipeMolinariMoura/fabrica-de-criativos",
+  "homepage": "https://github.com/FilipeMolinariMoura/adwright",
+  "repository": "https://github.com/FilipeMolinariMoura/adwright",
   "license": "MIT",
   "keywords": [
     "video",
@@ -20,6 +20,7 @@
     "motion-graphics",
     "three.js",
     "reverse-engineering",
-    "brand-identity"
+    "brand-identity",
+    "adwright"
   ]
 }

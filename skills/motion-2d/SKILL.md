@@ -1,6 +1,8 @@
 ---
 name: motion-2d
 description: Builds 2D motion films and kinetic typography on canvas with lib/cena.js and lib/motion.js, as pure functions of time rendered frame by frame at 30 or 60 fps with real motion blur. Covers springs, blur-in headlines, glass cards, lit pills, cursor and tap, phone mockups, camera zoom, light-field backgrounds, seeded grain, brand opening and end card. Use when the user asks for "motion 2D", "tipografia cinética", "anúncio de aplicativo", "animar a interface", "filme em canvas", "muitas variações rápidas", "render em minutos", "cena em lib/cena.js", or an ad that shows app UI. For object-and-lens films use 3d-fotorrealista; for cut timing use edicao.
+metadata:
+  short-description: "Filmes 2D e tipografia cinética em código, quadro a quadro com desfoque real. Use em "animação", "texto animado", "motion", "vídeo com telas do produto"."
 ---
 
 # Motion 2D
@@ -46,18 +48,16 @@ Never invent UI the product does not have; use real captures or mark placeholder
 
 Style rules that do not bend: real product UI only; no "template" look (centered title on gradient, everything fading in); one display font, one UI font, one accent color; two color worlds, switching at the script's turn; mixed case, weight 500 to 600, at most 5 words on screen, one accent word in another family.
 
+## Talking to the user
+Say "vou montar as cenas em código e mostrar uma prévia curta antes do filme final". Show stills or the preview, not code. Describe choices in visual terms ("o título entra com um leve salto") not in terms of functions.
+
 ## 6. Tools & scripts
-| Purpose | Plugin path | Repository command |
-|---|---|---|
-| Scene primitives | `${CLAUDE_PLUGIN_ROOT}/lib/cena.js` | `import * as S from '../../lib/cena.js'` |
-| Engine (springs, easing, grid, `film()`) | `${CLAUDE_PLUGIN_ROOT}/lib/motion.js` | `import * as M from '../../lib/motion.js'` |
-| Brand tokens | `${CLAUDE_PLUGIN_ROOT}/lib/marca.json` | edit or override with `window.MARCA` |
-| Page template | `${CLAUDE_PLUGIN_ROOT}/lib/index.template.html` | variations `window.TEMA`, `window.ESTILO`, `window.FONTES_EXTRA` |
-| New film | `fabrica.mjs` | `node fabrica.mjs novo <id> "<title>"` |
-| Audio, contact sheet, preview, final | `fabrica.mjs` | `node fabrica.mjs audio\|contato\|previa\|final <film>` |
-| Variations (theme, style, voice) | `${CLAUDE_PLUGIN_ROOT}/scripts/variante.py` | `python3 scripts/variante.py <film> <suffix> [--tema escuro] [--estilo impacto] [--voz <wav>]` |
-| Stills / strip / hits | vendored renderer | `node vendor/motion-reel/skills/motion-reel/scripts/render.mjs --film <film> --format 9x16 --at 3.2` (`--strip a:b:n`, `--hits`, `--poster`) |
-| Worked examples | `exemplos/demo`, `exemplos/divulgacao` | `node fabrica.mjs demo` |
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs novo <id> "<Title>"` (new film).
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs audio <film>`, `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs contato <film>`, `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs previa <film>`, `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs final <film>`.
+- Run: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/variante.py <film> <suffix> [--tema escuro] [--estilo impacto] [--voz <wav>]` (theme, style or voice variants).
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/vendor/motion-reel/skills/motion-reel/scripts/render.mjs --film <film> --format 9x16 --at 3.2` (still; also `--strip a:b:n`, `--hits`, `--poster`).
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs demo` (worked example end to end).
+- Building blocks used inside `film.js`: `${CLAUDE_PLUGIN_ROOT}/lib/cena.js` (scene primitives), `${CLAUDE_PLUGIN_ROOT}/lib/motion.js` (engine), `${CLAUDE_PLUGIN_ROOT}/lib/marca.json` (brand tokens), `${CLAUDE_PLUGIN_ROOT}/lib/index.template.html` (page template).
 
 ## 7. Pitfalls
 - `Math.random`, timers or state between frames: renders differ. Use `M.noise1`, `M.hash01`, `M.mulberry32` and compute from `t`.

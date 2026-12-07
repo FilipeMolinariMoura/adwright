@@ -1,6 +1,8 @@
 ---
 name: voz-dirigida
 description: Directs synthetic narration like a studio voice actor and measures its intonation against a ruler. Covers directed text, tone samples, full takes with seeds, batch voice generation with automatic best-take choice, the intonation ruler and score, acronym pronunciation checks, and assembling the narration in time. Use when the user asks "gera a narração", "a entonação está ruim", "a voz sobe no fim da frase", "dirige a voz", "tomadas de voz", "voz do anúncio", "ElevenLabs", "pronúncia da sigla", "nota da voz", or "narração de um lote". Free engines (Kokoro, Fish) follow the same process. Not for music or effects (som).
+metadata:
+  short-description: "Dirige e mede a narração: texto dirigido, amostras, tomadas, nota de entonação e pronúncia, grátis ou ElevenLabs. Use em "gera a narração", "entonação ruim", "voz do anúncio"."
 ---
 
 # Voz dirigida
@@ -68,20 +70,21 @@ Questions "o que, quem, como, quanto" fall like statements; only yes/no question
 - Whole script in one call (v3/v4 get unstable below about 250 characters).
 - Do not store audio in git (`voz/`, `*.wav`, `*.mp3` are ignored).
 
+## Talking to the user
+Say "vou gerar a voz em poucas tomadas e medir a melodia; quem decide é o seu ouvido". Send the files numbered and ask "qual número?", without describing them first. Before a paid generation say the cost in plain terms and wait for the "sim". Never ask for the key in the chat.
+
 ## Tools & scripts
-| Use | Plugin path | Repository command |
-|---|---|---|
-| Direct the text | `${CLAUDE_PLUGIN_ROOT}/scripts/voz_dirigir.py` | `python3 scripts/voz_dirigir.py <roteiros.json> [--ids] [--mostrar]` |
-| Samples, takes, dialogue, join | `${CLAUDE_PLUGIN_ROOT}/scripts/voz_dirigida.py` | `uv run scripts/voz_dirigida.py {amostras,bloco,dialogo,juntar} --help` |
-| Batch | `${CLAUDE_PLUGIN_ROOT}/scripts/voz_lote.py` | `uv run scripts/voz_lote.py ...` |
-| Ruler | `${CLAUDE_PLUGIN_ROOT}/scripts/voz_regua.py` | `uv run --with numpy --with praat-parselmouth python scripts/voz_regua.py <audio> <whisper.json>` |
-| Score | `${CLAUDE_PLUGIN_ROOT}/scripts/voz_nota.py` | `python3 scripts/voz_nota.py voz/<id>/*.regua.json` |
-| Blind filter | `${CLAUDE_PLUGIN_ROOT}/scripts/voz_avaliar.py` | `uv run scripts/voz_avaliar.py voz/<id>` |
-| Pronunciation | `${CLAUDE_PLUGIN_ROOT}/scripts/voz_pronuncia.py` | see step 5 |
-| Sentence by sentence | `${CLAUDE_PLUGIN_ROOT}/scripts/voz_por_frase.py` | `uv run scripts/voz_por_frase.py <id> <voice_id> <label> [--motor fish|eleven]` |
-| Free voice | `${CLAUDE_PLUGIN_ROOT}/scripts/voz_kokoro.py` | `uv run scripts/voz_kokoro.py <id|all> <voz>` |
-| Time the narration | `${CLAUDE_PLUGIN_ROOT}/scripts/vo_montar.py` | `uv run scripts/vo_montar.py <film> <take.wav> --tempo 1.0 --pausa-max 5` |
-| Account balance | `${CLAUDE_PLUGIN_ROOT}/scripts/eleven.mjs` | `node scripts/eleven.mjs conta` |
+- Run: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/voz_dirigir.py <roteiros.json> [--ids a,b] [--mostrar]` (directed text).
+- Run: `uv run ${CLAUDE_PLUGIN_ROOT}/scripts/voz_dirigida.py amostras <voice_id> <label> --id <id> --roteiros roteiros.json --presets v4-dirigida,v4-solta,v4-limpa --dry-run` (see the requests without spending; remove `--dry-run` to generate samples).
+- Run: `uv run ${CLAUDE_PLUGIN_ROOT}/scripts/voz_dirigida.py bloco <id> <voice_id> <label> --modelo eleven_v4 --estabilidade 0.3 --tomadas 5 --roteiros roteiros.json` (full takes). Also `dialogo` and `juntar` (same script, `--help`).
+- Run: `uv run ${CLAUDE_PLUGIN_ROOT}/scripts/voz_lote.py roteiros.json <voice_id> <label> [--ids a,b|all] [--tomadas 2] [--minimo 85]` (batch, with ruler, score and pronunciation).
+- Run: `uv run --with numpy --with praat-parselmouth python ${CLAUDE_PLUGIN_ROOT}/scripts/voz_regua.py <take.wav> <palavras/take.json> --saida <take.regua.json>` (ruler), then `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/voz_nota.py voz/<id>/*.regua.json` (score).
+- Run: `uv run ${CLAUDE_PLUGIN_ROOT}/scripts/voz_avaliar.py voz/<id>` (blind filter).
+- Run: `uv run --with numpy --with praat-parselmouth python ${CLAUDE_PLUGIN_ROOT}/scripts/voz_pronuncia.py <take.wav> <palavras/take.json>` (pronunciation).
+- Run: `uv run ${CLAUDE_PLUGIN_ROOT}/scripts/voz_por_frase.py <id> <voice_id> <label> [--motor fish|eleven]` (sentence by sentence).
+- Run (free path): `uv run ${CLAUDE_PLUGIN_ROOT}/scripts/voz_kokoro.py <id|all> <voz>`.
+- Run: `uv run ${CLAUDE_PLUGIN_ROOT}/scripts/vo_montar.py <film> voz/<id>/<take>.wav --tempo 1.0 --pausa-max 5` (time the narration; never the default speed-up).
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/scripts/eleven.mjs conta` (paid path: plan and credits).
 
 ## Pitfalls
 - Statement ends rising: break the sentence or generate sentence by sentence (`voz_por_frase.py`).

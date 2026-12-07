@@ -1,6 +1,8 @@
 ---
 name: edicao
 description: Complete video assembly for ads and organic clips built in code. Pins every cut, caption and effect to a spoken word, sets rhythm per piece type, builds the first-1.5-second hook, picks the right kind of turn (virada), designs captions and punch words, keeps the camera always moving, and closes with a CTA. Use when the user asks to "montar o filme", "editar o vídeo", "cortar na palavra", "ritmo do anúncio", "melhorar o gancho", "legenda queimada", "palavra-soco", "o vídeo está parado", "a virada não bate", "fecho e CTA", or says the picture does not follow the voice. Not for voice generation, sound mix or final delivery checks.
+metadata:
+  short-description: "Montagem completa presa às palavras faladas: cortes, ritmo, legendas, gancho e câmera. Use em "monta o vídeo", "corta no ritmo", "legenda", "gancho do vídeo"."
 ---
 
 # Edição: a montagem completa
@@ -58,17 +60,17 @@ Run from the repository root; `<f>` is the rendered preview MP4, `<film>` the fi
 
 Also required: all scores of the rubric at 8 or more, judged on motion (see `critica-e-qualidade`).
 
+## Talking to the user
+Say "vou prender cada corte e cada palavra da tela à palavra falada, para a imagem acompanhar a voz". Show the result as a short contact sheet and one sentence per scene, never the code. Ask for approval of the preview in terms of what they see ("o gancho prende nos primeiros dois segundos?").
+
 ## 6. Tools & scripts
-| Purpose | Plugin path | Repository command |
-|---|---|---|
-| Word times to `vo.json` | `${CLAUDE_PLUGIN_ROOT}/scripts/vo_montar.py` | `uv run scripts/vo_montar.py <film> voz/<id>/<take>.wav` |
-| Audible onsets | `${CLAUDE_PLUGIN_ROOT}/scripts/inicios.py` | `uv run scripts/inicios.py <film>` |
-| New film from template | `${CLAUDE_PLUGIN_ROOT}/fabrica.mjs` | `node fabrica.mjs novo <id> "<title>" [folder]` |
-| Contact sheet | same | `node fabrica.mjs contato <film>` |
-| Contact sheet of any MP4 | `${CLAUDE_PLUGIN_ROOT}/scripts/folha_contato.py` | `uv run scripts/folha_contato.py <f> --n 12 --de 0 --ate 4` |
-| Preview / final | `fabrica.mjs` | `node fabrica.mjs previa <film> [--de S --ate S]`, `node fabrica.mjs final <film>` |
-| Visual hit list | vendored renderer | 2D: `node vendor/motion-reel/skills/motion-reel/scripts/render.mjs --film <film> --hits`; 3D: `node lib/3d/render.mjs --film <film> --meta` |
-| Word and scene helpers | `${CLAUDE_PLUGIN_ROOT}/lib/cena.js` | `loadVO`, `wt`, `ph`, `headline`, `endCard` |
+- Run: `uv run ${CLAUDE_PLUGIN_ROOT}/scripts/vo_montar.py <film> voz/<id>/<take>.wav --tempo 1.0 --pausa-max 5` (word times to `vo.json`).
+- Run: `uv run ${CLAUDE_PLUGIN_ROOT}/scripts/inicios.py <film>` (audible onsets, `assets/onsets.json`).
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs novo <id> "<Title>"` (new film from the template).
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs contato <film>` (contact sheet of a film), or `uv run ${CLAUDE_PLUGIN_ROOT}/scripts/folha_contato.py <file.mp4> --n 12 --de 0 --ate 4` (any MP4).
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs previa <film> [--de S --ate S]`, then `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs final <film>`.
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/vendor/motion-reel/skills/motion-reel/scripts/render.mjs --film <film> --hits` (visual hit list, 2D). For 3D: `node ${CLAUDE_PLUGIN_ROOT}/lib/3d/render.mjs --film <film> --meta`.
+- Helpers used inside the film: `${CLAUDE_PLUGIN_ROOT}/lib/cena.js` (`loadVO`, `wt`, `ph`, `headline`, `endCard`).
 
 ## 7. Close and CTA
 - The CTA is spoken, written on screen, held, and the action is shown (tap, scan, arrow). Verb, channel, benefit.

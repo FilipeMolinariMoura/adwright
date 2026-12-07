@@ -1,6 +1,8 @@
 ---
 name: 3d-fotorrealista
 description: Photoreal product films in three.js on the GPU with lib/3d. Each frame is the average of N full renders (accumulation, not ray tracing) with real lens depth of field, motion blur and soft shadow, studio light, physical materials, glass and screens with real content, plus look-dev before building. Use when the user asks for "filme de produto", "3D fotorrealista", "cara de comercial de marca", "luz de estúdio", "vidro", "logo 3D", "look-dev", "quadros de estilo", "teste de movimento", "render lento" or "objeto flutuando". For app-interface ads and fast variations use motion-2d; for cut timing use edicao.
+metadata:
+  short-description: "Filmes de produto em 3D fotorrealista com three.js: luz de estúdio, vidro, telas, profundidade de campo. Use em "vídeo 3D", "filme de lançamento", "foto de produto animada"."
 ---
 
 # 3D fotorrealista
@@ -46,16 +48,16 @@ Do not start the film without approved style frames.
 | One render at a time | process list before rendering | no other 3D render running | two renders sharing one GPU |
 | Final spec | `node fabrica.mjs checar <mp4>` | PASSA | FALHA |
 
+## Talking to the user
+Say "vou montar uma cena 3D com luz de estúdio; primeiro três ou quatro quadros de estilo para você escolher o visual". The render takes minutes: say how long and that it is working. Show the style frames and ask "qual destes?".
+
 ## 6. Tools & scripts
-| Purpose | Plugin path | Repository command |
-|---|---|---|
-| Camera, studio, models, screens | `${CLAUDE_PLUGIN_ROOT}/lib/3d/{pipeline,studio,models,screens}.js` | imports in `film.js` |
-| Renderer | `${CLAUDE_PLUGIN_ROOT}/lib/3d/render.mjs` | `--meta`, `--contact`, `--contrast`, `--at t,t`, `--range a:b --mp4 f [--audio mix.wav] [--limpo out.mp4]`, `--spp`, `--fps`, `--crf`, `--q`, `--out`, `--per` |
-| GPU selection | `${CLAUDE_PLUGIN_ROOT}/lib/3d/gpu.mjs` | `node fabrica.mjs verificar` |
-| Presets | `fabrica.mjs` | `contato`, `audio`, `previa`, `final` with `--de S --ate S`, `--spp N`, `--fps N`, `--sem-audio`, `--limpo` |
-| Shell wrapper | `${CLAUDE_PLUGIN_ROOT}/scripts/finalizar3d.sh` | `scripts/finalizar3d.sh <film> [previa\|final\|contato\|contraste\|audio]` (env `SPP`, `FPS`, `CRF`, `LIMPO=1`, `SEM_AUDIO=1`) |
-| Style frame sheet | `${CLAUDE_PLUGIN_ROOT}/templates/quadros-de-estilo.md` | fill per round |
-| Reference film | `exemplos/bancada` | `node fabrica.mjs previa exemplos/bancada --de 0 --ate 4` |
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs verificar` (confirms the GPU path, WebGL).
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs contato <film>`, `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs audio <film>`, `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs previa <film> [--de S --ate S] [--spp N] [--fps N]`, `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs final <film>`.
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/lib/3d/render.mjs --film <film> --meta` (events and bed points), `--contact` (sheet), `--contrast` (caption contrast), `--at t,t` (stills).
+- Run: `bash ${CLAUDE_PLUGIN_ROOT}/scripts/finalizar3d.sh <film> [previa|final|contato|contraste|audio]` (shell wrapper; env `SPP`, `FPS`, `CRF`, `LIMPO=1`, `SEM_AUDIO=1`).
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs previa exemplos/bancada --de 0 --ate 4` (reference film, 4 s).
+- Engine imports used in `film.js`: `${CLAUDE_PLUGIN_ROOT}/lib/3d/{pipeline,studio,models,screens}.js`. Style frame sheet: `${CLAUDE_PLUGIN_ROOT}/templates/quadros-de-estilo.md`.
 
 ## 7. Pitfalls (the engine already handles these; know them when extending `lib/3d`)
 Full table in [references/armadilhas-e-materiais.md](references/armadilhas-e-materiais.md). The ones that bite most:

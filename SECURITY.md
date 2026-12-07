@@ -57,6 +57,6 @@ O método usa agentes que leem arquivos e rodam comandos. Cuidados:
 
 1. **Não publique os detalhes.** Não cole chave, comando de exploração nem dado privado em issue aberta.
 2. Use o relato privado do GitHub: aba **Security** do repositório, botão **Report a vulnerability**.
-3. Se essa opção não estiver disponível, abra uma issue pedindo apenas um canal reservado, sem descrever a falha: <https://github.com/FilipeMolinariMoura/fabrica-de-criativos/issues>
+3. Se essa opção não estiver disponível, abra uma issue pedindo apenas um canal reservado, sem descrever a falha: <https://github.com/FilipeMolinariMoura/adwright/issues>
 
 Inclua, no relato reservado: o que você encontrou, como reproduzir, a versão ou o commit, e o impacto que você vê. Quem mantém o projeto responde assim que possível. O projeto é mantido por uma pessoa, em tempo livre, e não promete prazo.
