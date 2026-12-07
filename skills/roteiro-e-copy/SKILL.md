@@ -1,6 +1,8 @@
 ---
 name: roteiro-e-copy
 description: Writes ad and organic-video scripts for voice: hook, 30-second structure, on-screen text, batches of scripts from templates x axes, and the copy check against a reference. Use when the user asks "escreve o roteiro", "roteiro de anúncio", "gancho", "copy do anúncio", "30 roteiros", "lote de roteiros", "reescreve este roteiro", "texto da tela", "CTA", or "confere se copiei a referência". Produces roteiros.json in the format of templates/roteiro.json and approves the text before any voice is generated. Not for voice generation (voz-dirigida) or for decomposing a reference video (engenharia-reversa).
+metadata:
+  short-description: "Escreve roteiros e copy de anúncio para voz: gancho, estrutura de 30 s, lotes e conferência de cópia. Use em "escreve o roteiro", "gancho", "30 roteiros"."
 ---
 
 # Roteiro e copy
@@ -63,13 +65,13 @@ for c in json.load(open(sys.argv[1]))['criativos']:
 
 The copy-check script accepts `--n <N>` (default 4), reads reference transcripts as `.json` (with a `text` field) or `.txt`, and exits 1 if anything repeats. Generic structure may stay; hooks, catchphrases and punch lines of the reference may not. Run it before the voice: a text swapped afterwards costs a new voice and a new edit.
 
+## Talking to the user
+Tell the person what you are doing in one line ("vou escrever o texto que a voz vai ler; você aprova antes de eu gastar qualquer coisa com voz"). Show the script as plain text, not JSON. Explain a rejected line ("essa frase é parecida demais com a do vídeo que você mandou") without naming scripts.
+
 ## Tools & scripts
-| Use | Plugin path | Repository command |
-|---|---|---|
-| Copy check | `${CLAUDE_PLUGIN_ROOT}/scripts/conferir_copia.py` | `python3 scripts/conferir_copia.py <roteiros.json> <ref.json|ref.txt> [...] [--n 4]` |
-| Script model | `${CLAUDE_PLUGIN_ROOT}/templates/roteiro.json` | `templates/roteiro.json` |
-| Briefing model | `${CLAUDE_PLUGIN_ROOT}/templates/briefing.md` | `templates/briefing.md` |
-| Acronym pronunciation | `${CLAUDE_PLUGIN_ROOT}/scripts/voz_pronuncia.py` | see voz-dirigida |
+- Run: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/conferir_copia.py <roteiros.json> <ref.json|ref.txt> [...] [--n 4]` (copy check; exit 0 passes, 1 fails).
+- Acronym pronunciation is checked later by [voz-dirigida](../voz-dirigida/SKILL.md) (`${CLAUDE_PLUGIN_ROOT}/scripts/voz_pronuncia.py`); here only write acronyms as spoken.
+- Model of the script file: `${CLAUDE_PLUGIN_ROOT}/templates/roteiro.json`. Briefing form: `${CLAUDE_PLUGIN_ROOT}/templates/briefing.md`.
 
 ## Pitfalls
 - Two manual passes miss copied lines; only the script finds them all. Always run it.

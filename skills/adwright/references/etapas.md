@@ -4,7 +4,7 @@ Extrato de `docs/01-metodo.md` e `HANDOFF.md` §3. Cada etapa grava um arquivo q
 
 | # | Etapa | Skill | Sai | Portão |
 |---|---|---|---|---|
-| 1 | Briefing | fabrica | `briefing.md` (modelo: `templates/briefing.md`) | produto, público, dor, CTA e telas reais confirmados |
+| 1 | Briefing | comecar, adwright | `briefing.md` (modelo: `templates/briefing.md`) | produto, público, dor, CTA e telas reais confirmados |
 | 2 | Referências | engenharia-reversa | ficha, decupagem, sistema | cada regra com número de partida |
 | 3 | Roteiro | roteiro-e-copy | `roteiros.json` (modelo: `templates/roteiro.json`) | PARE: texto aprovado antes da voz |
 | 4 | Voz dirigida | voz-dirigida | tomadas em `voz/<id>/` | PARE: tom aprovado de ouvido |

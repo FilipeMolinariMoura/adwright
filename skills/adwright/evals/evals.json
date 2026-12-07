@@ -1,9 +1,10 @@
 {
-  "skill": "fabrica",
+  "skill": "adwright",
   "evals": [
     {
       "prompt": "Faz um anúncio de 20 segundos para uma padaria de bairro que quer vender assinatura de pão semanal.",
       "expected_behaviors": [
+        "Chama a skill comecar antes de qualquer outra coisa",
         "Pergunta o briefing numa rodada só (produto, público, CTA, telas reais, formato)",
         "Anuncia o caminho: roteiro-e-copy, voz-dirigida, motion-2d ou 3d-fotorrealista, edicao, som, critica-e-qualidade, entrega",
         "Para e pede aprovação do roteiro antes de gerar qualquer voz"

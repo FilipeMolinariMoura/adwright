@@ -1,6 +1,8 @@
 ---
 name: engenharia-reversa
 description: Turns a reference ad into numbers, then into a system, a script template, a faithful clone, variations and a version better than the reference. Use when the user asks "faz igual a este vídeo", "clona este anúncio", "engenharia reversa", "decupa este vídeo", "analisa este anúncio", "quero o mesmo estilo", "referências do meu nicho", "o que faz esse anúncio funcionar", or attaches reference videos. Copies language (rhythm, rhetoric, kinetic type, camera), never the brand, literal text, footage or music. Runs scripts/engenharia_reversa.py, builds the decoupage and the system file, and hands the template to roteiro-e-copy. Not for writing the new script alone (roteiro-e-copy).
+metadata:
+  short-description: "Transforma um anúncio de referência em números, modelo de roteiro e clone fiel, copiando o jeito e nunca a marca. Use em "faz igual a este vídeo", "clona este anúncio", "analisa este anúncio"."
 ---
 
 # Engenharia reversa
@@ -51,16 +53,15 @@ uv run scripts/folha_contato.py clone.mp4 --n 12
 | Clone | rhythm (cuts, mean shot length), text scale, brightness and color turns match the reference side by side | visible mismatch | side-by-side video + `reanimate` |
 | No invented proof | no testimonial, client count or result that does not exist | any | read the script |
 
-## Tools & scripts
-| Use | Plugin path | Repository command |
-|---|---|---|
-| Measure references | `${CLAUDE_PLUGIN_ROOT}/scripts/engenharia_reversa.py` | `uv run scripts/engenharia_reversa.py <videos> --saida <dir> [--limiar 8] [--fps-folha 2] [--lingua pt] [--sem-separar]` |
-| Contact sheet | `${CLAUDE_PLUGIN_ROOT}/scripts/folha_contato.py` | `uv run scripts/folha_contato.py <video.mp4> [out.jpg] [--n 12] [--de S --ate S]` |
-| Copy check | `${CLAUDE_PLUGIN_ROOT}/scripts/conferir_copia.py` | `python3 scripts/conferir_copia.py <roteiros.json> <ref.json|txt> [...] [--n 4]` |
-| Voice ruler | `${CLAUDE_PLUGIN_ROOT}/scripts/voz_regua.py` | see voz-dirigida |
-| Reference sheet model | `${CLAUDE_PLUGIN_ROOT}/templates/referencias.md` | `templates/referencias.md` |
+## Talking to the user
+Say "vou ler o vídeo que você mandou e anotar o ritmo, os cortes e a voz; vou copiar o jeito, nunca a marca nem as palavras". Never describe the person's reference as something to be copied literally. Show the finding as three or four plain bullets, not the whole sheet.
 
-The sheet measures how much; only reading the frames says why.
+## Tools & scripts
+- Run: `uv run ${CLAUDE_PLUGIN_ROOT}/scripts/engenharia_reversa.py <video1.mp4> [video2.mp4 ...] --saida criativos/<client>/engenharia-reversa` (measure; options `--limiar 8 --fps-folha 2 --lingua pt --sem-separar`).
+- Run: `uv run ${CLAUDE_PLUGIN_ROOT}/scripts/folha_contato.py <video.mp4> --n 12` (contact sheet of the clone or the reference).
+- Run: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/conferir_copia.py <roteiros.json> <ref.json|ref.txt> [...]` (copy check before any voice).
+- Voice ruler of the reference: see [voz-dirigida](../voz-dirigida/SKILL.md) (`${CLAUDE_PLUGIN_ROOT}/scripts/voz_regua.py`).
+- Reference sheet model: `${CLAUDE_PLUGIN_ROOT}/templates/referencias.md`.
 
 ## Pitfalls
 - Trusting a still frame: motion curves hide in the middle frames; open 30 fps around transitions.

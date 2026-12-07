@@ -1,6 +1,8 @@
 ---
 name: identidade-visual
 description: Builds a brand kit that feeds every film, landing page and app of one project - logo (vector first), color palette, typography, design tokens in JSON and CSS, and reusable components that exist both as web UI and as scene primitives in lib/cena.js. Includes a contrast gate and a three-direction approval step. Use when the user asks for "identidade visual", "kit de marca", "design system", "tokens", "paleta de cores", "tipografia da marca", "componentes reutilizáveis", "colocar a marca nos filmes", "marca.json", or when a film must look like one brand. For the motion itself use motion-2d; for 3D logos use 3d-fotorrealista.
+metadata:
+  short-description: "Monta o kit da marca (logo, cores, fontes, tokens) usado em todos os vídeos, com checagem de contraste. Use em "identidade visual", "minha marca", "cores e fontes"."
 ---
 
 # Identidade visual
@@ -43,18 +45,14 @@ Client material stays in the client's folder (for example `criativos/<client>/br
 | Safe zone | contact sheet | logo and CTA inside the 9:16 safe zone | on platform UI |
 | No third-party marks | review | generic icons for third-party brands unless the client has the right | a third party's logo as if it were the client's |
 
+## Talking to the user
+Say "vou montar o conjunto da sua marca (logo, cores, letras) para todos os vídeos ficarem com a mesma cara". Ask for the logo file first; if there is none, say what you can do with the name only. Show a board image, never the JSON.
+
 ## 6. Tools & scripts
-| Purpose | Plugin path | Repository command |
-|---|---|---|
-| Brand format read by films | `${CLAUDE_PLUGIN_ROOT}/lib/marca.json` | copy and edit; keys: `nome`, `cores`, `fontes`, `fim` |
-| Brand loader and primitives | `${CLAUDE_PLUGIN_ROOT}/lib/cena.js` | `MARCA`, `C`, `logoMarca`, `endCard`, `pill`, `card` |
-| Page template with variation hooks | `${CLAUDE_PLUGIN_ROOT}/lib/index.template.html` | `window.MARCA`, `window.TEMA`, `window.ESTILO`, `window.FONTES_EXTRA` |
-| Font files and licenses | `${CLAUDE_PLUGIN_ROOT}/lib/fonts/`, `lib/3d/assets/fonts/` | SIL OFL; see `lib/fonts/README.md` |
-| SVG to PNG | `${CLAUDE_PLUGIN_ROOT}/scripts/util/svg2png.mjs` | `node scripts/util/svg2png.mjs <in.svg> <out.png> [height=1200]` |
-| Tokens to CSS | `${CLAUDE_PLUGIN_ROOT}/skills/identidade-visual/scripts/tokens-css.mjs` | `node skills/identidade-visual/scripts/tokens-css.mjs <tokens.json> [out.css]` |
-| Contrast check | `${CLAUDE_PLUGIN_ROOT}/skills/identidade-visual/scripts/contraste.mjs` | `node skills/identidade-visual/scripts/contraste.mjs <tokens.json>` |
-| Animated logo sequence | `${CLAUDE_PLUGIN_ROOT}/ae/logo3d` | `logoSeqImages`, `logoSeq` in `lib/cena.js` |
-| Style frames for 3D worlds | `${CLAUDE_PLUGIN_ROOT}/templates/quadros-de-estilo.md` | fill per round |
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/skills/identidade-visual/scripts/tokens-css.mjs <tokens.json> [out.css]` (tokens to CSS).
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/skills/identidade-visual/scripts/contraste.mjs <tokens.json>` (contrast check).
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/scripts/util/svg2png.mjs <in.svg> <out.png> [height=1200]` (logo SVG to PNG).
+- Brand format read by films: `${CLAUDE_PLUGIN_ROOT}/lib/marca.json` (keys `nome`, `cores`, `fontes`, `fim`); loader and primitives in `${CLAUDE_PLUGIN_ROOT}/lib/cena.js`; page template `${CLAUDE_PLUGIN_ROOT}/lib/index.template.html`; fonts and licenses in `${CLAUDE_PLUGIN_ROOT}/lib/fonts/`; animated logo in `${CLAUDE_PLUGIN_ROOT}/ae/logo3d`; style frame sheet `${CLAUDE_PLUGIN_ROOT}/templates/quadros-de-estilo.md`.
 
 Kit folder to deliver (per client): `brand/brand.md`, `tokens.json`, `tokens.css`, `marca.json` (same content as `lib/marca.json` format), `logo.svg`, `logo.png`, `fonts/` with licenses, `components/` (specs and web code), `board-direcao.png`.
 

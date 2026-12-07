@@ -1,6 +1,8 @@
 // validar_skills.mjs: confere cada skill de skills/*/ e o pacote de plugin. Sem dependências; PASSA ou FALHA por skill.
 // Por skill: frontmatter (name = pasta, description de 1 a 1000 caracteres), links relativos dos .md,
 // caminhos ${CLAUDE_PLUGIN_ROOT}/... (aceita {a,b}), evals/evals.json válido com 3 casos ou mais.
+// commands/ (description e argument-hint) e agents/ (name, description, tools, model): frontmatter obrigatório.
+// short-description (metadata) obrigatória em cada skill, até 200 caracteres.
 // No pacote: .claude-plugin/*.json válidos, com a mesma versão do package.json.
 //
 // uso: node scripts/validar_skills.mjs   (ou npm run validar). Sai com 1 se algo falhar.
@@ -81,6 +83,10 @@ function conferirSkill(nome) {
     if (fm.name !== nome) erros.push(`SKILL.md: name "${fm.name ?? ''}" diferente da pasta "${nome}"`);
     const d = (fm.description || '').length;
     if (d < 1 || d > 1000) erros.push(`SKILL.md: description com ${d} caracteres (precisa de 1 a 1000)`);
+    const sd = (fs.readFileSync(skillMd, 'utf8').match(/^---[\s\S]*?^[ \t]+short-description:[ \t]*(.*)$/m) || [])[1];
+    const curta = (sd || '').trim().replace(/^(["'])(.*)\1$/, '$2');
+    if (!curta) erros.push('SKILL.md: sem metadata.short-description (obrigatória, até 200 caracteres)');
+    else if (curta.length > 200) erros.push(`SKILL.md: metadata.short-description com ${curta.length} caracteres (máximo 200)`);
   }
   for (const md of mdsDe(dir)) conferirMd(md, erros);
   const ev = path.join(dir, 'evals', 'evals.json');
@@ -112,9 +118,26 @@ function conferirPacote() {
   return erros;
 }
 
+// commands/*.md e agents/*.md: frontmatter obrigatório (comando: description e argument-hint; agente: name = arquivo, description, tools, model)
+function conferirPastaMd(pasta, campos, nomeIgualArquivo) {
+  const dir = path.join(RAIZ, pasta), erros = [];
+  const arqs = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort() : [];
+  if (!arqs.length) erros.push(`${pasta}/: nenhum .md`);
+  for (const f of arqs) {
+    const arq = path.join(dir, f), fm = frontmatter(fs.readFileSync(arq, 'utf8'));
+    if (!fm) { erros.push(`${pasta}/${f}: sem frontmatter (--- ... ---)`); continue; }
+    for (const c of campos) if (!(c in fm) || (c !== 'argument-hint' && !fm[c])) erros.push(`${pasta}/${f}: frontmatter sem "${c}"`);
+    if (nomeIgualArquivo && fm.name && fm.name !== f.replace(/\.md$/, '')) erros.push(`${pasta}/${f}: name "${fm.name}" diferente do arquivo`);
+    conferirMd(arq, erros);
+  }
+  return erros;
+}
+
 const nomes = fs.readdirSync(SKILLS, { withFileTypes: true })
   .filter((e) => e.isDirectory() && fs.existsSync(path.join(SKILLS, e.name, 'SKILL.md'))).map((e) => e.name).sort();
-const itens = [...nomes.map((n) => [n, conferirSkill(n)]), ['plugin (.claude-plugin)', conferirPacote()]];
+const itens = [...nomes.map((n) => [n, conferirSkill(n)]), ['plugin (.claude-plugin)', conferirPacote()],
+  ['commands/', conferirPastaMd('commands', ['description', 'argument-hint'], false)],
+  ['agents/', conferirPastaMd('agents', ['name', 'description', 'tools', 'model'], true)]];
 if (!nomes.length) itens.push(['skills/', ['nenhuma skill com SKILL.md']]);
 let falhas = 0;
 for (const [nome, erros] of itens) {

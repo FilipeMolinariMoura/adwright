@@ -1,6 +1,8 @@
 ---
 name: critica-e-qualidade
 description: Independent quality control for ad and organic videos: two critics who did not build the film (image; editing plus sound), a 1-to-10 rubric with a minimum of 8 in every criterion, measurements instead of impressions, numeric fixes, and at most one correction round per version. Use when the user asks "critica este vídeo", "avalia o criativo", "está bom para ir ao ar?", "dá uma nota", "revisa o filme", "o que melhorar", "parece barato", "crítico independente", "rubrica", "checar qualidade", or when a film is finished and must be approved before delivery. For fixing the film use the skill of the failing front (edicao, som, voz-dirigida, motion-2d, 3d-fotorrealista); for the final file check use entrega.
+metadata:
+  short-description: "Revisão independente com dois críticos (imagem e som), nota de 1 a 10 e correções numéricas. Use em "revisa este vídeo", "está bom?", "nota do filme"."
 ---
 
 # Critica e qualidade
@@ -22,7 +24,7 @@ The builder never approves their own work. Independent critics score the film ag
 1. **Builder rounds** (layer 1): the builder fixes gross errors first: unreadable shot, caption over the subject, empty frame. This does not count as approval.
 2. **Measure** before asking for opinions (section 5 and [references/medidas.md](references/medidas.md)). Attach the numbers to the critic's material.
 3. **Contact sheet**: `uv run scripts/folha_contato.py <preview.mp4> --n 12`. The critic reads it as a feed, muted, then watches the film with sound.
-4. **Open two fresh agents**, one per specialty, that do not read each other:
+4. **Open two fresh subagents**, one per specialty, that do not read each other (the plugin ships them: `critico-imagem` and `critico-som`; call each with the Agent tool, never in the same context as the builder):
    - image critic: realism, composition, typography, finish, consistency;
    - editing and sound critic: hook, rhythm, movement, story without sound, CTA, voice clarity, sound design.
    Give them the preview, the contact sheet, the script, the rubric ([references/rubrica.md](references/rubrica.md)) and the measurements. Ask for numbers and fixes only, "do not praise". Brief template: [references/brief-do-critico.md](references/brief-do-critico.md).
@@ -48,17 +50,18 @@ Batches: critique by sample (3 to 5 films, or one in five) and run only the meas
 | Fixes | each fix is a number or a command | "improve the rhythm" | review of the critic's report |
 | Rounds | one correction round per version | more | sheet |
 
+## Talking to the user
+Say "dois revisores que não participaram da criação vão olhar o filme, um para a imagem e outro para o som; se algo ficar abaixo de 8, eu corrijo uma vez". Show the person only the final scores and the fixes made, in plain words. The last look, on the phone, is theirs.
+
 ## Tools & scripts
-| Use | Plugin path | Repository command |
-|---|---|---|
-| Contact sheet of any MP4 | `${CLAUDE_PLUGIN_ROOT}/scripts/folha_contato.py` | `uv run scripts/folha_contato.py <f> [--n 12] [--de S --ate S]` |
-| Contact sheet of a film | `${CLAUDE_PLUGIN_ROOT}/fabrica.mjs` | `node fabrica.mjs contato <film>` |
-| Caption contrast (3D) | `${CLAUDE_PLUGIN_ROOT}/lib/3d/render.mjs` | `node lib/3d/render.mjs --film <film> --contrast` |
-| Loudness, peak, format | `${CLAUDE_PLUGIN_ROOT}/scripts/checar_entrega.sh` | `npm run checar -- <f>` |
-| Gaps and effects vs voice | `${CLAUDE_PLUGIN_ROOT}/skills/som/scripts/medir_vaos.py` | `python3 skills/som/scripts/medir_vaos.py <film> [--passa-alta 300] [--efeitos t,t]` |
-| Voice filter and score | `${CLAUDE_PLUGIN_ROOT}/scripts/voz_nota.py` | `python3 scripts/voz_nota.py voz/<id>/*.regua.json` |
-| Copy check | `${CLAUDE_PLUGIN_ROOT}/scripts/conferir_copia.py` | `python3 scripts/conferir_copia.py <roteiros.json> refs/*.json` |
-| Critique sheet | `${CLAUDE_PLUGIN_ROOT}/templates/critica.md` | `templates/critica.md` |
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs contato <film>` (contact sheet and phone sheet of a film), or `uv run ${CLAUDE_PLUGIN_ROOT}/scripts/folha_contato.py <preview.mp4> --n 12` (any MP4).
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/fabrica.mjs checar <file.mp4>` (resolution, fps, audio, loudness, peak).
+- Run: `node ${CLAUDE_PLUGIN_ROOT}/lib/3d/render.mjs --film <film> --contrast` (caption contrast, 3D).
+- Run: `python3 ${CLAUDE_PLUGIN_ROOT}/skills/som/scripts/medir_vaos.py <film> [--passa-alta 300] [--efeitos t,t]` (gaps and effects against the voice).
+- Run: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/voz_nota.py voz/<id>/*.regua.json` (voice score).
+- Run: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/conferir_copia.py <roteiros.json> refs/*.json` (copy check).
+- Subagents to open (independent, fresh): `critico-imagem` and `critico-som` (see `${CLAUDE_PLUGIN_ROOT}/agents/`). Never let the builder score its own film.
+- Critique sheet: `${CLAUDE_PLUGIN_ROOT}/templates/critica.md`.
 
 ## Pitfalls
 - The builder as the only judge: they see what they meant, not what is on screen. Always a fresh critic.
